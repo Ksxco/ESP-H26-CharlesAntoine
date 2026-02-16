@@ -1,0 +1,13 @@
+﻿using System;
+using System.Collections.Generic;
+
+namespace ESP.Infrastructure;
+
+public partial class Etat
+{
+    public int Id { get; set; }
+
+    public string Etat1 { get; set; } = null!;
+
+    public virtual ICollection<Tournoi> Tournois { get; set; } = new List<Tournoi>();
+}
