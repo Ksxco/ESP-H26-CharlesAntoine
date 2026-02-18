@@ -2,9 +2,9 @@ import AppBar from '@mui/material/AppBar';
 import Box from '@mui/material/Box';
 import Toolbar from '@mui/material/Toolbar';
 import Link from '@mui/material/Typography';
-import { LoginModal } from '../Modal/login';
+import { LoginModal } from '../../Components/Modal/login';
 
-export default function ButtonAppBar() {
+export default function AppBarCustom() {
   const onClickMenu = () => {
     alert("Menu clicked!");
   }
