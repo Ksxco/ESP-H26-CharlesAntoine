@@ -1,5 +1,5 @@
-import { createSlice, PayloadAction } from "@reduxjs/toolkit";
-import { type AuthentificationState } from "~/Components/interface";
+import { createSlice } from "@reduxjs/toolkit";
+import { type AuthentificationState } from "~/../../src/Components/interface";
 
 const initialState: AuthentificationState = {
     authentifier: localStorage.getItem('Authentifier')?.toString() === 'true' ? true : false,
@@ -20,7 +20,7 @@ const authentificationSlice = createSlice({
         localStorage.removeItem('Authentifier');
         localStorage.removeItem('Username');
       },
-      setUsername: (state, action: PayloadAction<string>) => {
+      setUsername: (state, action) => {
         state.username = action.payload;
         localStorage.setItem('Username', state.username);
       },

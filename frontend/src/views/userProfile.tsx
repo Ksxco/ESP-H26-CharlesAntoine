@@ -1,4 +1,4 @@
-export function Home() {
+export function UserProfile() {
     return (
         <>
             <h1>Bienvenue sur Challenger</h1>
