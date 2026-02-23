@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-
-namespace ESP.Infrastructure;
+﻿namespace ESP.Application.Entities;
 
 public partial class Discipline
 {

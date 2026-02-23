@@ -16,9 +16,6 @@ public static class DependencyInjection
                 configuration.GetConnectionString("DefaultConnection"),
                 b => b.MigrationsAssembly(typeof(AppDbContext).Assembly.FullName)));
 
-        // Register Repositories
-        services.AddScoped<ITodoRepository, TodoRepository>();
-
         return services;
     }
 }
