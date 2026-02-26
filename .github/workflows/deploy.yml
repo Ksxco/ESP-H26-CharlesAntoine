@@ -77,5 +77,6 @@ jobs:
           key: ${{ secrets.DROPLET_SSH_KEY }}
           port: 274
           script: |
+            sudo systemctl daemon-reload
             sudo systemctl restart esp
             sudo systemctl reload nginx
