@@ -1,4 +1,4 @@
-﻿using ESP.Application.Service.Todo;
+﻿using ESP.Application.Service;
 using ESP.Application.UseCase;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
@@ -11,11 +11,6 @@ public static class DependencyInjection
     {
         // cette ligne ajoute les validators
         services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
-        services.AddScoped<ITodoService, TodoService>();
-        services.AddScoped<ICreateTodoUseCase, CreateTodoUseCase>();
-        services.AddScoped<IDeleteTodoUseCase, DeleteTodoUseCase>();
-        services.AddScoped<IGetAllTodosUseCase, GetAllTodosUseCase>();
-        services.AddScoped<IToggleTodoCompleteStatusUseCase, ToggleTodoCompleteStatusUseCase>();
 
         return services;
     }
