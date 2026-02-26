@@ -52,6 +52,7 @@ jobs:
           host: ${{ secrets.DROPLET_HOST }}
           username: ${{ secrets.DROPLET_USER }}
           key: ${{ secrets.DROPLET_SSH_KEY }}
+          port: 274
           source: "publish/*"
           target: "/var/www/H26-ESP-CharlesAntoine/backend"
 
@@ -73,6 +74,7 @@ jobs:
           host: ${{ secrets.DROPLET_HOST }}
           username: ${{ secrets.DROPLET_USER }}
           key: ${{ secrets.DROPLET_SSH_KEY }}
+          port: 274
           script: |
             sudo systemctl restart esp
             sudo systemctl reload nginx
