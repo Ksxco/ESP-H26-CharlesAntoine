@@ -1,0 +1,78 @@
+name: Deploy Challenger App
+
+on:
+  push:
+    branches: [ "main" ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # --------------------
+      # BACKEND BUILD
+      # --------------------
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v3
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Publish backend
+        run: |
+          dotnet restore ./backend
+          dotnet publish ./backend -c Release -o ./publish
+
+      # --------------------
+      # FRONTEND BUILD
+      # --------------------
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: |
+          cd frontend
+          npm install
+
+      - name: Build frontend
+        run: |
+          cd frontend
+          npm run build
+
+      # --------------------
+      # DEPLOY FILES
+      # --------------------
+      - name: Copy backend to server
+        uses: appleboy/scp-action@v0.1.4
+        with:
+          host: ${{ secrets.DROPLET_HOST }}
+          username: ${{ secrets.DROPLET_USER }}
+          key: ${{ secrets.DROPLET_SSH_KEY }}
+          source: "publish/*"
+          target: "/var/www/H26-ESP-CharlesAntoine/backend"
+
+      - name: Copy frontend to server
+        uses: appleboy/scp-action@v0.1.4
+        with:
+          host: ${{ secrets.DROPLET_HOST }}
+          username: ${{ secrets.DROPLET_USER }}
+          key: ${{ secrets.DROPLET_SSH_KEY }}
+          source: "frontend/dist/*"
+          target: "/var/www/H26-ESP-CharlesAntoine/frontend"
+
+      # --------------------
+      # RESTART SERVICE
+      # --------------------
+      - name: Restart .NET service
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.DROPLET_HOST }}
+          username: ${{ secrets.DROPLET_USER }}
+          key: ${{ secrets.DROPLET_SSH_KEY }}
+          script: |
+            sudo systemctl restart esp
+            sudo systemctl reload nginx
