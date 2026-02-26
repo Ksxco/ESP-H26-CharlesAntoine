@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 using Pomelo.EntityFrameworkCore.MySql.Scaffolding.Internal;
 using DotNetEnv;
+using ESP.Application.Entities;
 
 namespace ESP.Infrastructure;
 
