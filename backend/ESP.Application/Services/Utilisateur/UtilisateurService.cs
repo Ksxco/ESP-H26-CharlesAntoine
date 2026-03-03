@@ -2,6 +2,7 @@
 using ESP.Application.Exceptions;
 using ESP.Domain.Interfaces.Repositories;
 using System.Security.Authentication;
+using Microsoft.AspNetCore.Identity;
 
 namespace ESP.Application.Services.Utilisateur;
 
@@ -40,11 +41,12 @@ public class UtilisateurService : IUtilisateurService
         {
             throw new TaskCanceledException("Un utilisateur avec cet email existe déjà.");
         }
+        var hashPassword = HashPassword(utilisateurDto.MotDePasse);
         var newUser = new Entities.Utilisateur
         {
             NomUtilisateur = utilisateurDto.NomUtilisateur,
             Courriel = utilisateurDto.Courriel,
-            MotDePasse = utilisateurDto.MotDePasse,
+            MotDePasse = hashPassword,
             Nom = utilisateurDto.Nom,
             Prenom = utilisateurDto.Prenom,
             Adresse = utilisateurDto.Adresse,
