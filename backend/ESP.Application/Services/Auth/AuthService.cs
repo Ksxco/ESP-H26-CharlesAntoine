@@ -16,7 +16,7 @@ public class AuthService : IAuthService
     public async Task<AuthDto> Login(string email, string motDePasse)
     {
         var user = await _utilisateurRepo.FindByEmail(email);
-        if(user != null && user.MotDePasse == motDePasse)
+        if (user != null && user.MotDePasse == motDePasse)
         {
             return new AuthDto
             {
