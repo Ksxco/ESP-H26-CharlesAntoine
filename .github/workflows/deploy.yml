@@ -63,7 +63,7 @@ jobs:
           username: ${{ secrets.DROPLET_USER }}
           key: ${{ secrets.DROPLET_SSH_KEY }}
           port: 274
-          source: "frontend/dist/*"
+          source: "dist/*"
           target: "/var/www/H26-ESP-CharlesAntoine/frontend"
 
       # --------------------
