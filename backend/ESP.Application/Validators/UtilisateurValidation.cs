@@ -6,6 +6,7 @@ namespace ESP.Application.Validators;
 
 public class UtilisateurValidation : AbstractValidator<CreateUtilisateurDto>
 {
+    // Validation pour la création d'un utilisateur
     public UtilisateurValidation()
     {
         RuleFor(x => x.NomUtilisateur)
