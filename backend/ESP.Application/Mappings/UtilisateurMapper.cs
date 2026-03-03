@@ -3,6 +3,7 @@ using ESP.Application.DTOS.Utilisateur;
 
 public static class UtilisateurMapping
 {
+    // Mapping entre l'entité Utilisateur et le DTO UtilisateurDto
     public static UtilisateurDto ToDto(this Utilisateur entity)
     {
         return new UtilisateurDto
@@ -11,17 +12,20 @@ public static class UtilisateurMapping
             NomUtilisateur = entity.NomUtilisateur,
             Nom = entity.Nom,
             Prenom = entity.Prenom,
-            Adresse = entity.Adresse,
-            Ville = entity.Ville,
-            Province = entity.Province,
-            Telephone = entity.Telephone,
-            Courriel = entity.Courriel
+            Adresse = entity.Adresse ?? string.Empty,
+            Ville = entity.Ville ?? string.Empty,
+            Province = entity.Province ?? string.Empty,
+            Telephone = entity.Telephone ?? string.Empty,
+            Courriel = entity.Courriel,
+            MotDePasse = entity.MotDePasse
         };
     }
-    public static Utilisateur ToEntity(this CreateUtilisateurDto dto)
+    // Mapping inverse du DTO UtilisateurDto vers l'entité Utilisateur
+    public static Utilisateur ToEntity(this UtilisateurDto dto)
     {
         return new Utilisateur
         {
+            Id = dto.Id,
             NomUtilisateur = dto.NomUtilisateur,
             Nom = dto.Nom,
             Prenom = dto.Prenom,
