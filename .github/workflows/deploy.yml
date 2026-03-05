@@ -2,12 +2,15 @@ name: Deploy Challenger App
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "dev" ]
 
 jobs:
   deploy:
     runs-on: ubuntu-latest
 
+    env:
+      ENVIRONMENT: ${{ github.ref_name }}
+      
     steps:
       - name: Checkout code
         uses: actions/checkout@v3
@@ -42,7 +45,34 @@ jobs:
         run: |
           cd frontend
           npm run build
-
+          
+      # --------------------
+      # DETERMINE SERVER PATH
+      # --------------------
+      - name: Set deployment path
+        run: |
+          if [ "${{ env.ENVIRONMENT }}" = "main" ]; then
+            echo "DEPLOY_PATH=/var/www/H26-ESP-CharlesAntoine/prod" >> $GITHUB_ENV
+            echo "SERVICE_NAME=esp-prod" >> $GITHUB_ENV
+          else
+            echo "DEPLOY_PATH=/var/www/H26-ESP-CharlesAntoine/dev" >> $GITHUB_ENV
+            echo "SERVICE_NAME=esp-dev" >> $GITHUB_ENV
+          fi
+      
+      # --------------------
+      # CLEAN OLD FILES
+      # --------------------
+      - name: Clean server directories
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.DROPLET_HOST }}
+          username: ${{ secrets.DROPLET_USER }}
+          key: ${{ secrets.DROPLET_SSH_KEY }}
+          port: 274
+          script: |
+            sudo rm -rf ${{ env.DEPLOY_PATH }}/backend/*
+            sudo rm -rf ${{ env.DEPLOY_PATH }}/frontend/*
+      
       # --------------------
       # DEPLOY FILES
       # --------------------
@@ -54,7 +84,7 @@ jobs:
           key: ${{ secrets.DROPLET_SSH_KEY }}
           port: 274
           source: "publish/*"
-          target: "/var/www/H26-ESP-CharlesAntoine/backend"
+           target: "${{ env.DEPLOY_PATH }}/backend"
 
       - name: Copy frontend to server
         uses: appleboy/scp-action@v0.1.4
@@ -64,7 +94,7 @@ jobs:
           key: ${{ secrets.DROPLET_SSH_KEY }}
           port: 274
           source: "frontend/dist/*"
-          target: "/var/www/H26-ESP-CharlesAntoine/frontend"
+          target: "${{ env.DEPLOY_PATH }}/frontend"
 
       # --------------------
       # RESTART SERVICE
@@ -78,5 +108,5 @@ jobs:
           port: 274
           script: |
             sudo systemctl daemon-reload
-            sudo systemctl restart esp
+            sudo systemctl restart ${{ env.SERVICE_NAME }}
             sudo systemctl reload nginx
