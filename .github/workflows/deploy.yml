@@ -84,7 +84,7 @@ jobs:
           key: ${{ secrets.DROPLET_SSH_KEY }}
           port: 274
           source: "publish/*"
-           target: "${{ env.DEPLOY_PATH }}/backend"
+          target: "${{ env.DEPLOY_PATH }}/backend"
 
       - name: Copy frontend to server
         uses: appleboy/scp-action@v0.1.4
