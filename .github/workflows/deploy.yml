@@ -58,6 +58,14 @@ jobs:
             echo "DEPLOY_PATH=/var/www/H26-ESP-CharlesAntoine/dev" >> $GITHUB_ENV
             echo "SERVICE_NAME=esp-dev" >> $GITHUB_ENV
           fi
+
+      # --------------------
+      # MIGRATION
+      # --------------------
+      - name: Apply migrations
+        env:
+          DB_CONNECTION: ${{ github.ref == 'refs/heads/main' && secrets.DB_CONNECTION_PROD || secrets.DB_CONNECTION_DEV }}
+        run: dotnet ef database update --project backend/ESP.Infrastructure
       
       # --------------------
       # CLEAN OLD FILES
