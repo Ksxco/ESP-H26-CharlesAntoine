@@ -1,0 +1,113 @@
+name: Deploy Challenger App
+
+on:
+  push:
+    branches: [ "main", "dev" ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    env:
+      ENVIRONMENT: ${{ github.ref_name }}
+      
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+
+      # --------------------
+      # BACKEND BUILD
+      # --------------------
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v3
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Publish backend
+        run: |
+          dotnet restore ./backend
+          dotnet publish ./backend -c Release -o ./publish
+
+      # --------------------
+      # FRONTEND BUILD
+      # --------------------
+      - name: Setup Node
+        uses: actions/setup-node@v3
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        run: |
+          cd frontend
+          npm install
+
+      - name: Build frontend
+        run: |
+          cd frontend
+          npm run build
+          
+      # --------------------
+      # DETERMINE SERVER PATH
+      # --------------------
+      - name: Set deployment path
+        run: |
+          if [ "${{ env.ENVIRONMENT }}" = "main" ]; then
+            echo "DEPLOY_PATH=/var/www/H26-ESP-CharlesAntoine/prod" >> $GITHUB_ENV
+            echo "SERVICE_NAME=esp-prod" >> $GITHUB_ENV
+          else
+            echo "DEPLOY_PATH=/var/www/H26-ESP-CharlesAntoine/dev" >> $GITHUB_ENV
+            echo "SERVICE_NAME=esp-dev" >> $GITHUB_ENV
+          fi
+      
+      # --------------------
+      # CLEAN OLD FILES
+      # --------------------
+      - name: Clean server directories
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.DROPLET_HOST }}
+          username: ${{ secrets.DROPLET_USER }}
+          password: ${{ secrets.DROPLET_USER_PASSWORD }}
+          key: ${{ secrets.DROPLET_SSH_KEY }}
+          port: 274
+          script: |
+            sudo rm -rf ${{ env.DEPLOY_PATH }}/backend/*
+            sudo rm -rf ${{ env.DEPLOY_PATH }}/frontend/*
+      
+      # --------------------
+      # DEPLOY FILES
+      # --------------------
+      - name: Copy backend to server
+        uses: appleboy/scp-action@v0.1.4
+        with:
+          host: ${{ secrets.DROPLET_HOST }}
+          username: ${{ secrets.DROPLET_USER }}
+          key: ${{ secrets.DROPLET_SSH_KEY }}
+          port: 274
+          source: "publish/*"
+          target: "${{ env.DEPLOY_PATH }}/backend"
+
+      - name: Copy frontend to server
+        uses: appleboy/scp-action@v0.1.4
+        with:
+          host: ${{ secrets.DROPLET_HOST }}
+          username: ${{ secrets.DROPLET_USER }}
+          key: ${{ secrets.DROPLET_SSH_KEY }}
+          port: 274
+          source: "frontend/dist/*"
+          target: "${{ env.DEPLOY_PATH }}/frontend"
+
+      # --------------------
+      # RESTART SERVICE
+      # --------------------
+      - name: Restart .NET service
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.DROPLET_HOST }}
+          username: ${{ secrets.DROPLET_USER }}
+          key: ${{ secrets.DROPLET_SSH_KEY }}
+          port: 274
+          script: |
+            sudo systemctl daemon-reload
+            sudo systemctl restart ${{ env.SERVICE_NAME }}
+            sudo systemctl reload nginx
