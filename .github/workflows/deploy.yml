@@ -58,6 +58,14 @@ jobs:
             echo "DEPLOY_PATH=/var/www/H26-ESP-CharlesAntoine/dev" >> $GITHUB_ENV
             echo "SERVICE_NAME=esp-dev" >> $GITHUB_ENV
           fi
+
+      # --------------------
+      # MIGRATION
+      # --------------------
+      - name: Apply migrations
+        env:
+          DB_CONNECTION: ${{ github.ref == 'refs/heads/main' && secrets.DB_CONNECTION_PROD || secrets.DB_CONNECTION_DEV }}
+        run: dotnet ef database update --project backend/ESP.Infrastructure
       
       # --------------------
       # CLEAN OLD FILES
@@ -75,9 +83,24 @@ jobs:
             sudo rm -rf ${{ env.DEPLOY_PATH }}/frontend/*
       
       # --------------------
-      # DEPLOY FILES
+      # CLEAN TEMP DIRECTORY
       # --------------------
-      - name: Copy backend to server
+      - name: Prepare temp directory
+        uses: appleboy/ssh-action@v1.0.0
+        with:
+          host: ${{ secrets.DROPLET_HOST }}
+          username: ${{ secrets.DROPLET_USER }}
+          key: ${{ secrets.DROPLET_SSH_KEY }}
+          port: 274
+          script: |
+            sudo rm -rf ${{ env.DEPLOY_PATH }}/backend_new
+            sudo mkdir -p ${{ env.DEPLOY_PATH }}/backend_new
+
+
+      # --------------------
+      # COPY BACKEND
+      # --------------------
+      - name: Copy backend
         uses: appleboy/scp-action@v0.1.4
         with:
           host: ${{ secrets.DROPLET_HOST }}
@@ -85,9 +108,13 @@ jobs:
           key: ${{ secrets.DROPLET_SSH_KEY }}
           port: 274
           source: "publish/*"
-          target: "${{ env.DEPLOY_PATH }}/backend"
+          target: "${{ env.DEPLOY_PATH }}/backend_new"
 
-      - name: Copy frontend to server
+
+      # --------------------
+      # COPY FRONTEND
+      # --------------------
+      - name: Copy frontend
         uses: appleboy/scp-action@v0.1.4
         with:
           host: ${{ secrets.DROPLET_HOST }}
@@ -97,10 +124,11 @@ jobs:
           source: "frontend/dist/*"
           target: "${{ env.DEPLOY_PATH }}/frontend"
 
+
       # --------------------
-      # RESTART SERVICE
+      # DEPLOY BACKEND SAFELY
       # --------------------
-      - name: Restart .NET service
+      - name: Activate new backend
         uses: appleboy/ssh-action@v1.0.0
         with:
           host: ${{ secrets.DROPLET_HOST }}
@@ -108,6 +136,12 @@ jobs:
           key: ${{ secrets.DROPLET_SSH_KEY }}
           port: 274
           script: |
-            sudo systemctl daemon-reload
-            sudo systemctl restart ${{ env.SERVICE_NAME }}
+            sudo systemctl stop ${{ env.SERVICE_NAME }}
+
+            sudo rm -rf ${{ env.DEPLOY_PATH }}/backend_old
+            sudo mv ${{ env.DEPLOY_PATH }}/backend ${{ env.DEPLOY_PATH }}/backend_old || true
+
+            sudo mv ${{ env.DEPLOY_PATH }}/backend_new ${{ env.DEPLOY_PATH }}/backend
+
+            sudo systemctl start ${{ env.SERVICE_NAME }}
             sudo systemctl reload nginx
