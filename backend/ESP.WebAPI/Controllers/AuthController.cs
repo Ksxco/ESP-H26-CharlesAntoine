@@ -5,7 +5,7 @@ using ESP.Application.UseCase;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
-[Route("api/[controller]")]
+[Route("[controller]")]
 public class AuthController : ControllerBase
 {
     private ILoginUseCase _loginUseCase;
