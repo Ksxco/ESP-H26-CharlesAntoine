@@ -19,35 +19,14 @@ public class RegisterUseCase : IRegisterUseCase
 
     public async Task<UtilisateurDto> Execute(UtilisateurDto utilisateurDto)
     {
+        // Valider les données d'entrée
         ValidationResult validationResult = await _validator.ValidateAsync(utilisateurDto);
         if (!validationResult.IsValid)
-        {
             throw new ValidationException(validationResult.Errors);
-        }
-        var utilisateur = new Utilisateur();
-        utilisateur.NomUtilisateur = utilisateurDto.NomUtilisateur;
-        utilisateur.Nom = utilisateurDto.Nom;
-        utilisateur.Prenom = utilisateurDto.Prenom;
-        utilisateur.Adresse = utilisateurDto.Adresse;
-        utilisateur.Ville = utilisateurDto.Ville;
-        utilisateur.Province = utilisateurDto.Province;
-        utilisateur.Telephone = utilisateurDto.Telephone;
-        utilisateur.Courriel = utilisateurDto.Courriel;
-        utilisateur.MotDePasse = utilisateurDto.MotDePasse;
+
+        // Convertir le DTO en entité, enregistrer l'utilisateur et retourner le DTO résultant
+        var utilisateur = UtilisateurMapping.ToEntity(utilisateurDto);
         Utilisateur savedUtilisateur = await _utilisateurRepository.Add(utilisateur);
-        new UtilisateurDto
-        {
-            Id = savedUtilisateur.Id,
-            NomUtilisateur = savedUtilisateur.NomUtilisateur,
-            Nom = savedUtilisateur.Nom,
-            Prenom = savedUtilisateur.Prenom,
-            Adresse = savedUtilisateur.Adresse ?? string.Empty,
-            Ville = savedUtilisateur.Ville ?? string.Empty,
-            Province = savedUtilisateur.Province ?? string.Empty,
-            Telephone = savedUtilisateur.Telephone ?? string.Empty,
-            Courriel = savedUtilisateur.Courriel,
-            MotDePasse = savedUtilisateur.MotDePasse
-        };
-         return utilisateurDto;
+        return UtilisateurMapping.ToDto(savedUtilisateur);
     }
 }
