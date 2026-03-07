@@ -13,6 +13,11 @@ public class Program
 
         var builder = WebApplication.CreateBuilder(args);
 
+        var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION")
+                      ?? builder.Configuration.GetConnectionString("DefaultConnection");
+
+        builder.Configuration["ConnectionStrings:DefaultConnection"] = connectionString;
+
         // Add services to the container.
         builder.Services.AddControllers();
 
