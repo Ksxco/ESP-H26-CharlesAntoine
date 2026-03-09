@@ -127,6 +127,9 @@ jobs:
       # --------------------
       # MIGRATION DB
       # --------------------
+      - name: Install Pomelo MySQL EF Core provider
+        run: |
+          dotnet add backend/ESP.Infrastructure/ESP.Infrastructure.csproj package Pomelo.EntityFrameworkCore.MySql --version 8.0.3
       - name: Apply migrations
         env:
           DB_SERVER: ${{ secrets.DB_SERVER }}
