@@ -6,10 +6,21 @@ export function LoginModal() {
 
     const handleLogin = (data: Login) => {
         try {
-            // Simulate API call
-            console.log("Login data:", data);
-            // Here you would typically call your authentication API
-            alert("Connexion réussie !");
+            async function login() {
+                const response = await fetch("/api/Auth/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                    },
+                    body: JSON.stringify(data),
+                });
+                const result = await response.json();
+                if (!response.ok) {
+                    throw new Error(result.message || "Erreur de connexion. Veuillez réessayer.");
+                }
+                alert("Connexion réussie !");
+            }
+            login();
         } catch (error) {
             console.error("Login error:", error);
             alert("Erreur de connexion. Veuillez réessayer.");

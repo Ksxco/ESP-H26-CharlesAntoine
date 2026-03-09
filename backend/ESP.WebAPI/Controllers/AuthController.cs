@@ -8,10 +8,10 @@ using Microsoft.AspNetCore.Mvc;
 [Route("api/[controller]")]
 public class AuthController : ControllerBase
 {
-    private IAuthUseCase _loginUseCase;
-    public AuthController(IAuthUseCase loginUseCase)
+    private IAuthUseCase _authUseCase;
+    public AuthController(IAuthUseCase authUseCase)
     {
-        _loginUseCase = loginUseCase;
+        _authUseCase = authUseCase;
     }
 
     [HttpPost("login")]
@@ -19,7 +19,7 @@ public class AuthController : ControllerBase
     {
         try
         {
-            var auth = await _loginUseCase.Execute(authDto.Courriel, authDto.MotDePasse);
+            var auth = await _authUseCase.Execute(authDto.Courriel, authDto.MotDePasse);
             return Ok(auth);
         }
         catch (InvalidDataException ex)
