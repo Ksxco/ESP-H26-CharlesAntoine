@@ -127,18 +127,13 @@ jobs:
       # --------------------
       # MIGRATION DB
       # --------------------
-      - name: Debug connection
-        env:
-          DB_CONNECTION: ${{ github.ref == 'refs/heads/main' && secrets.DB_CONNECTION_PROD || secrets.DB_CONNECTION_DEV }}
-        run: |
-          echo $DB_CONNECTION | sed 's/Password=.*/Password=***/'
       - name: Apply migrations
         env:
           DB_CONNECTION: ${{ github.ref == 'refs/heads/main' && secrets.DB_CONNECTION_PROD || secrets.DB_CONNECTION_DEV }}
         run: |
           dotnet ef database update \
-          --project backend/ESP.Infrastructure \
-          --startup-project backend/ESP.API
+          --project backend/ESP.Infrastructure/ESP.Infrastructure.csproj \
+          --startup-project backend/ESP.API/ESP.API.csproj
 
       # --------------------
       # DEPLOY BACKEND SAFELY
