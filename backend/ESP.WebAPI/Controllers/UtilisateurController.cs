@@ -7,18 +7,18 @@ using Microsoft.AspNetCore.Mvc;
 [Route("[controller]")]
 public class UtilisateurController : ControllerBase
 {
-    private IRegisterUseCase _addUseCase;
-    public UtilisateurController(IRegisterUseCase addUseCase)
+    private IUtilisateurUseCase _addUseCase;
+    public UtilisateurController(IUtilisateurUseCase addUseCase)
     {
         _addUseCase = addUseCase;
     }
     [HttpPost("add")]
-    public async Task<ActionResult<UtilisateurDto>> Add([FromBody] UtilisateurDto utilisateurDto)
+    public async Task<ActionResult<UtilisateurDto>> Add([FromBody] CreateUtilisateurDto utilisateurDto)
     {
         try
         {
             var createdUser = await _addUseCase.Execute(utilisateurDto);
-            return CreatedAtAction(nameof(Add), new { id = createdUser.Id }, createdUser);
+            return CreatedAtAction(nameof(Add), new { courriel = createdUser.Courriel }, createdUser);
         }
         catch (TaskCanceledException ex)
         {

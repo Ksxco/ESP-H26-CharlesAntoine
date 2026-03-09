@@ -15,12 +15,12 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("login")]
-    public async Task<ActionResult<AuthDto>> Login([FromBody] UtilisateurDto utilisateurDto)
+    public async Task<ActionResult<AuthDto>> Login([FromBody] AuthDto authDto)
     {
         try
         {
-            var authDto = await _loginUseCase.Execute(utilisateurDto.Courriel, utilisateurDto.MotDePasse);
-            return Ok(authDto);
+            var auth = await _loginUseCase.Execute(authDto.Courriel, authDto.MotDePasse);
+            return Ok(auth);
         }
         catch (InvalidDataException ex)
         {

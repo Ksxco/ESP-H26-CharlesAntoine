@@ -1,5 +1,6 @@
 ﻿using ESP.Application.Service;
 using ESP.Application.UseCase;
+using ESP.Domain.Interfaces.Repositories;
 using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
 using System.Reflection;
@@ -14,7 +15,7 @@ public static class DependencyInjection
 
         // cette ligne ajoute les use cases
         services.AddScoped<IAuthUseCase, AuthUseCase>();
-        services.AddScoped<IRegisterUseCase, RegisterUseCase>();
+        services.AddScoped<IUtilisateurUseCase, UtilisateurUseCase>();
 
         return services;
     }

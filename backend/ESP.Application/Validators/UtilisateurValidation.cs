@@ -4,10 +4,10 @@ using FluentValidation;
 
 namespace ESP.Application.Validators;
 
-public class UtilisateurValidation : AbstractValidator<CreateUtilisateurDto>
+public class UtilisateurValidator : AbstractValidator<CreateUtilisateurDto>
 {
     // Validation pour la création d'un utilisateur
-    public UtilisateurValidation()
+    public UtilisateurValidator()
     {
         RuleFor(x => x.NomUtilisateur)
             .NotEmpty().WithMessage("Le nom d'utilisateur est requis.")

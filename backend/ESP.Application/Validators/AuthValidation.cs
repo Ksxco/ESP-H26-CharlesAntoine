@@ -4,10 +4,10 @@ using FluentValidation;
 
 namespace ESP.Application.Validators;
 
-public class AuthValidation : AbstractValidator<AuthDto>
+public class AuthValidator : AbstractValidator<AuthDto>
 {
     // Validation pour la connexion d'un utilisateur
-    public AuthValidation()
+    public AuthValidator()
     {
         RuleFor(x => x.Courriel)
             .NotEmpty().WithMessage("L'email est requis.")
