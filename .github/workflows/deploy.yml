@@ -24,7 +24,7 @@ jobs:
           dotnet-version: 8.0.x
 
       - name: Install EF CLI
-        run: dotnet tool install --global dotnet-ef
+        run: dotnet tool install --global dotnet-ef --version 8.*
       
       - name: Add tools to PATH
         run: echo "$HOME/.dotnet/tools" >> $GITHUB_PATH
