@@ -128,7 +128,10 @@ jobs:
       - name: Apply migrations
         env:
           DB_CONNECTION: ${{ github.ref == 'refs/heads/main' && secrets.DB_CONNECTION_PROD || secrets.DB_CONNECTION_DEV }}
-        run: dotnet ef database update --project backend/ESP.Infrastructure
+        run: |
+          dotnet ef database update \
+          --project backend/ESP.Infrastructure \
+          --startup-project backend/ESP.API
 
       # --------------------
       # DEPLOY BACKEND SAFELY
