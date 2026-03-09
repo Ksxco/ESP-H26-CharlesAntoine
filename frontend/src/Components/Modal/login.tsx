@@ -7,7 +7,7 @@ export function LoginModal() {
     const handleLogin = (data: Login) => {
         try {
             async function login() {
-                const response = await fetch("/api/Auth/login", {
+                const response = await fetch("https://localhost:7227/api/Auth/login", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
