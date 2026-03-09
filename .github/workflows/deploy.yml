@@ -136,7 +136,6 @@ jobs:
         env:
           DB_CONNECTION: ${{ github.ref == 'refs/heads/main' && secrets.DB_CONNECTION_PROD || secrets.DB_CONNECTION_DEV }}
         run: |
-          cd ${{ env.DEPLOY_PATH }}/
           dotnet ef database update \
           --project backend/ESP.Infrastructure \
           --startup-project backend/ESP.API
