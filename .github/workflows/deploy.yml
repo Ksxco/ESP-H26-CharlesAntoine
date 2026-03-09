@@ -73,7 +73,6 @@ jobs:
         with:
           host: ${{ secrets.DROPLET_HOST }}
           username: ${{ secrets.DROPLET_USER }}
-          password: ${{ secrets.DROPLET_USER_PASSWORD }}
           key: ${{ secrets.DROPLET_SSH_KEY }}
           port: 274
           script: |
@@ -88,12 +87,12 @@ jobs:
         with:
           host: ${{ secrets.DROPLET_HOST }}
           username: ${{ secrets.DROPLET_USER }}
-          password: ${{ secrets.DROPLET_USER_PASSWORD }}
           key: ${{ secrets.DROPLET_SSH_KEY }}
           port: 274
           script: |
             sudo rm -rf ${{ env.DEPLOY_PATH }}/backend_new
             sudo mkdir -p ${{ env.DEPLOY_PATH }}/backend_new
+            sudo chown ${{ secrets.DROPLET_USER }} ${{ env.DEPLOY_PATH }}/backend_new
 
 
       # --------------------
@@ -139,7 +138,6 @@ jobs:
         with:
           host: ${{ secrets.DROPLET_HOST }}
           username: ${{ secrets.DROPLET_USER }}
-          password: ${{ secrets.DROPLET_USER_PASSWORD }}
           key: ${{ secrets.DROPLET_SSH_KEY }}
           port: 274
           script: |
