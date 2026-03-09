@@ -12,7 +12,7 @@ public class UtilisateurController : ControllerBase
     {
         _addUseCase = addUseCase;
     }
-    [HttpPost]
+    [HttpPost("add")]
     public async Task<ActionResult<UtilisateurDto>> Add([FromBody] UtilisateurDto utilisateurDto)
     {
         try
