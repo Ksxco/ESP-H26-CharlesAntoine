@@ -129,11 +129,16 @@ jobs:
       # --------------------
       - name: Apply migrations
         env:
-          DB_CONNECTION: ${{ github.ref == 'refs/heads/main' && secrets.DB_CONNECTION_PROD || secrets.DB_CONNECTION_DEV }}
+          DB_SERVER: ${{ secrets.DB_SERVER }}
+          DB_PORT: ${{ secrets.DB_PORT }}
+          DB_DATABASE: ${{ github.ref == 'refs/heads/main' && secrets.DB_DATABASE_PROD || secrets.DB_DATABASE_DEV }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
         run: |
+          export PATH="$HOME/.dotnet/tools:$PATH"
           dotnet ef database update \
-          --project backend/ESP.Infrastructure/ESP.Infrastructure.csproj \
-          --startup-project backend/ESP.WebAPI/ESP.API.csproj
+            --project backend/ESP.Infrastructure/ESP.Infrastructure.csproj \
+            --startup-project backend/ESP.WebAPI/ESP.API.csproj
 
       # --------------------
       # DEPLOY BACKEND SAFELY
