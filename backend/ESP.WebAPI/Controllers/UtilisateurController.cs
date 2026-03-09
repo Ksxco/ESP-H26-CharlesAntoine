@@ -4,7 +4,7 @@ using ESP.Application.UseCase;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
-[Route("[controller]")]
+[Route("api/[controller]")]
 public class UtilisateurController : ControllerBase
 {
     private IUtilisateurUseCase _addUseCase;
@@ -13,7 +13,7 @@ public class UtilisateurController : ControllerBase
         _addUseCase = addUseCase;
     }
     [HttpPost("add")]
-    public async Task<ActionResult<UtilisateurDto>> Add([FromBody] CreateUtilisateurDto utilisateurDto)
+    public async Task<ActionResult<CreateUtilisateurDto>> Add([FromBody] CreateUtilisateurDto utilisateurDto)
     {
         try
         {
