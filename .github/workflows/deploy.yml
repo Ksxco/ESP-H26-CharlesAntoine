@@ -133,7 +133,7 @@ jobs:
         run: |
           dotnet ef database update \
           --project backend/ESP.Infrastructure/ESP.Infrastructure.csproj \
-          --startup-project backend/ESP.API/ESP.API.csproj
+          --startup-project backend/ESP.WebAPI/ESP.WebAPI.csproj
 
       # --------------------
       # DEPLOY BACKEND SAFELY
