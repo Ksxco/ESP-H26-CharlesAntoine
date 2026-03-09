@@ -57,7 +57,6 @@ jobs:
       # --------------------
       - name: Set deployment path
         run: |
-          echo "USER=charles" >> $GITHUB_ENV
           if [ "${{ env.ENVIRONMENT }}" = "main" ]; then
             echo "DEPLOY_PATH=/var/www/H26-ESP-CharlesAntoine/prod" >> $GITHUB_ENV
             echo "SERVICE_NAME=esp-prod" >> $GITHUB_ENV
@@ -93,7 +92,7 @@ jobs:
           script: |
             sudo rm -rf ${{ env.DEPLOY_PATH }}/backend_new
             sudo mkdir -p ${{ env.DEPLOY_PATH }}/backend_new
-            sudo chown ${{ env.USER }} ${{ env.DEPLOY_PATH }}/backend_new
+            sudo chown charles ${{ env.DEPLOY_PATH }}/backend_new
 
 
       # --------------------
