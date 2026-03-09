@@ -16,8 +16,7 @@ public static class UtilisateurMapping
             Ville = entity.Ville ?? string.Empty,
             Province = entity.Province ?? string.Empty,
             Telephone = entity.Telephone ?? string.Empty,
-            Courriel = entity.Courriel,
-            MotDePasse = entity.MotDePasse
+            Courriel = entity.Courriel
         };
     }
     // Mapping inverse du DTO UtilisateurDto vers l'entité Utilisateur
@@ -26,6 +25,37 @@ public static class UtilisateurMapping
         return new Utilisateur
         {
             Id = dto.Id,
+            NomUtilisateur = dto.NomUtilisateur,
+            Nom = dto.Nom,
+            Prenom = dto.Prenom,
+            Adresse = dto.Adresse,
+            Ville = dto.Ville,
+            Province = dto.Province,
+            Telephone = dto.Telephone,
+            Courriel = dto.Courriel
+        };
+    }
+    // Mapping entre l'entité Utilisateur et le DTO CreateUtilisateurDto
+    public static CreateUtilisateurDto ToDtoCreate(this Utilisateur entity)
+    {
+        return new CreateUtilisateurDto
+        {
+            NomUtilisateur = entity.NomUtilisateur,
+            Nom = entity.Nom,
+            Prenom = entity.Prenom,
+            Adresse = entity.Adresse ?? string.Empty,
+            Ville = entity.Ville ?? string.Empty,
+            Province = entity.Province ?? string.Empty,
+            Telephone = entity.Telephone ?? string.Empty,
+            Courriel = entity.Courriel,
+            MotDePasse = entity.MotDePasse
+        };
+    }
+    // Mapping inverse du DTO CreateUtilisateurDto vers l'entité Utilisateur
+    public static Utilisateur ToEntityCreate(this CreateUtilisateurDto dto)
+    {
+        return new Utilisateur
+        {
             NomUtilisateur = dto.NomUtilisateur,
             Nom = dto.Nom,
             Prenom = dto.Prenom,

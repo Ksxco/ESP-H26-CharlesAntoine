@@ -6,18 +6,18 @@ using FluentValidation.Results;
 
 namespace ESP.Application.UseCase;
 
-public class RegisterUseCase : IRegisterUseCase
+public class UtilisateurUseCase : IUtilisateurUseCase
 {
     private readonly IUtilisateurRepo _utilisateurRepository;
-    private readonly IValidator<UtilisateurDto> _validator;
+    private readonly IValidator<CreateUtilisateurDto> _validator;
 
-    public RegisterUseCase(IUtilisateurRepo utilisateurRepository, IValidator<UtilisateurDto> validator)
+    public UtilisateurUseCase(IUtilisateurRepo utilisateurRepository, IValidator<CreateUtilisateurDto> validator)
     {
         _utilisateurRepository = utilisateurRepository;
         _validator = validator;
     }
 
-    public async Task<UtilisateurDto> Execute(UtilisateurDto utilisateurDto)
+    public async Task<CreateUtilisateurDto> Execute(CreateUtilisateurDto utilisateurDto)
     {
         // Valider les données d'entrée
         ValidationResult validationResult = await _validator.ValidateAsync(utilisateurDto);
@@ -25,8 +25,7 @@ public class RegisterUseCase : IRegisterUseCase
             throw new ValidationException(validationResult.Errors);
 
         // Convertir le DTO en entité, enregistrer l'utilisateur et retourner le DTO résultant
-        var utilisateur = UtilisateurMapping.ToEntity(utilisateurDto);
-        Utilisateur savedUtilisateur = await _utilisateurRepository.Add(utilisateur);
-        return UtilisateurMapping.ToDto(savedUtilisateur);
+        var user = UtilisateurMapping.ToEntityCreate(utilisateurDto);
+        return await _utilisateurRepository.Add(user).ContinueWith(task => UtilisateurMapping.ToDtoCreate(task.Result));
     }
 }

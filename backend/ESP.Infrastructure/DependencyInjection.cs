@@ -1,4 +1,5 @@
 ﻿using ESP.Domain.Interfaces.Repositories;
+using ESP.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -17,6 +18,9 @@ public static class DependencyInjection
                 new MySqlServerVersion(new Version(8, 0, 45)),
                 b => b.MigrationsAssembly(typeof(AppDbContext).Assembly.FullName)
             ));
+
+        services.AddScoped<IUtilisateurRepo, UtilisateurRepo>();
+        services.AddScoped<IAuthRepo, AuthRepo>();
 
 
         return services;
