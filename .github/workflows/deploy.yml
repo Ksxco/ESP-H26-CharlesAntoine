@@ -94,7 +94,7 @@ jobs:
           script: |
             sudo rm -rf ${{ env.DEPLOY_PATH }}/backend_new
             sudo mkdir -p ${{ env.DEPLOY_PATH }}/backend_new
-            sudo chown $DROPLET_USER ${{ env.DEPLOY_PATH }}/backend_new
+            sudo chown ${{ env.DROPLET_USER }} ${{ env.DEPLOY_PATH }}/backend_new
 
 
       # --------------------
