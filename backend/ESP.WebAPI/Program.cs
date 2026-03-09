@@ -14,10 +14,12 @@ public class Program
 
         var builder = WebApplication.CreateBuilder(args);
 
-        var connectionString = Environment.GetEnvironmentVariable("DB_CONNECTION")
-                      ?? builder.Configuration.GetConnectionString("DefaultConnection");
-
-        builder.Configuration["ConnectionStrings:DefaultConnection"] = connectionString;
+        // Configure appsettings.json and environment-specific appsettings.{Environment}.json
+        builder.Configuration
+            .SetBasePath(builder.Environment.ContentRootPath)
+            .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+            .AddJsonFile($"appsettings.{builder.Environment.EnvironmentName}.json", optional: true)
+            .AddEnvironmentVariables();
 
         // Add services to the container.
         builder.Services.AddControllers();
