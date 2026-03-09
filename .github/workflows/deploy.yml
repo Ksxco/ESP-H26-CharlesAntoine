@@ -76,11 +76,12 @@ jobs:
           key: ${{ secrets.DROPLET_SSH_KEY }}
           port: 274
           script: |
+            set -e
             sudo rm -rf ${{ env.DEPLOY_PATH }}/backend/*
             sudo rm -rf ${{ env.DEPLOY_PATH }}/frontend/*
       
       # --------------------
-      # CLEAN TEMP DIRECTORY
+      # PREPARE TEMP DIRECTORY
       # --------------------
       - name: Prepare temp directory
         uses: appleboy/ssh-action@v1.0.0
@@ -90,9 +91,10 @@ jobs:
           key: ${{ secrets.DROPLET_SSH_KEY }}
           port: 274
           script: |
+            set -e
             sudo rm -rf ${{ env.DEPLOY_PATH }}/backend_new
             sudo mkdir -p ${{ env.DEPLOY_PATH }}/backend_new
-            sudo chown charles ${{ env.DEPLOY_PATH }}/backend_new
+            sudo chown ${{ secrets.DROPLET_USER }} ${{ env.DEPLOY_PATH }}/backend_new
 
 
       # --------------------
@@ -125,10 +127,16 @@ jobs:
       # --------------------
       # MIGRATION DB
       # --------------------
+      - name: Debug connection
+        env:
+          DB_CONNECTION: ${{ github.ref == 'refs/heads/main' && secrets.DB_CONNECTION_PROD || secrets.DB_CONNECTION_DEV }}
+        run: |
+          echo $DB_CONNECTION | sed 's/Password=.*/Password=***/'
       - name: Apply migrations
         env:
           DB_CONNECTION: ${{ github.ref == 'refs/heads/main' && secrets.DB_CONNECTION_PROD || secrets.DB_CONNECTION_DEV }}
         run: |
+          cd ${{ env.DEPLOY_PATH }}/
           dotnet ef database update \
           --project backend/ESP.Infrastructure \
           --startup-project backend/ESP.API
