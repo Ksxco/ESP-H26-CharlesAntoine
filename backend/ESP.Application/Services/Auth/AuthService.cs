@@ -8,19 +8,18 @@ namespace ESP.Application.Services.Auth;
 
 public class AuthService : IAuthService
 {
-    private readonly IUtilisateurRepo _utilisateurRepo;
-    public AuthService(IUtilisateurRepo utilisateurRepo)
+    private readonly IAuthRepo _authRepo;
+    public AuthService(IAuthRepo authRepo)
     {
-        _utilisateurRepo = utilisateurRepo;
+        _authRepo = authRepo;
     }
     public async Task<AuthDto> Login(string email, string motDePasse)
     {
-        var user = await _utilisateurRepo.FindByEmail(email);
+        var user = await _authRepo.FindByEmail(email);
         if (user != null && user.MotDePasse == motDePasse)
         {
             return new AuthDto
             {
-                NomUtilisateur = user.NomUtilisateur,
                 Courriel = user.Courriel,
                 MotDePasse = user.MotDePasse
             };

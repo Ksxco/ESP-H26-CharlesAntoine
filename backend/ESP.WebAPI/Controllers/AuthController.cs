@@ -8,8 +8,8 @@ using Microsoft.AspNetCore.Mvc;
 [Route("[controller]")]
 public class AuthController : ControllerBase
 {
-    private ILoginUseCase _loginUseCase;
-    public AuthController(ILoginUseCase loginUseCase)
+    private IAuthUseCase _loginUseCase;
+    public AuthController(IAuthUseCase loginUseCase)
     {
         _loginUseCase = loginUseCase;
     }

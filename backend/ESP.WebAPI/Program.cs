@@ -3,6 +3,7 @@
 using ESP.Application;
 using ESP.Infrastructure;
 using DotNetEnv;
+using ESP.Application.UseCase;
 
 public class Program
 {
@@ -23,6 +24,9 @@ public class Program
 
         // Add Application Layer
         builder.Services.AddApplication();
+
+        builder.Services.AddScoped<IAuthUseCase, AuthUseCase>();
+        builder.Services.AddScoped<IRegisterUseCase, RegisterUseCase>();
 
         // Add Infrastructure Layer
         builder.Services.AddInfrastructure(builder.Configuration);
