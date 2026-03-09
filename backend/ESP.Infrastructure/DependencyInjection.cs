@@ -12,9 +12,12 @@ public static class DependencyInjection
     {
         // Register DbContext
         services.AddDbContext<AppDbContext>(options =>
-            options.UseSqlServer(
+            options.UseMySql(
                 configuration.GetConnectionString("DefaultConnection"),
-                b => b.MigrationsAssembly(typeof(AppDbContext).Assembly.FullName)));
+                new MySqlServerVersion(new Version(8, 0, 45)),
+                b => b.MigrationsAssembly(typeof(AppDbContext).Assembly.FullName)
+            ));
+
 
         return services;
     }
