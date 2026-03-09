@@ -4,7 +4,7 @@ using ESP.Application.UseCase;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
-[Route("[controller]")]
+[Route("api/[controller]")]
 public class UtilisateurController : ControllerBase
 {
     private IRegisterUseCase _addUseCase;
