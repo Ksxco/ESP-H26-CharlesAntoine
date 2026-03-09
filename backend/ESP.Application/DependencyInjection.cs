@@ -12,6 +12,10 @@ public static class DependencyInjection
         // cette ligne ajoute les validators
         services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 
+        // cette ligne ajoute les use cases
+        services.AddScoped<IAuthUseCase, AuthUseCase>();
+        services.AddScoped<IRegisterUseCase, RegisterUseCase>();
+
         return services;
     }
 }
