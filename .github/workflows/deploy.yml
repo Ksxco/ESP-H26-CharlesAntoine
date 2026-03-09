@@ -23,6 +23,12 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
+      - name: Install EF CLI
+        run: dotnet tool install --global dotnet-ef
+      
+      - name: Add tools to PATH
+        run: echo "$HOME/.dotnet/tools" >> $GITHUB_PATH
+
       - name: Publish backend
         run: |
           dotnet restore ./backend
@@ -58,14 +64,6 @@ jobs:
             echo "DEPLOY_PATH=/var/www/H26-ESP-CharlesAntoine/dev" >> $GITHUB_ENV
             echo "SERVICE_NAME=esp-dev" >> $GITHUB_ENV
           fi
-
-      # --------------------
-      # MIGRATION
-      # --------------------
-      - name: Apply migrations
-        env:
-          DB_CONNECTION: ${{ github.ref == 'refs/heads/main' && secrets.DB_CONNECTION_PROD || secrets.DB_CONNECTION_DEV }}
-        run: dotnet ef database update --project backend/ESP.Infrastructure
       
       # --------------------
       # CLEAN OLD FILES
@@ -124,6 +122,13 @@ jobs:
           source: "frontend/dist/*"
           target: "${{ env.DEPLOY_PATH }}/frontend"
 
+      # --------------------
+      # MIGRATION DB
+      # --------------------
+      - name: Apply migrations
+        env:
+          DB_CONNECTION: ${{ github.ref == 'refs/heads/main' && secrets.DB_CONNECTION_PROD || secrets.DB_CONNECTION_DEV }}
+        run: dotnet ef database update --project backend/ESP.Infrastructure
 
       # --------------------
       # DEPLOY BACKEND SAFELY
