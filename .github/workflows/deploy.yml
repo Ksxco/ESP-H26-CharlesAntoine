@@ -23,6 +23,12 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
+      - name: Install EF CLI
+        run: dotnet tool install --global dotnet-ef --version 8.*
+      
+      - name: Add tools to PATH
+        run: echo "$HOME/.dotnet/tools" >> $GITHUB_PATH
+
       - name: Publish backend
         run: |
           dotnet restore ./backend
@@ -58,14 +64,6 @@ jobs:
             echo "DEPLOY_PATH=/var/www/H26-ESP-CharlesAntoine/dev" >> $GITHUB_ENV
             echo "SERVICE_NAME=esp-dev" >> $GITHUB_ENV
           fi
-
-      # --------------------
-      # MIGRATION
-      # --------------------
-      - name: Apply migrations
-        env:
-          DB_CONNECTION: ${{ github.ref == 'refs/heads/main' && secrets.DB_CONNECTION_PROD || secrets.DB_CONNECTION_DEV }}
-        run: dotnet ef database update --project backend/ESP.Infrastructure
       
       # --------------------
       # CLEAN OLD FILES
@@ -75,15 +73,15 @@ jobs:
         with:
           host: ${{ secrets.DROPLET_HOST }}
           username: ${{ secrets.DROPLET_USER }}
-          password: ${{ secrets.DROPLET_USER_PASSWORD }}
           key: ${{ secrets.DROPLET_SSH_KEY }}
           port: 274
           script: |
+            set -e
             sudo rm -rf ${{ env.DEPLOY_PATH }}/backend/*
             sudo rm -rf ${{ env.DEPLOY_PATH }}/frontend/*
       
       # --------------------
-      # CLEAN TEMP DIRECTORY
+      # PREPARE TEMP DIRECTORY
       # --------------------
       - name: Prepare temp directory
         uses: appleboy/ssh-action@v1.0.0
@@ -93,8 +91,10 @@ jobs:
           key: ${{ secrets.DROPLET_SSH_KEY }}
           port: 274
           script: |
+            set -e
             sudo rm -rf ${{ env.DEPLOY_PATH }}/backend_new
             sudo mkdir -p ${{ env.DEPLOY_PATH }}/backend_new
+            sudo chown ${{ secrets.DROPLET_USER }} ${{ env.DEPLOY_PATH }}/backend_new
 
 
       # --------------------
@@ -124,6 +124,21 @@ jobs:
           source: "frontend/dist/*"
           target: "${{ env.DEPLOY_PATH }}/frontend"
 
+      # --------------------
+      # MIGRATION DB
+      # --------------------
+      - name: Apply migrations
+        env:
+          DB_SERVER: ${{ secrets.DB_SERVER }}
+          DB_PORT: ${{ secrets.DB_PORT }}
+          DB_DATABASE: ${{ github.ref == 'refs/heads/main' && secrets.DB_DATABASE_PROD || secrets.DB_DATABASE_DEV }}
+          DB_USER: ${{ secrets.DB_USER }}
+          DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
+        run: |
+          export PATH="$HOME/.dotnet/tools:$PATH"
+          dotnet ef database update \
+            --project backend/ESP.Infrastructure/ESP.Infrastructure.csproj \
+            --startup-project backend/ESP.WebAPI/ESP.API.csproj
 
       # --------------------
       # DEPLOY BACKEND SAFELY
