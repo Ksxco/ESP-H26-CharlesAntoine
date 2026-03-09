@@ -39,12 +39,12 @@ public partial class AppDbContext : DbContext
             Env.Load();
             
             var server = Environment.GetEnvironmentVariable("DB_SERVER");
-            var port = Environment.GetEnvironmentVariable("DB_PORT");
+            var port = Environment.GetEnvironmentVariable("DB_PORT") ?? "3306";
             var database = Environment.GetEnvironmentVariable("DB_DATABASE");
             var user = Environment.GetEnvironmentVariable("DB_USER");
             var password = Environment.GetEnvironmentVariable("DB_PASSWORD");
             
-            var connectionString = $"server={server};port={port};database={database};uid={user};password={password}";
+            var connectionString = $"server={server};port={port};database={database};uid={user};password={password};SslMode=Preferred";
             
             optionsBuilder.UseMySql(connectionString, Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.45-mysql"));
         }
