@@ -2,7 +2,7 @@
 
 namespace ESP.Application.UseCase;
 
-public interface ILoginUseCase
+public interface IAuthUseCase
 {
     public Task<AuthDto> Execute(string email, string motDePasse);
 }
