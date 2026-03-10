@@ -141,7 +141,8 @@ jobs:
           export PATH="$HOME/.dotnet/tools:$PATH"
           dotnet ef database update \
             --project backend/ESP.Infrastructure/ESP.Infrastructure.csproj \
-            --startup-project backend/ESP.WebAPI/ESP.API.csproj
+            --startup-project backend/ESP.WebAPI/ESP.API.csproj \
+            --context AppDbContext
 
       # --------------------
       # DEPLOY BACKEND SAFELY
