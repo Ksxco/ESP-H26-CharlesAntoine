@@ -2,12 +2,13 @@
 
 source backend/.env
 
-echo "Syncing local database to DEV server..."
+echo "Exporting local database..."
 
-mysqldump -u $LOCAL_USER -p $LOCAL_DB \
+mysqldump -u $LOCAL_USER -p$LOCAL_PASSWORD $LOCAL_DB \
 --no-create-info \
 --skip-triggers \
-| ssh $REMOTE_HOST \
+--insert-ignore \
+| ssh $REMOTE_HOST -p $REMOTE_PORT \
 "mysql -u $REMOTE_USER -p$REMOTE_PASSWORD $REMOTE_DB"
 
-echo "Done."
+echo "Database synced to DEV server."
