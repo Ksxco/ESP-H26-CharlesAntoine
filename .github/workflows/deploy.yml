@@ -2,7 +2,7 @@ name: Deploy Challenger App
 
 on:
   push:
-    branches: [ "main", "dev" ]
+    branches: [ "PROD", "dev" ]
 
 jobs:
   deploy:
@@ -57,7 +57,7 @@ jobs:
       # --------------------
       - name: Set deployment path
         run: |
-          if [ "${{ env.ENVIRONMENT }}" = "main" ]; then
+          if [ "${{ env.ENVIRONMENT }}" = "PROD" ]; then
             echo "DEPLOY_PATH=/var/www/H26-ESP-CharlesAntoine/prod" >> $GITHUB_ENV
             echo "SERVICE_NAME=esp-prod" >> $GITHUB_ENV
           else
@@ -134,7 +134,7 @@ jobs:
         env:
           DB_SERVER: ${{ secrets.DB_SERVER }}
           DB_PORT: ${{ secrets.DB_PORT }}
-          DB_DATABASE: ${{ github.ref == 'refs/heads/main' && secrets.DB_DATABASE_PROD || secrets.DB_DATABASE_DEV }}
+          DB_DATABASE: ${{ github.ref == 'refs/heads/PROD' && secrets.DB_DATABASE_PROD || secrets.DB_DATABASE_DEV }}
           DB_USER: ${{ secrets.DB_USER }}
           DB_PASSWORD: ${{ secrets.DB_PASSWORD }}
         run: |
