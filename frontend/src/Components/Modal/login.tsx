@@ -2,12 +2,14 @@ import { ModalComponent } from "./modal";
 import Button from '@mui/material/Button';
 import type { Login } from "../../Models/Login";
 
+const API_URL = import.meta.env.VITE_API_URL;
+
 export function LoginModal() {
 
     const handleLogin = (data: Login) => {
         try {
             async function login() {
-                const response = await fetch("https://localhost:7227/api/Auth/login", {
+                const response = await fetch(`${API_URL}/Auth/login`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
