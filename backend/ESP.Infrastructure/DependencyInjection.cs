@@ -16,7 +16,11 @@ public static class DependencyInjection
             options.UseMySql(
                 configuration.GetConnectionString("DefaultConnection"),
                 new MySqlServerVersion(new Version(8, 0, 45)),
-                b => b.MigrationsAssembly(typeof(AppDbContext).Assembly.FullName)
+                b =>
+                {
+                    b.MigrationsAssembly(typeof(AppDbContext).Assembly.FullName);
+                    b.MigrationsHistoryTable("__EFMigrationsHistory");
+                }
             ));
 
         services.AddScoped<IUtilisateurRepo, UtilisateurRepo>();
