@@ -3,7 +3,6 @@ using ESP.Application.Exceptions;
 using ESP.Domain.Interfaces.Repositories;
 using System.Security.Authentication;
 using Microsoft.AspNetCore.Identity;
-using ESP.Application.Utilities.Hashing;
 
 namespace ESP.Application.Services.Utilisateur;
 
@@ -32,7 +31,6 @@ public class UtilisateurService : IUtilisateurService
             throw new TaskCanceledException("Un utilisateur avec cet email existe déjà.");
         }
         var newUser = UtilisateurMapping.ToEntity(utilisateurDto);
-        newUser.MotDePasse = Hashing.HashPassword(newUser).MotDePasse;
         var createdUser = await _utilisateurRepo.Add(newUser);
         return UtilisateurMapping.ToDto(createdUser);
     }
