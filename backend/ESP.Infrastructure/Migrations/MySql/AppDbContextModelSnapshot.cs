@@ -270,6 +270,12 @@ namespace ESP.Infrastructure.Migrations.MySql
                         .HasColumnType("varchar(100)")
                         .HasColumnName("courriel");
 
+                    b.Property<bool>("EstAdmin")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("tinyint(1)")
+                        .HasDefaultValue(false)
+                        .HasColumnName("est_admin");
+
                     b.Property<string>("MotDePasse")
                         .IsRequired()
                         .HasMaxLength(255)
