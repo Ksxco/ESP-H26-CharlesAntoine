@@ -18,6 +18,8 @@ public partial class Utilisateur
 
     public string? Telephone { get; set; }
 
+    public bool EstAdmin { get; set; } = false;
+
     public string Courriel { get; set; } = null!;
 
     public string MotDePasse { get; set; } = null!;

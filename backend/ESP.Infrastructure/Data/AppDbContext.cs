@@ -301,6 +301,10 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.Ville)
                 .HasMaxLength(255)
                 .HasColumnName("ville");
+            entity.Property(e => e.EstAdmin)
+                .HasConversion<bool>()
+                .HasDefaultValue(false)
+                .HasColumnName("est_admin");
         });
 
         OnModelCreatingPartial(modelBuilder);

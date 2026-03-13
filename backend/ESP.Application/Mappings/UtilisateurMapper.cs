@@ -28,10 +28,10 @@ public static class UtilisateurMapping
             NomUtilisateur = dto.NomUtilisateur,
             Nom = dto.Nom,
             Prenom = dto.Prenom,
-            Adresse = dto.Adresse,
-            Ville = dto.Ville,
-            Province = dto.Province,
-            Telephone = dto.Telephone,
+            Adresse = dto.Adresse ?? string.Empty,
+            Ville = dto.Ville ?? string.Empty,
+            Province = dto.Province ?? string.Empty,
+            Telephone = dto.Telephone ?? string.Empty,
             Courriel = dto.Courriel
         };
     }
@@ -59,10 +59,10 @@ public static class UtilisateurMapping
             NomUtilisateur = dto.NomUtilisateur,
             Nom = dto.Nom,
             Prenom = dto.Prenom,
-            Adresse = dto.Adresse,
-            Ville = dto.Ville,
-            Province = dto.Province,
-            Telephone = dto.Telephone,
+            Adresse = dto.Adresse ?? string.Empty,
+            Ville = dto.Ville ?? string.Empty,
+            Province = dto.Province ?? string.Empty,
+            Telephone = dto.Telephone ?? string.Empty,
             Courriel = dto.Courriel,
             MotDePasse = dto.MotDePasse
         };
