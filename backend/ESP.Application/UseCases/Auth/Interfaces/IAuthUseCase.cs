@@ -4,5 +4,5 @@ namespace ESP.Application.UseCase;
 
 public interface IAuthUseCase
 {
-    public Task<AuthDto> Execute(string email, string motDePasse);
+    public Task<string> Execute(string email, string motDePasse);
 }

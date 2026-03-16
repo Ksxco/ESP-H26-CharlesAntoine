@@ -30,6 +30,7 @@ public class UtilisateurConfiguration : IEntityTypeConfiguration<Utilisateur>
         builder.Property(t => t.MotDePasse)
             .IsRequired()
             .HasMaxLength(255);
-
+        builder.Property(t => t.EstAdmin)
+            .IsRequired();
     }
 }

@@ -1,11 +1,14 @@
 ﻿using ESP.Application.Entities;
-using ESP.Application.Service;
 using ESP.Application.UseCase;
-using ESP.Domain.Interfaces.Repositories;
 using FluentValidation;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.IdentityModel.Tokens;
 using System.Reflection;
+using System.Runtime.CompilerServices;
+using System.Text;
 
 namespace ESP.Application;
 public static class DependencyInjection

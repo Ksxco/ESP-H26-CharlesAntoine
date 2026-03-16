@@ -11,6 +11,7 @@ public class CreateUtilisateurDto
     public string Telephone { get; set; }
     public string Courriel { get; set; }
     public string MotDePasse { get; set; }
+    public bool EstAdmin { get; set; }
 
     public CreateUtilisateurDto() { }
 

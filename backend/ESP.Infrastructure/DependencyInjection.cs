@@ -1,8 +1,13 @@
-﻿using ESP.Domain.Interfaces.Repositories;
+﻿using ESP.Application.Interfaces;
+using ESP.Domain.Interfaces.Repositories;
+using ESP.Infrastructure.Provider;
 using ESP.Infrastructure.Repositories;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.IdentityModel.Tokens;
+using System.Text;
 
 namespace ESP.Infrastructure;
 public static class DependencyInjection
@@ -16,16 +21,31 @@ public static class DependencyInjection
             options.UseMySql(
                 configuration.GetConnectionString("DefaultConnection"),
                 new MySqlServerVersion(new Version(8, 0, 45)),
-                b =>
-                {
-                    b.MigrationsAssembly(typeof(AppDbContext).Assembly.FullName);
-                    b.MigrationsHistoryTable("__EFMigrationsHistory");
-                }
+                b => b.MigrationsAssembly(typeof(AppDbContext).Assembly.FullName)
             ));
 
         services.AddScoped<IUtilisateurRepo, UtilisateurRepo>();
         services.AddScoped<IAuthRepo, AuthRepo>();
 
+        // cette ligne ajoute les providers et definit les configurations pour le token
+        services.AddScoped<ITokenProvider, TokenProvider>();
+        services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+            .AddJwtBearer(options =>
+            {
+                options.RequireHttpsMetadata = false;
+                options.TokenValidationParameters = new TokenValidationParameters
+                {
+                    ValidateIssuer = true,
+                    ValidateAudience = true,
+                    ValidateLifetime = true,
+                    ValidateIssuerSigningKey = true,
+
+                    ValidIssuer = configuration["Jwt:Issuer"],
+                    ValidAudience = configuration["Jwt:Audience"],
+                    IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(configuration["Jwt:SecretKey"])),
+                    ClockSkew = TimeSpan.Zero
+                };
+            });
 
         return services;
     }

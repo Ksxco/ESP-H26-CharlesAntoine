@@ -1,5 +1,4 @@
 ﻿using ESP.Application.DTOS.Utilisateur;
-using ESP.Application.Exceptions;
 using ESP.Application.UseCase;
 using Microsoft.AspNetCore.Mvc;
 
