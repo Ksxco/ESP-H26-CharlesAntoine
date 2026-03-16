@@ -1,6 +1,4 @@
 ﻿using ESP.Application.DTOS.Auth;
-using ESP.Application.DTOS.Utilisateur;
-using ESP.Application.Exceptions;
 using ESP.Application.UseCase;
 using Microsoft.AspNetCore.Mvc;
 
@@ -19,8 +17,8 @@ public class AuthController : ControllerBase
     {
         try
         {
-            var auth = await _authUseCase.Execute(authDto.Courriel, authDto.MotDePasse);
-            return Ok(auth);
+            var user = await _authUseCase.Execute(authDto.Courriel, authDto.MotDePasse);
+            return Ok(user);
         }
         catch (InvalidDataException ex)
         {

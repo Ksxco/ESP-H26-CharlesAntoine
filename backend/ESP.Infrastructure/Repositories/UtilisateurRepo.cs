@@ -17,14 +17,14 @@ public class UtilisateurRepo : IUtilisateurRepo
     {
         return await _context.Utilisateurs
             .Where(u => u.Id == id)
-            .FirstOrDefaultAsync() ?? throw new Exception($"Utilisateur non trouvé avec l'ID {id}");
+            .FirstOrDefaultAsync();
     }
 
     public async Task<Utilisateur> FindByEmail(string email)
     {
         return await _context.Utilisateurs
             .Where(u => u.Courriel == email)
-            .FirstOrDefaultAsync() ?? throw new Exception($"Utilisateur non trouvé avec l'email {email}");
+            .FirstOrDefaultAsync();
     }
 
     public async Task<Utilisateur> Add(Utilisateur utilisateur)

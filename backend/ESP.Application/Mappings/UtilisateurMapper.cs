@@ -16,7 +16,8 @@ public static class UtilisateurMapping
             Ville = entity.Ville ?? string.Empty,
             Province = entity.Province ?? string.Empty,
             Telephone = entity.Telephone ?? string.Empty,
-            Courriel = entity.Courriel
+            Courriel = entity.Courriel,
+            EstAdmin = entity.EstAdmin
         };
     }
     // Mapping inverse du DTO UtilisateurDto vers l'entité Utilisateur
@@ -32,7 +33,8 @@ public static class UtilisateurMapping
             Ville = dto.Ville ?? string.Empty,
             Province = dto.Province ?? string.Empty,
             Telephone = dto.Telephone ?? string.Empty,
-            Courriel = dto.Courriel
+            Courriel = dto.Courriel,
+            EstAdmin = dto.EstAdmin
         };
     }
     // Mapping entre l'entité Utilisateur et le DTO CreateUtilisateurDto
@@ -48,7 +50,8 @@ public static class UtilisateurMapping
             Province = entity.Province ?? string.Empty,
             Telephone = entity.Telephone ?? string.Empty,
             Courriel = entity.Courriel,
-            MotDePasse = entity.MotDePasse
+            MotDePasse = entity.MotDePasse,
+            EstAdmin = entity.EstAdmin
         };
     }
     // Mapping inverse du DTO CreateUtilisateurDto vers l'entité Utilisateur
@@ -64,7 +67,8 @@ public static class UtilisateurMapping
             Province = dto.Province ?? string.Empty,
             Telephone = dto.Telephone ?? string.Empty,
             Courriel = dto.Courriel,
-            MotDePasse = dto.MotDePasse
+            MotDePasse = dto.MotDePasse,
+            EstAdmin = dto.EstAdmin
         };
     }
 }
