@@ -1,9 +1,11 @@
 ﻿using ESP.Application.DTOS;
 using ESP.Application.DTOS.Auth;
 using ESP.Application.Entities;
+using ESP.Application.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
 using FluentValidation;
 using FluentValidation.Results;
+using Microsoft.AspNetCore.Identity;
 
 namespace ESP.Application.UseCase;
 
@@ -11,14 +13,18 @@ public class AuthUseCase : IAuthUseCase
 {
     private readonly IAuthRepo _loginRepository;
     private readonly IValidator<AuthDto> _validator;
+    private readonly IPasswordHasher<Utilisateur> _passwordHasher;
+    private readonly ITokenProvider _tokenProvider;
 
-    public AuthUseCase(IAuthRepo loginRepository, IValidator<AuthDto> validator)
+    public AuthUseCase(IAuthRepo loginRepository, IValidator<AuthDto> validator, IPasswordHasher<Utilisateur> passwordHasher, ITokenProvider tokenProvider)
     {
         _loginRepository = loginRepository;
         _validator = validator;
+        _passwordHasher = passwordHasher;
+        _tokenProvider = tokenProvider;
     }
 
-    public async Task<AuthDto> Execute(string email, string motDePasse)
+    public async Task<string> Execute(string email, string motDePasse)
     {
         // Valider les données d'entrée
         ValidationResult validationResult = await _validator.ValidateAsync(new AuthDto { Courriel = email, MotDePasse = motDePasse });
@@ -26,10 +32,16 @@ public class AuthUseCase : IAuthUseCase
             throw new ValidationException(validationResult.Errors);
 
         // Authentifier l'utilisateur
-        Utilisateur user = await _loginRepository.Login(email, motDePasse);
-        if (user == null)
-            throw new UnauthorizedAccessException("Courriel ou mot de passe incorrect.");
-        var userDTO = AuthMapping.ToDto(user);
-        return userDTO;
+        var existingUser = await _loginRepository.FindByEmail(email);
+        if (existingUser == null)
+            throw new UnauthorizedAccessException("L'utilisateur avec le courriel spécifié n'existe pas.");
+
+        var verifiedUser = _passwordHasher.VerifyHashedPassword(existingUser, existingUser.MotDePasse, motDePasse);
+        if (verifiedUser == PasswordVerificationResult.Failed)
+            throw new UnauthorizedAccessException("Email ou mot de passe incorrect.");
+
+        string token = _tokenProvider.CreateToken(existingUser);
+
+        return token;
     }
 }

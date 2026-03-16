@@ -3,7 +3,6 @@
 using ESP.Application;
 using ESP.Infrastructure;
 using DotNetEnv;
-using ESP.Application.UseCase;
 
 public class Program
 {
@@ -34,6 +33,7 @@ public class Program
         builder.Services.AddEndpointsApiExplorer();
         builder.Services.AddSwaggerGen();
 
+        // Configure forwarded headers to work correctly behind a reverse proxy
         builder.Services.Configure<ForwardedHeadersOptions>(options =>
         {
             options.ForwardedHeaders =
@@ -41,16 +41,28 @@ public class Program
                 Microsoft.AspNetCore.HttpOverrides.ForwardedHeaders.XForwardedProto;
         });
 
+        // Configure CORS to allow requests from the specified origins
+        builder.Services.AddCors(options =>
+        {
+            options.AddDefaultPolicy(policy =>
+            {
+                policy.WithOrigins("http://localhost:5173", "https://dev.challenger.espcafortier.com", "https://challenger.espcafortier.com")
+                      .AllowAnyHeader()
+                      .AllowAnyMethod();
+            });
+        });
+
         var app = builder.Build();
 
-        // Configure the HTTP request pipeline.
-        if (app.Environment.IsDevelopment())
-        {
+        if (app.Environment.IsDevelopment()){
             app.UseSwagger();
             app.UseSwaggerUI();
-            //app.UseHttpsRedirection();
         }
+        
+        app.UseHttpsRedirection();
+        app.UseCors();
 
+        app.UseAuthentication();
         app.UseAuthorization();
         app.MapControllers();
 
