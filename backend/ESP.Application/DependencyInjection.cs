@@ -1,14 +1,11 @@
 ﻿using ESP.Application.Entities;
 using ESP.Application.UseCase;
+using ESP.Application.UseCases.Tournoi.Interfaces;
+using ESP.Application.UseCases.Equipe.Interfaces;
 using FluentValidation;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.IdentityModel.Tokens;
 using System.Reflection;
-using System.Runtime.CompilerServices;
-using System.Text;
 
 namespace ESP.Application;
 public static class DependencyInjection
@@ -21,6 +18,9 @@ public static class DependencyInjection
         // cette ligne ajoute les use cases
         services.AddScoped<IAuthUseCase, AuthUseCase>();
         services.AddScoped<IUtilisateurUseCase, UtilisateurUseCase>();
+        services.AddScoped<ITournoiUseCase, TournoiUseCase>();
+        services.AddScoped<IEquipeUseCase, EquipeUseCase>();
+
         services.AddScoped<IPasswordHasher<Utilisateur>, PasswordHasher<Utilisateur>>();
 
         return services;

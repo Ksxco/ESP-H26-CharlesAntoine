@@ -1,6 +1,4 @@
-﻿using ESP.Application.Entities;
-
-namespace ESP.Application.DTOS.Auth;
+﻿namespace ESP.Application.DTOS.Auth;
 
 public class AuthDto
 {

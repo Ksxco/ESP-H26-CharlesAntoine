@@ -1,5 +1,4 @@
-﻿using ESP.Application.DTOS;
-using ESP.Application.DTOS.Auth;
+﻿using ESP.Application.DTOS.Auth;
 using ESP.Application.Entities;
 using ESP.Application.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
@@ -30,16 +29,23 @@ public class AuthUseCase : IAuthUseCase
         // Valider les données d'entrée
         ValidationResult validationResult = await _validator.ValidateAsync(new AuthDto { Courriel = email, MotDePasse = motDePasse });
         if (!validationResult.IsValid)
+        {
             throw new ValidationException(validationResult.Errors);
+        }
 
         // Authentifier l'utilisateur
         var existingUser = await _loginRepository.FindByEmail(email);
         if (existingUser == null)
+        {
             throw new UnauthorizedAccessException("L'utilisateur avec le courriel spécifié n'existe pas.");
+        }
 
+        // Vérifier le mot de passe
         var verifiedUser = _passwordHasher.VerifyHashedPassword(existingUser, existingUser.MotDePasse, motDePasse);
         if (verifiedUser == PasswordVerificationResult.Failed)
+        {
             throw new UnauthorizedAccessException("Email ou mot de passe incorrect.");
+        }
 
         string token = _tokenProvider.CreateToken(existingUser);
 

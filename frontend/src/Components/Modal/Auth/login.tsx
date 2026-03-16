@@ -1,15 +1,18 @@
 import Button from '@mui/material/Button';
 import type { Login } from "../../../Models/Login";
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
+import { useAppDispatch } from '../../../redux/hooks';
+import { login, setToken, setUsername, setAdmin } from '../../../redux/reducers';
 
 const API_URL = import.meta.env.VITE_API_URL;
 
 export function LoginForm({ openRegister } : { openRegister: () => void }) {
+    const dispatch = useAppDispatch();
     const navigate = useNavigate();
 
     const handleLogin = (data: Login) => {
         try {
-            async function login() {
+            async function loginAsync() {
                 const response = await fetch(`${API_URL}/Auth/login`, {
                     method: "POST",
                     headers: {
@@ -21,12 +24,13 @@ export function LoginForm({ openRegister } : { openRegister: () => void }) {
                 if (!response.ok) {
                     throw new Error(result.message || "Erreur de connexion. Veuillez réessayer.");
                 }
-                window.localStorage.setItem("token", result.token);
-                window.localStorage.setItem("Username", result.user.username);
-                window.localStorage.setItem("IsAdmin", result.user.isAdmin.toString());
+                dispatch(setToken(result.token));
+                dispatch(setUsername(result.username));
+                dispatch(setAdmin(result.isAdmin));
+                dispatch(login());
                 navigate("/");
             }
-            login();
+            loginAsync();
         } catch (error) {
             console.error("Login error:", error);
             alert("Erreur de connexion. Veuillez réessayer.");
@@ -56,9 +60,9 @@ export function LoginForm({ openRegister } : { openRegister: () => void }) {
                 <Button type="submit" variant="contained" color="primary" style={{ marginTop: "1rem" }}>
                     Login
                 </Button>
-                <a href="#" style={{ textAlign: "center", marginTop: "1rem" }} onClick={openRegister}>
+                <Link to="#" onClick={openRegister} style={{ textAlign: "center", marginTop: "1rem" }}>
                     Pas de compte ? S'inscrire
-                </a>
+                </Link>
             </form>
         </div>
     );

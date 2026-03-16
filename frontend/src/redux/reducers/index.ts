@@ -2,9 +2,10 @@ import { createSlice } from "@reduxjs/toolkit";
 import { type AuthentificationState } from "../../Components/interface";
 
 const initialState: AuthentificationState = {
-    authentifier: localStorage.getItem('Authentifier')?.toString() === 'true' ? true : false,
-    username: localStorage.getItem('Username')?.toString() || '',
-    isAdmin: localStorage.getItem('IsAdmin')?.toString() === 'true' ? true : false
+    authentifier: localStorage.getItem('authentifier')?.toString() === 'true' ? true : false,
+    token: localStorage.getItem('token')?.toString() || '',
+    username: localStorage.getItem('username')?.toString() || '',
+    isAdmin: localStorage.getItem('isAdmin')?.toString() === 'true' ? true : false
 };
 
 const authentificationSlice = createSlice({
@@ -13,26 +14,32 @@ const authentificationSlice = createSlice({
     reducers: {
       login: (state) => {
         state.authentifier = true;
-        localStorage.setItem('Authentifier', state.authentifier.toString());
-        localStorage.setItem('Username', state.username);
-        localStorage.setItem('IsAdmin', state.isAdmin.toString());
+        localStorage.setItem('authentifier', state.authentifier.toString());
+        localStorage.setItem('token', state.token);
+        localStorage.setItem('username', state.username);
+        localStorage.setItem('isAdmin', state.isAdmin.toString());
       },
       logout: (state) => {
         state.authentifier = false;
-        localStorage.removeItem('Authentifier');
-        localStorage.removeItem('Username');
-        localStorage.removeItem('IsAdmin');
+        localStorage.removeItem('authentifier');
+        localStorage.removeItem('token');
+        localStorage.removeItem('username');
+        localStorage.removeItem('isAdmin');
+      },
+      setToken: (state, action) => {
+        state.token = action.payload;
+        localStorage.setItem('token', state.token);
       },
       setUsername: (state, action) => {
         state.username = action.payload;
-        localStorage.setItem('Username', state.username);
+        localStorage.setItem('username', state.username);
       },
       setAdmin: (state, action) => {
         state.isAdmin = action.payload;
-        localStorage.setItem('IsAdmin', state.isAdmin.toString());
+        localStorage.setItem('isAdmin', state.isAdmin.toString());
       }
     },
 });
 
-export const { login, logout, setUsername, setAdmin } = authentificationSlice.actions;
+export const { login, logout, setToken, setUsername, setAdmin } = authentificationSlice.actions;
 export default authentificationSlice.reducer;

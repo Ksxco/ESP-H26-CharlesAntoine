@@ -1,5 +1,6 @@
 import Button from '@mui/material/Button';
 import type { User } from "../../../Models/User";
+import { Link } from 'react-router';
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -19,7 +20,6 @@ export function RegisterForm({ openLogin } : { openLogin: () => void }) {
                         throw new Error(result.message || "Erreur d'inscription. Veuillez réessayer.");
                     });
                 }
-                alert("Inscription réussie ! Vous pouvez maintenant vous connecter.");
                 openLogin();
             }).catch(error => {
                 console.error("Registration error:", error);
@@ -48,7 +48,7 @@ export function RegisterForm({ openLogin } : { openLogin: () => void }) {
                     telephone: formData.get("phone") as string,
                     courriel: formData.get("email") as string,
                     motDePasse: formData.get("password") as string,
-                    isAdmin: false,
+                    isAdmin: false, // Par défaut, les nouveaux utilisateurs ne sont pas des admins
                 };
                 handleRegister(registerData);
             }} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
@@ -65,20 +65,20 @@ export function RegisterForm({ openLogin } : { openLogin: () => void }) {
                     <input type="text" name="lastName" required />
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-                    <label>Adresse</label>
-                    <input type="text" name="address" required />
+                    <label>Adresse (optionnel)</label>
+                    <input type="text" name="address" />
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-                    <label>Ville</label>
-                    <input type="text" name="city" required />
+                    <label>Ville (optionnel)</label>
+                    <input type="text" name="city" />
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-                    <label>Province</label>
-                    <input type="text" name="province" required />
+                    <label>Province (optionnel)</label>
+                    <input type="text" name="province" />
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
-                    <label>Téléphone</label>
-                    <input type="tel" name="phone" required />
+                    <label>Téléphone (optionnel)</label>
+                    <input type="tel" name="phone" />
                 </div>
                 <div style={{ display: "flex", flexDirection: "column", gap: "0.5rem" }}>
                     <label>Email</label>
@@ -91,9 +91,9 @@ export function RegisterForm({ openLogin } : { openLogin: () => void }) {
                 <Button type="submit" variant="contained" color="primary" style={{ marginTop: "1rem" }}>
                     S'inscrire
                 </Button>
-                <a href="#" style={{ textAlign: "center", marginTop: "1rem" }} onClick={openLogin}>
+                <Link to="#" onClick={openLogin} style={{ textAlign: "center", marginTop: "1rem" }}>
                     Déjà un compte ? Se connecter
-                </a>
+                </Link>
             </form>
         </div>
     );
