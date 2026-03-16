@@ -1,8 +1,9 @@
+import { Layout } from "../layout";
+
 export function Teams() {
     return (
-        <>
-            <h1>Bienvenue sur Challenger</h1>
-            <p>Découvrez les tournois en vedette et connectez-vous pour participer !</p>
-        </>
+        <Layout>
+            <h1>Teams</h1>
+        </Layout>
     );
 }

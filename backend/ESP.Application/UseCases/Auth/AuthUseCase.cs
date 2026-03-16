@@ -6,6 +6,7 @@ using ESP.Domain.Interfaces.Repositories;
 using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.AspNetCore.Identity;
+using System.Text.Json.Nodes;
 
 namespace ESP.Application.UseCase;
 
@@ -24,7 +25,7 @@ public class AuthUseCase : IAuthUseCase
         _tokenProvider = tokenProvider;
     }
 
-    public async Task<string> Execute(string email, string motDePasse)
+    public async Task<JsonObject> Execute(string email, string motDePasse)
     {
         // Valider les données d'entrée
         ValidationResult validationResult = await _validator.ValidateAsync(new AuthDto { Courriel = email, MotDePasse = motDePasse });
@@ -42,6 +43,15 @@ public class AuthUseCase : IAuthUseCase
 
         string token = _tokenProvider.CreateToken(existingUser);
 
-        return token;
+        return new JsonObject
+        {
+            ["token"] = token,
+            ["user"] = new JsonObject
+            {
+                ["id"] = existingUser.Id,
+                ["username"] = existingUser.NomUtilisateur,
+                ["isAdmin"] = existingUser.EstAdmin
+            }
+        };
     }
 }

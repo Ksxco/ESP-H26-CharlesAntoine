@@ -12,7 +12,7 @@ export const Layout = (children: LayoutProps) => {
   return (
     <>
         <CssBaseline />
-        <Main sx={{mt:1}}>
+        <Main sx={{mt:0}}>
             <AppBarCustom />
             <Box sx={theme => theme.mixins.toolbar} />
             {children.children}

@@ -1,4 +1,4 @@
 export interface Login {
-    email: string;
-    password: string;
+    courriel: string;
+    motDePasse: string;
 }

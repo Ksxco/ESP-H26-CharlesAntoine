@@ -1,10 +1,11 @@
-import { ModalComponent } from "./modal";
 import Button from '@mui/material/Button';
-import type { Login } from "../../Models/Login";
+import type { Login } from "../../../Models/Login";
+import { useNavigate } from 'react-router-dom';
 
 const API_URL = import.meta.env.VITE_API_URL;
 
-export function LoginModal() {
+export function LoginForm({ openRegister } : { openRegister: () => void }) {
+    const navigate = useNavigate();
 
     const handleLogin = (data: Login) => {
         try {
@@ -20,7 +21,10 @@ export function LoginModal() {
                 if (!response.ok) {
                     throw new Error(result.message || "Erreur de connexion. Veuillez réessayer.");
                 }
-                alert("Connexion réussie !");
+                window.localStorage.setItem("token", result.token);
+                window.localStorage.setItem("Username", result.user.username);
+                window.localStorage.setItem("IsAdmin", result.user.isAdmin.toString());
+                navigate("/");
             }
             login();
         } catch (error) {
@@ -36,8 +40,8 @@ export function LoginModal() {
                 e.preventDefault();
                 const formData = new FormData(e.currentTarget);
                 const loginData: Login = {
-                    email: formData.get("email") as string,
-                    password: formData.get("password") as string,
+                    courriel: formData.get("email") as string,
+                    motDePasse: formData.get("password") as string,
                 };
                 handleLogin(loginData);
             }} style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
@@ -52,9 +56,12 @@ export function LoginModal() {
                 <Button type="submit" variant="contained" color="primary" style={{ marginTop: "1rem" }}>
                     Login
                 </Button>
+                <a href="#" style={{ textAlign: "center", marginTop: "1rem" }} onClick={openRegister}>
+                    Pas de compte ? S'inscrire
+                </a>
             </form>
         </div>
     );
 
-    return <ModalComponent trigger={<Button color="inherit">Login</Button>} content={content} />;
+    return content;
 }
