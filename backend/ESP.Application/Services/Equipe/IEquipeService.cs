@@ -1,12 +1,15 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using ESP.Application.DTOS.Equipe;
 
-namespace ESP.Application.Services.Team
+namespace ESP.Application.Services.Equipe;
+
+public interface IEquipeService
 {
-    internal interface IEquipeService
-    {
-    }
+    Task<EquipeDto> GetById(int id);
+    Task<List<EquipeDto>> GetAll();
+    Task<List<EquipeDto>> GetByUserId(int userId);
+    Task<List<EquipeDto>> GetByCapitaineId(int capitaineId);
+    Task<List<EquipeDto>> GetByTournoiId(int tournoiId);
+    Task<EquipeDto> Create(EquipeDto equipeDto);
+    Task<EquipeDto> Update(EquipeDto equipeDto);
+    Task Delete(int id);
 }

@@ -9,14 +9,14 @@ using System.Text.Json.Nodes;
 
 namespace ESP.Application.UseCase;
 
-public class AuthUseCase : IAuthUseCase
+public class AuthLoginUseCase : IAuthLoginUseCase
 {
     private readonly IAuthRepo _loginRepository;
     private readonly IValidator<AuthDto> _validator;
     private readonly IPasswordHasher<Utilisateur> _passwordHasher;
     private readonly ITokenProvider _tokenProvider;
 
-    public AuthUseCase(IAuthRepo loginRepository, IValidator<AuthDto> validator, IPasswordHasher<Utilisateur> passwordHasher, ITokenProvider tokenProvider)
+    public AuthLoginUseCase(IAuthRepo loginRepository, IValidator<AuthDto> validator, IPasswordHasher<Utilisateur> passwordHasher, ITokenProvider tokenProvider)
     {
         _loginRepository = loginRepository;
         _validator = validator;

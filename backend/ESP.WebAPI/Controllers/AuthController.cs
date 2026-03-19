@@ -6,8 +6,8 @@ using Microsoft.AspNetCore.Mvc;
 [Route("api/[controller]")]
 public class AuthController : ControllerBase
 {
-    private IAuthUseCase _authUseCase;
-    public AuthController(IAuthUseCase authUseCase)
+    private IAuthLoginUseCase _authUseCase;
+    public AuthController(IAuthLoginUseCase authUseCase)
     {
         _authUseCase = authUseCase;
     }

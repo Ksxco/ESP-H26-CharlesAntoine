@@ -6,8 +6,8 @@ using Microsoft.AspNetCore.Mvc;
 [Route("api/[controller]")]
 public class UtilisateurController : ControllerBase
 {
-    private IUtilisateurUseCase _addUseCase;
-    public UtilisateurController(IUtilisateurUseCase addUseCase)
+    private ICreateUtilisateurUseCase _addUseCase;
+    public UtilisateurController(ICreateUtilisateurUseCase addUseCase)
     {
         _addUseCase = addUseCase;
     }

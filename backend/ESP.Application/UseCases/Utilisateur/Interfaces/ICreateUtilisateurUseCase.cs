@@ -2,7 +2,7 @@
 
 namespace ESP.Application.UseCase;
 
-public interface IUtilisateurUseCase
+public interface ICreateUtilisateurUseCase
 {
     Task<CreateUtilisateurDto> Execute(CreateUtilisateurDto utilisateurDto);
 }

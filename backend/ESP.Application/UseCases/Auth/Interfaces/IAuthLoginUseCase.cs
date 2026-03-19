@@ -2,7 +2,7 @@
 
 namespace ESP.Application.UseCase;
 
-public interface IAuthUseCase
+public interface IAuthLoginUseCase
 {
     public Task<JsonObject> Execute(string email, string motDePasse);
 }

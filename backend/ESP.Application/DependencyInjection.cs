@@ -16,10 +16,10 @@ public static class DependencyInjection
         services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 
         // cette ligne ajoute les use cases
-        services.AddScoped<IAuthUseCase, AuthUseCase>();
-        services.AddScoped<IUtilisateurUseCase, UtilisateurUseCase>();
-        services.AddScoped<ITournoiUseCase, TournoiUseCase>();
-        services.AddScoped<IEquipeUseCase, EquipeUseCase>();
+        services.AddScoped<IAuthLoginUseCase, AuthLoginUseCase>();
+        services.AddScoped<ICreateUtilisateurUseCase, CreateUtilisateurUseCase>();
+        services.AddScoped<ICreateTournoiUseCase, CreateTournoiUseCase>();
+        services.AddScoped<ICreateEquipeUseCase, CreateEquipeUseCase>();
 
         services.AddScoped<IPasswordHasher<Utilisateur>, PasswordHasher<Utilisateur>>();
 

@@ -7,6 +7,8 @@ public interface IEquipeRepo
     Task<Equipe> GetById(int id);
     Task<List<Equipe>> GetAll();
     Task<List<Equipe>> GetByUserId(int userId);
+    Task<List<Equipe>> GetByCapitainId(int capitaineId);
+    Task<List<Equipe>> GetByTournoiId(int tournoiId);
     Task<Equipe> Create(Equipe equipe);
     Task<Equipe> Update(Equipe equipe);
     Task Delete(int id);

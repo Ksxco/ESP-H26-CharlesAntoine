@@ -2,7 +2,7 @@
 
 namespace ESP.Application.UseCases.Equipe.Interfaces;
 
-public interface IEquipeUseCase
+public interface ICreateEquipeUseCase
 {
     Task<EquipeDto> Execute(EquipeDto equipeDto);
 }

@@ -1,12 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using ESP.Application.DTOS.Tournoi;
 
-namespace ESP.Application.Services.Tournament
+namespace ESP.Application.Services.Tournoi;
+
+public interface ITournoiService
 {
-    internal interface ITournoiService
-    {
-    }
+    Task<TournoiDto> GetById(int id);
+    Task<List<TournoiDto>> GetAll();
+    Task<List<TournoiDto>> GetByUserId(int userId);
+    Task<List<TournoiDto>> GetByDomaineId(int domaineId);
+    Task<List<TournoiDto>> GetByEquipeId(int equipeId);
+    Task<List<TournoiDto>> GetByCapitaineId(int capitaineId);
+    Task<TournoiDto> Create(TournoiDto tournoiDto);
+    Task<TournoiDto> Update(TournoiDto tournoiDto);
+    Task Delete(int id);
 }
