@@ -5,14 +5,14 @@ namespace ESP.Application.Services.Tournoi;
 
 public class  TournoiService : ITournoiService
 {
-    private readonly ITournoiRepo _tournoiRepository;
-    public TournoiService(ITournoiRepo tournoiRepository)
+    private readonly ITournoiRepo _tournoiRepo;
+    public TournoiService(ITournoiRepo tournoiRepo)
     {
-        _tournoiRepository = tournoiRepository;
+        _tournoiRepo = tournoiRepo;
     }
     public Task<List<TournoiDto>> GetAll()
     {
-        var tournois = _tournoiRepository.GetAll();
+        var tournois = _tournoiRepo.GetAll();
         return tournois.ContinueWith(task =>
         {
             var tournois = task.Result;
@@ -43,7 +43,7 @@ public class  TournoiService : ITournoiService
     }
     public Task<List<TournoiDto>> GetByCapitaineId(int capitaineId)
     {
-        var tournois = _tournoiRepository.GetByCapitaineId(capitaineId);
+        var tournois = _tournoiRepo.GetByCapitaineId(capitaineId);
         return tournois.ContinueWith(task =>
         {
             var tournoisResult = task.Result;
@@ -74,7 +74,7 @@ public class  TournoiService : ITournoiService
     }
     public Task<List<TournoiDto>> GetByDomaineId(int domaineId)
     {
-        var tournois = _tournoiRepository.GetByDomaineId(domaineId);
+        var tournois = _tournoiRepo.GetByDomaineId(domaineId);
         return tournois.ContinueWith(task =>
         {
             var tournoisResult = task.Result;
@@ -105,7 +105,7 @@ public class  TournoiService : ITournoiService
     }
     public Task<List<TournoiDto>> GetByEquipeId(int equipeId)
     {
-        var tournois = _tournoiRepository.GetByEquipeId(equipeId);
+        var tournois = _tournoiRepo.GetByEquipeId(equipeId);
         return tournois.ContinueWith(task =>
         {
             var tournoisResult = task.Result;
@@ -136,7 +136,7 @@ public class  TournoiService : ITournoiService
     }
     public Task<List<TournoiDto>> GetByUserId(int userId)
     {
-        var tournois = _tournoiRepository.GetByUserId(userId);
+        var tournois = _tournoiRepo.GetByUserId(userId);
         return tournois.ContinueWith(task =>
         {
             var tournoisResult = task.Result;
@@ -167,7 +167,7 @@ public class  TournoiService : ITournoiService
     }
     public Task<TournoiDto> GetById(int id)
     {
-        var tournois = _tournoiRepository.GetById(id);
+        var tournois = _tournoiRepo.GetById(id);
         return tournois.ContinueWith(task =>
         {
             var tournoi = task.Result;
@@ -198,13 +198,13 @@ public class  TournoiService : ITournoiService
     }
     public Task<TournoiDto> Create(TournoiDto tournoiDto)
     {
-        var tournoiIfExist = _tournoiRepository.GetById(tournoiDto.Id);
+        var tournoiIfExist = _tournoiRepo.GetById(tournoiDto.Id);
         if (tournoiIfExist != null)
         {
             throw new Exception("Un tournoi avec cet id existe déjà");
         }
         var tournoiToCreate = TournoiMapping.ToEntity(tournoiDto);
-        return _tournoiRepository.Create(tournoiToCreate).ContinueWith(task =>
+        return _tournoiRepo.Create(tournoiToCreate).ContinueWith(task =>
         {
             var tournoiCreated = task.Result;
             if (tournoiCreated == null)
@@ -217,7 +217,7 @@ public class  TournoiService : ITournoiService
     public Task<TournoiDto> Update(TournoiDto tournoiDto)
     {
         var tournoiToUpdate = TournoiMapping.ToEntity(tournoiDto);
-        return _tournoiRepository.Update(tournoiToUpdate).ContinueWith(task =>
+        return _tournoiRepo.Update(tournoiToUpdate).ContinueWith(task =>
         {
             var tournoiUpdated = task.Result;
             if (tournoiUpdated == null)
@@ -229,7 +229,7 @@ public class  TournoiService : ITournoiService
     }
     public Task Delete(int id)
     {
-        var tournoiToDelete = _tournoiRepository.GetById(id);
+        var tournoiToDelete = _tournoiRepo.GetById(id);
         return tournoiToDelete.ContinueWith(task =>
         {
             var tournoi = task.Result;
@@ -237,7 +237,7 @@ public class  TournoiService : ITournoiService
             {
                 throw new Exception("Aucun tournoi trouvé pour cet id");
             }
-            _tournoiRepository.Delete(id);
+            _tournoiRepo.Delete(id);
         });
     }
 }

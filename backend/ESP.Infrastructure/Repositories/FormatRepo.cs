@@ -15,4 +15,8 @@ public class FormatRepo : IFormatRepo
     {
         return await _context.Formats.ToListAsync();
     }
+    public async Task<Format> GetFormatById(int id)
+    {
+        return await _context.Formats.FindAsync(id);
+    }
 }

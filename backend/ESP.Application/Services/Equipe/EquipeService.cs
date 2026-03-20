@@ -5,14 +5,14 @@ namespace ESP.Application.Services.Equipe;
 
 public class EquipeService : IEquipeService
 {
-    private readonly IEquipeRepo _equipeRepository;
-    public EquipeService(IEquipeRepo equipeRepository)
+    private readonly IEquipeRepo _equipeRepo;
+    public EquipeService(IEquipeRepo equipeRepo)
     {
-        _equipeRepository = equipeRepository;
+        _equipeRepo = equipeRepo;
     }
     public Task<EquipeDto> GetById(int id)
     {
-        var equipes = _equipeRepository.GetById(id);
+        var equipes = _equipeRepo.GetById(id);
         return equipes.ContinueWith(task =>
         {
             var equipe = task.Result;
@@ -33,7 +33,7 @@ public class EquipeService : IEquipeService
     }
     public Task<List<EquipeDto>> GetAll()
     {
-        var equipes = _equipeRepository.GetAll();
+        var equipes = _equipeRepo.GetAll();
         return equipes.ContinueWith(task =>
         {
             var equipeList = task.Result;

@@ -15,5 +15,9 @@ public class DisciplineRepo : IDisciplineRepo
     {
         return await _context.Disciplines.ToListAsync();
     }
+    public async Task<Discipline> GetDisciplineById(int id)
+    {
+        return await _context.Disciplines.FindAsync(id);
+    }
 }
 

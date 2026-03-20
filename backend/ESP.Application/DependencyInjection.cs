@@ -19,7 +19,7 @@ public static class DependencyInjection
         services.AddScoped<IAuthLoginUseCase, AuthLoginUseCase>();
         services.AddScoped<ICreateUtilisateurUseCase, CreateUtilisateurUseCase>();
         services.AddScoped<ICreateTournoiUseCase, CreateTournoiUseCase>();
-        services.AddScoped<ICreateEquipeUseCase, CreateEquipeUseCase>();
+        services.AddScoped<IGetAllFormatsUseCase, GetAllFormatsUseCase>();
 
         services.AddScoped<IPasswordHasher<Utilisateur>, PasswordHasher<Utilisateur>>();
 

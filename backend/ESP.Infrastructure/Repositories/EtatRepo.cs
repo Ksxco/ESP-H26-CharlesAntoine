@@ -15,4 +15,8 @@ public class EtatRepo : IEtatRepo
     {
         return await _context.Etats.ToListAsync();
     }
+    public async Task<Etat> GetEtatById(int id)
+    {
+        return await _context.Etats.FindAsync(id);
+    }
 }
