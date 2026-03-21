@@ -1,5 +1,5 @@
 ﻿using ESP.Application.DTOS.Etat;
-using ESP.Application.UseCases;
+using ESP.Application.UseCases.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
@@ -7,18 +7,33 @@ using Microsoft.AspNetCore.Mvc;
 public class EtatController : ControllerBase
 {
     private IGetAllEtatsUseCase _getAllEtatsUseCase;
-    public EtatController(IGetAllEtatsUseCase getAllEtatsUseCase)
+    private IGetEtatByIdUseCase _getEtatByIdUseCase;
+    public EtatController(IGetAllEtatsUseCase getAllEtatsUseCase, IGetEtatByIdUseCase getEtatByIdUseCase)
     {
         _getAllEtatsUseCase = getAllEtatsUseCase;
+        _getEtatByIdUseCase = getEtatByIdUseCase;
     }
 
-    [HttpPost("getAllEtats")]
+    [HttpGet("getAllEtats")]
     public async Task<ActionResult<EtatDto>> GetAllEtats()
     {
         try
         {
-            var formats = await _getAllFormatsUseCase.Execute();
-            return Ok(formats);
+            var etats = await _getAllEtatsUseCase.Execute();
+            return Ok(etats);
+        }
+        catch (InvalidDataException ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
+    [HttpGet("getEtatById/{id}")]
+    public async Task<ActionResult<EtatDto>> GetEtatById(int id)
+    {
+        try
+        {
+            var etat = await _getEtatByIdUseCase.Execute(id);
+            return Ok(etat);
         }
         catch (InvalidDataException ex)
         {

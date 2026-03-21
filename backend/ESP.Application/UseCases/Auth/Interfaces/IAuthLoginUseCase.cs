@@ -1,6 +1,6 @@
 ﻿using System.Text.Json.Nodes;
 
-namespace ESP.Application.UseCase;
+namespace ESP.Application.UseCases.Interfaces;
 
 public interface IAuthLoginUseCase
 {

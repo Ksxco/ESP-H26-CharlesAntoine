@@ -1,11 +1,10 @@
 ﻿using ESP.Application.DTOS.Tournoi;
-using ESP.Application.Entities;
-using ESP.Application.UseCases.Tournoi.Interfaces;
+using ESP.Application.UseCases.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
 using FluentValidation;
 using FluentValidation.Results;
 
-namespace ESP.Application.UseCase;
+namespace ESP.Application.UseCases;
 
 public class CreateTournoiUseCase : ICreateTournoiUseCase
 {

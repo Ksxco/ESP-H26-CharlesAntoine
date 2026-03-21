@@ -1,6 +1,6 @@
 ﻿using ESP.Application.DTOS.Utilisateur;
 
-namespace ESP.Application.UseCase;
+namespace ESP.Application.UseCases.Interfaces;
 
 public interface ICreateUtilisateurUseCase
 {

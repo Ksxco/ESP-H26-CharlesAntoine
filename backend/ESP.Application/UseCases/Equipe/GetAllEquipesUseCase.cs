@@ -1,7 +1,6 @@
 ﻿using ESP.Application.DTOS.Equipe;
-using ESP.Application.UseCases.Equipe.Interfaces;
+using ESP.Application.UseCases.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
-using FluentValidation;
 
 namespace ESP.Application.UseCases;
 

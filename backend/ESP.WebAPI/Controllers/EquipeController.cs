@@ -1,5 +1,5 @@
 ﻿using ESP.Application.DTOS.Equipe;
-using ESP.Application.UseCases;
+using ESP.Application.UseCases.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]

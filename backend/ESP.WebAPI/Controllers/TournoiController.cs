@@ -1,6 +1,5 @@
 ﻿using ESP.Application.DTOS.Tournoi;
-using ESP.Application.UseCase;
-using ESP.Application.UseCases.Tournoi.Interfaces;
+using ESP.Application.UseCases.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]

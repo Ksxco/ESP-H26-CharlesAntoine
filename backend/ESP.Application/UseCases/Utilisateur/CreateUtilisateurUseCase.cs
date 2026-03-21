@@ -1,11 +1,12 @@
 ﻿using ESP.Application.DTOS.Utilisateur;
 using ESP.Application.Entities;
+using ESP.Application.UseCases.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
 using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.AspNetCore.Identity;
 
-namespace ESP.Application.UseCase;
+namespace ESP.Application.UseCases;
 
 public class CreateUtilisateurUseCase : ICreateUtilisateurUseCase
 {

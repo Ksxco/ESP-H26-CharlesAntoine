@@ -1,13 +1,14 @@
 ﻿using ESP.Application.DTOS.Auth;
 using ESP.Application.Entities;
 using ESP.Application.Interfaces;
+using ESP.Application.UseCases.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
 using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.AspNetCore.Identity;
 using System.Text.Json.Nodes;
 
-namespace ESP.Application.UseCase;
+namespace ESP.Application.UseCases;
 
 public class AuthLoginUseCase : IAuthLoginUseCase
 {

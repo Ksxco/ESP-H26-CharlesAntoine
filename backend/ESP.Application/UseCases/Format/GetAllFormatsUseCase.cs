@@ -1,9 +1,8 @@
 ﻿using ESP.Application.DTOS.Format;
-using ESP.Application.UseCases.Format.Interfaces;
+using ESP.Application.UseCases.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
-using FluentValidation;
 
-namespace ESP.Application.UseCase;
+namespace ESP.Application.UseCases;
 
 public class GetAllFormatsUseCase : IGetAllFormatsUseCase
 {

@@ -1,6 +1,6 @@
 ﻿using ESP.Application.DTOS.Format;
 
-namespace ESP.Application.UseCases;
+namespace ESP.Application.UseCases.Interfaces;
 
 public interface IGetAllFormatsUseCase
 {

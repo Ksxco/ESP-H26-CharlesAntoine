@@ -54,7 +54,7 @@ public class EquipeService : IEquipeService
     }
     public Task<List<EquipeDto>> GetByUserId(int userId)
     {
-        var equipes = _equipeRepository.GetByUserId(userId);
+        var equipes = _equipeRepo.GetByUserId(userId);
         return equipes.ContinueWith(task =>
         {
             var equipeList = task.Result;
@@ -75,7 +75,7 @@ public class EquipeService : IEquipeService
     }
     public Task<List<EquipeDto>> GetByCapitaineId(int capitaineId)
     {
-        var equipes = _equipeRepository.GetByCapitainId(capitaineId);
+        var equipes = _equipeRepo.GetByCapitainId(capitaineId);
         return equipes.ContinueWith(task =>
         {
             var equipeList = task.Result;
@@ -96,7 +96,7 @@ public class EquipeService : IEquipeService
     }
     public Task<List<EquipeDto>> GetByTournoiId(int tournoiId)
     {
-        var equipes = _equipeRepository.GetByTournoiId(tournoiId);
+        var equipes = _equipeRepo.GetByTournoiId(tournoiId);
         return equipes.ContinueWith(task =>
         {
             var equipeList = task.Result;
@@ -117,13 +117,13 @@ public class EquipeService : IEquipeService
     }
     public Task<EquipeDto> Create(EquipeDto equipeDto)
     {
-        var equipeIfExist = _equipeRepository.GetById(equipeDto.Id);
+        var equipeIfExist = _equipeRepo.GetById(equipeDto.Id);
         if (equipeIfExist != null)
         {
             throw new Exception("Une équipe avec cet ID existe déjà.");
         }
         var equipeToCreate = EquipeMapping.ToEntity(equipeDto);
-        return _equipeRepository.Create(equipeToCreate).ContinueWith(task =>
+        return _equipeRepo.Create(equipeToCreate).ContinueWith(task =>
         {
             var equipeCreated = task.Result;
             if (equipeCreated == null)
@@ -136,7 +136,7 @@ public class EquipeService : IEquipeService
     public Task<EquipeDto> Update(EquipeDto equipeDto)
     {
         var equipeToUpdate = EquipeMapping.ToEntity(equipeDto);
-        return _equipeRepository.Update(equipeToUpdate).ContinueWith(task =>
+        return _equipeRepo.Update(equipeToUpdate).ContinueWith(task =>
         {
             var equipeUpdated = task.Result;
             if (equipeUpdated == null)
@@ -148,7 +148,7 @@ public class EquipeService : IEquipeService
     }
     public Task Delete(int id)
     {
-        var equipeToDelete = _equipeRepository.GetById(id);
+        var equipeToDelete = _equipeRepo.GetById(id);
         return equipeToDelete.ContinueWith(task =>
         {
             var equipe = task.Result;
@@ -156,7 +156,7 @@ public class EquipeService : IEquipeService
             {
                 throw new Exception("Aucune équipe trouvée avec l'ID spécifié.");
             }
-            _equipeRepository.Delete(id);
+            _equipeRepo.Delete(id);
         });
     }
 }

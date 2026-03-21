@@ -16,10 +16,8 @@ public class DomaineRepo : IDomaineRepo
         return await _context.Domaines.ToListAsync();
     }
 
-    public async Task<Domaine> GetByDisciplineId(int disciplineId)
+    public async Task<Domaine> GetDomaineById(int id)
     {
-        return await _context.Domaines
-            .Where(d => d.Disciplines.Any(dis => dis.Id == disciplineId))
-            .FirstOrDefaultAsync();
+        return await _context.Domaines.FindAsync(id);
     }
 }
