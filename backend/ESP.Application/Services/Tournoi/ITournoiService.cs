@@ -10,7 +10,7 @@ public interface ITournoiService
     Task<List<TournoiDto>> GetByDomaineId(int domaineId);
     Task<List<TournoiDto>> GetByEquipeId(int equipeId);
     Task<List<TournoiDto>> GetByCapitaineId(int capitaineId);
-    Task<TournoiDto> Create(TournoiDto tournoiDto);
+    Task<CreateTournoiDto> Create(CreateTournoiDto createTournoiDto);
     Task<TournoiDto> Update(TournoiDto tournoiDto);
     Task Delete(int id);
 }

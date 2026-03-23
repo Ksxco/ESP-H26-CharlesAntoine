@@ -29,4 +29,54 @@ public static class EquipeMapping
             DomaineId = dto.DomaineId
         };
     }
+    // Mapping pour la création d'une équipe (sans Id)
+    public static Equipe ToEntityCreate(this CreateEquipeDto dto)
+    {
+        return new Equipe
+        {
+            NomEquipe = dto.NomEquipe,
+            Description = dto.Description != null ? dto.Description : string.Empty,
+            Logo = dto.Logo != null ? dto.Logo : string.Empty,
+            CapitaineId = dto.CapitaineId,
+            DomaineId = dto.DomaineId
+        };
+    }
+    // Mapping inverse pour la création d'une équipe (sans Id)
+    public static CreateEquipeDto ToDtoCreate(this Equipe entity)
+    {
+        return new CreateEquipeDto
+        {
+            NomEquipe = entity.NomEquipe,
+            Description = entity.Description != null ? entity.Description : string.Empty,
+            Logo = entity.Logo != null ? entity.Logo : string.Empty,
+            CapitaineId = entity.CapitaineId,
+            DomaineId = entity.DomaineId
+        };
+    }
+    // Mapping pour la mise à jour d'une équipe (avec Id)
+    public static Equipe ToEntityUpdate(this EquipeDto dto)
+    {
+        return new Equipe
+        {
+            Id = dto.Id,
+            NomEquipe = dto.NomEquipe,
+            Description = dto.Description != null ? dto.Description : string.Empty,
+            Logo = dto.Logo != null ? dto.Logo : string.Empty,
+            CapitaineId = dto.CapitaineId,
+            DomaineId = dto.DomaineId
+        };
+    }
+    // Mapping inverse pour la mise à jour d'une équipe (avec Id)
+    public static EquipeDto ToDtoUpdate(this Equipe entity)
+    {
+        return new EquipeDto
+        {
+            Id = entity.Id,
+            NomEquipe = entity.NomEquipe,
+            Description = entity.Description != null ? entity.Description : string.Empty,
+            Logo = entity.Logo != null ? entity.Logo : string.Empty,
+            CapitaineId = entity.CapitaineId,
+            DomaineId = entity.DomaineId
+        };
+    }
 }

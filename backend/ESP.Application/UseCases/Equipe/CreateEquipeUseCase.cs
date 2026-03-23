@@ -2,30 +2,31 @@
 using ESP.Application.UseCases.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
 using FluentValidation;
+using FluentValidation.Results;
 
 namespace ESP.Application.UseCases;
 
 public class CreateEquipeUseCase : ICreateEquipeUseCase
 {
     private readonly IEquipeRepo _equipeRepo;
-    private readonly IValidator<EquipeDto> _validator;
+    private readonly IValidator<CreateEquipeDto> _validator;
 
-    public CreateEquipeUseCase(IEquipeRepo equipeRepo, IValidator<EquipeDto> validator)
+    public CreateEquipeUseCase(IEquipeRepo equipeRepo, IValidator<CreateEquipeDto> validator)
     {
         _equipeRepo = equipeRepo;
         _validator = validator;
     }
 
-    public async Task<EquipeDto> Execute(EquipeDto equipeDto)
+    public async Task<CreateEquipeDto> Execute(CreateEquipeDto createEquipeDto)
     {
         // Valider les données d'entrée
-        var validationResult = await _validator.ValidateAsync(equipeDto);
+        ValidationResult validationResult = await _validator.ValidateAsync(createEquipeDto);
         if (!validationResult.IsValid)
         {
             throw new ValidationException(validationResult.Errors);
         }
         // Créer l'équipe dans le repo et retourner le résultat
-        return await _equipeRepo.Create(EquipeMapping.ToEntity(equipeDto))
-            .ContinueWith(task => EquipeMapping.ToDto(task.Result));
+        return await _equipeRepo.Create(EquipeMapping.ToEntityCreate(createEquipeDto))
+            .ContinueWith(task => EquipeMapping.ToDtoCreate(task.Result));
     }
 }

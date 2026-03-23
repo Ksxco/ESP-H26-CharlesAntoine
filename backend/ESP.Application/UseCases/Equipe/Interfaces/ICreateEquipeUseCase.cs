@@ -4,5 +4,5 @@ namespace ESP.Application.UseCases.Interfaces;
 
 public interface ICreateEquipeUseCase
 {
-    Task<EquipeDto> Execute(EquipeDto equipeDto);
+    Task<CreateEquipeDto> Execute(CreateEquipeDto createEquipeDto);
 }

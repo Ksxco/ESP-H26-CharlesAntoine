@@ -29,11 +29,11 @@ public class TournoiController : ControllerBase
     }
 
     [HttpPost("create")]
-    public async Task<ActionResult<TournoiDto>> Create([FromBody] TournoiDto tournoiDto)
+    public async Task<ActionResult<CreateTournoiDto>> Create([FromBody] CreateTournoiDto createTournoiDto)
     {
         try
         {
-            var tournoi = await _createTournoiUseCase.Execute(tournoiDto);
+            var tournoi = await _createTournoiUseCase.Execute(createTournoiDto);
             return CreatedAtAction(nameof(Create), new { id = tournoi.Id }, tournoi);
         }
         catch (InvalidDataException ex)

@@ -115,14 +115,9 @@ public class EquipeService : IEquipeService
             }).ToList();
         });
     }
-    public Task<EquipeDto> Create(EquipeDto equipeDto)
+    public Task<CreateEquipeDto> Create(CreateEquipeDto createEquipeDto)
     {
-        var equipeIfExist = _equipeRepo.GetById(equipeDto.Id);
-        if (equipeIfExist != null)
-        {
-            throw new Exception("Une équipe avec cet ID existe déjà.");
-        }
-        var equipeToCreate = EquipeMapping.ToEntity(equipeDto);
+        var equipeToCreate = EquipeMapping.ToEntityCreate(createEquipeDto);
         return _equipeRepo.Create(equipeToCreate).ContinueWith(task =>
         {
             var equipeCreated = task.Result;
@@ -130,7 +125,7 @@ public class EquipeService : IEquipeService
             {
                 throw new Exception("La création de l'équipe a échoué.");
             }
-            return EquipeMapping.ToDto(equipeCreated);
+            return EquipeMapping.ToDtoCreate(equipeCreated);
         });
     }
     public Task<EquipeDto> Update(EquipeDto equipeDto)

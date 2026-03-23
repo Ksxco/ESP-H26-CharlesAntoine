@@ -196,14 +196,9 @@ public class  TournoiService : ITournoiService
             };
         });
     }
-    public Task<TournoiDto> Create(TournoiDto tournoiDto)
+    public Task<CreateTournoiDto> Create(CreateTournoiDto createTournoiDto)
     {
-        var tournoiIfExist = _tournoiRepo.GetById(tournoiDto.Id);
-        if (tournoiIfExist != null)
-        {
-            throw new Exception("Un tournoi avec cet id existe déjà");
-        }
-        var tournoiToCreate = TournoiMapping.ToEntity(tournoiDto);
+        var tournoiToCreate = TournoiMapping.ToEntityCreate(createTournoiDto);
         return _tournoiRepo.Create(tournoiToCreate).ContinueWith(task =>
         {
             var tournoiCreated = task.Result;
@@ -211,7 +206,7 @@ public class  TournoiService : ITournoiService
             {
                 throw new Exception("Erreur lors de la création du tournoi");
             }
-            return TournoiMapping.ToDto(tournoiCreated);
+            return TournoiMapping.ToDtoCreate(tournoiCreated);
         });
     }
     public Task<TournoiDto> Update(TournoiDto tournoiDto)
