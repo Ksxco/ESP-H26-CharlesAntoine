@@ -1,6 +1,7 @@
 import { Box, CssBaseline } from "@mui/material";
-import { styled } from "@mui/material/styles";
+import { styled, ThemeProvider } from "@mui/material/styles";
 import AppBarCustom from "./appbar";
+import theme from "./theme";
 
 interface LayoutProps {
     children: React.ReactNode;
@@ -8,15 +9,15 @@ interface LayoutProps {
 
 const Main = styled('main')({});
 
-export const Layout = (children: LayoutProps) => {
+export const Layout = ({ children }: LayoutProps) => {
   return (
-    <>
-        <CssBaseline />
-        <Main sx={{mt:0}}>
-            <AppBarCustom />
-            <Box sx={theme => theme.mixins.toolbar} />
-            {children.children}
-        </Main>
-    </>
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <Main sx={{ mt: 0, backgroundColor: 'background.default', minHeight: '100vh' }}>
+        <AppBarCustom />
+        <Box sx={theme => theme.mixins.toolbar} />
+        {children}
+      </Main>
+    </ThemeProvider>
   );
-}
+};

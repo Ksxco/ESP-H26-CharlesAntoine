@@ -1,0 +1,58 @@
+import { useEffect, useState } from "react";
+import { Button, IconButton } from "@mui/material";
+import EditIcon from '@mui/icons-material/Edit';
+import PersonIcon from '@mui/icons-material/Person';
+import { Layout } from "../layout";
+import styles from "../Components/css/team.module.css";
+import { fetchTeamsByUserId } from "../Components/apiCalls/team";
+
+export function Teams() {
+    const [loading, setLoading] = useState(true);
+    const [teams, setTeams] = useState([]);
+
+    useEffect(() => {
+        fetchTeamsByUserId(localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")!) : 0)
+            .then((data) => {
+                setTeams(data);
+                setLoading(false);
+            })
+            .catch((error) => {
+                console.error("Error fetching teams:", error);
+                setLoading(false);
+            });
+    }, []);
+
+    return (
+        <Layout>
+            <div className={styles.container}>
+                <div className={styles.header}>
+                    <h1 className={styles.title}>VOS ÉQUIPES</h1>
+                    <Button variant="contained" color="primary" className={styles.createBtn}>
+                        Créer une équipe
+                    </Button>
+                </div>
+                <div className={styles.teamList}>
+                    {loading ? (
+                        <p>Chargement des équipes...</p>
+                    ) : teams.length === 0 ? (
+                        <p>Aucune équipe trouvée.</p>
+                    ) : (
+                        teams.map((team) => (
+                            <div key={team.id} className={styles.teamCard}>
+                                <h2 className={styles.teamName}>{team.nomEquipe}</h2>
+                                <div className={styles.teamActions}>
+                                    <IconButton color="primary">
+                                        <EditIcon />
+                                    </IconButton>
+                                    <IconButton color="primary">
+                                        <PersonIcon />
+                                    </IconButton>
+                                </div>
+                            </div>
+                        ))
+                    )}
+                </div>
+            </div>
+        </Layout>
+    );
+}

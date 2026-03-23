@@ -1,0 +1,29 @@
+.appBar {
+  color: inherit;
+  background-color: transparent;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.linkText {
+  flex-grow: 1;
+}
+
+.navGroup {
+  display: flex;
+  gap: 1rem;
+}
+
+.userText {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+}

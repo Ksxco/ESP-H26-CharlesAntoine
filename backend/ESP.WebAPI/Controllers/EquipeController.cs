@@ -8,10 +8,15 @@ public class EquipeController : ControllerBase
 {
     private IGetAllEquipesUseCase _getAllEquipeUseCase;
     private ICreateEquipeUseCase _createEquipeUseCase;
-    public EquipeController(IGetAllEquipesUseCase getAllEquipeUseCase, ICreateEquipeUseCase createEquipeUseCase)
+    private IGetEquipesByUserIdUseCase _getEquipesByUserIdUseCase;
+    public EquipeController(
+        IGetAllEquipesUseCase getAllEquipeUseCase, 
+        ICreateEquipeUseCase createEquipeUseCase,
+        IGetEquipesByUserIdUseCase getEquipesByUserIdUseCase)
     {
         _getAllEquipeUseCase = getAllEquipeUseCase;
         _createEquipeUseCase = createEquipeUseCase;
+        _getEquipesByUserIdUseCase = getEquipesByUserIdUseCase;
     }
 
     [HttpGet("getAllEquipes")]
@@ -35,6 +40,20 @@ public class EquipeController : ControllerBase
         {
             var equipe = await _createEquipeUseCase.Execute(createEquipeDto);
             return CreatedAtAction(nameof(Create), new { id = equipe.Id }, equipe);
+        }
+        catch (InvalidDataException ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
+
+    [HttpGet("getEquipesByUserId/{userId}")]
+    public async Task<ActionResult<EquipeDto>> GetEquipesByUserId(int userId)
+    {
+        try
+        {
+            var equipes = await _getEquipesByUserIdUseCase.Execute(userId);
+            return Ok(equipes);
         }
         catch (InvalidDataException ex)
         {

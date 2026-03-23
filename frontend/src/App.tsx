@@ -3,8 +3,8 @@ import { Navigate, Route, Routes } from 'react-router';
 import { useAppSelector } from './redux/hooks';
 
 import {Home} from './views/home';
-import {Tournaments} from './views/tournaments';
-import {Teams} from './views/teams';
+import {Tournaments} from './views/tournament';
+import {Teams} from './views/team';
 import {UserProfile} from './views/userProfile';
 import {AdminDashboard} from './views/admin/adminDashboard';
 import {AdminTournaments} from './views/admin/adminTournaments';
