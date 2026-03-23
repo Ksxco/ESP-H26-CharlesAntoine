@@ -5,16 +5,26 @@ import PersonIcon from '@mui/icons-material/Person';
 import { Layout } from "../layout";
 import styles from "../Components/css/team.module.css";
 import { fetchTeamsByUserId } from "../Components/apiCalls/team";
+import { ModalComponent } from "../Components/modal/modal";
+import { AddTeamForm } from "../Components/modal/Team/addTeam";
 
 export function Teams() {
     const [loading, setLoading] = useState(true);
     const [teams, setTeams] = useState([]);
+    const [open, setOpen] = useState(false);
+    const [modalContent, setModalContent] = useState<React.ReactNode>(null);
+
+    const handleOpen = () => {
+        setModalContent(<AddTeamForm />);
+        setOpen(true);
+    }
 
     useEffect(() => {
         fetchTeamsByUserId(localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")!) : 0)
             .then((data) => {
                 setTeams(data);
                 setLoading(false);
+                console.log("Fetched teams:", data);
             })
             .catch((error) => {
                 console.error("Error fetching teams:", error);
@@ -27,7 +37,7 @@ export function Teams() {
             <div className={styles.container}>
                 <div className={styles.header}>
                     <h1 className={styles.title}>VOS ÉQUIPES</h1>
-                    <Button variant="contained" color="primary" className={styles.createBtn}>
+                    <Button variant="contained" color="primary" className={styles.createBtn} onClick={handleOpen}>
                         Créer une équipe
                     </Button>
                 </div>
@@ -53,6 +63,7 @@ export function Teams() {
                     )}
                 </div>
             </div>
+            <ModalComponent open={open} handleClose={() => setOpen(false)} content={modalContent} />
         </Layout>
     );
 }
