@@ -41,7 +41,7 @@ export function Tournaments() {
 
                 <Tabs
                     value={tab}
-                    onChange={(e, v) => setTab(v)}
+                    onChange={(_e, v) => setTab(v)}
                     className={styles.tabs}
                 >
                     <Tab label="À venir" className={`${styles.tab} ${tab === 0 ? styles.activeTab : ""}`} />
