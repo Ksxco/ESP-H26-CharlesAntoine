@@ -1,24 +1,33 @@
 import AppBar from '@mui/material/AppBar';
-import Box from '@mui/material/Box';
-import Toolbar from '@mui/material/Toolbar';
-import Link from '@mui/material/Typography';
-import { LoginModal } from '../../Components/Modal/login';
+import { useState } from 'react';
+import { LoginForm } from '../../Components/modal/Auth/login';
+import { RegisterForm } from '../../Components/modal/Auth/register';
+import { useAppSelector } from '../../redux/hooks';
+import styles from '../../Components/css/appbar.module.css';
+import { UserAppBar } from './user';
+import { AdminAppBar } from './admin';
 
 export default function AppBarCustom() {
-  const onClickMenu = () => {
-    alert("Menu clicked!");
-  }
+  const [open, setOpen] = useState(false);
+  const [modalContent, setModalContent] = useState<React.ReactNode>(null);
+  const isAdmin = useAppSelector((state) => state.authentifier.isAdmin);
+
+  const openLogin = () => {
+    setModalContent(<LoginForm openRegister={openRegister} />);
+    setOpen(true);
+  };
+
+  const openRegister = () => {
+    setModalContent(<RegisterForm openLogin={openLogin} />);
+  };
 
   return (
-    <Box sx={{ flexGrow: 1 }}>
-      <AppBar position="static">
-        <Toolbar>
-            <Link variant="h4" component="div" sx={{ flexGrow: 1 }} onClick={onClickMenu}>
-                Challenger
-            </Link>
-          <LoginModal />
-        </Toolbar>
-      </AppBar>
-    </Box>
+    <AppBar position="static" className={styles.appBar}>
+    {isAdmin ? (
+        <AdminAppBar open={open} setOpen={setOpen} modalContent={modalContent} openLogin={openLogin} />
+    ) : (
+        <UserAppBar open={open} setOpen={setOpen} modalContent={modalContent} openLogin={openLogin} />
+    )}
+    </AppBar>
   );
 }

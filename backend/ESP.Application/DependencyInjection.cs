@@ -1,14 +1,10 @@
 ﻿using ESP.Application.Entities;
-using ESP.Application.UseCase;
+using ESP.Application.UseCases;
+using ESP.Application.UseCases.Interfaces;
 using FluentValidation;
-using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
-using Microsoft.IdentityModel.Tokens;
 using System.Reflection;
-using System.Runtime.CompilerServices;
-using System.Text;
 
 namespace ESP.Application;
 public static class DependencyInjection
@@ -19,8 +15,25 @@ public static class DependencyInjection
         services.AddValidatorsFromAssembly(Assembly.GetExecutingAssembly());
 
         // cette ligne ajoute les use cases
-        services.AddScoped<IAuthUseCase, AuthUseCase>();
-        services.AddScoped<IUtilisateurUseCase, UtilisateurUseCase>();
+        services.AddScoped<IAuthLoginUseCase, AuthLoginUseCase>();
+
+        services.AddScoped<ICreateEquipeUseCase, CreateEquipeUseCase>();
+        services.AddScoped<ICreateTournoiUseCase, CreateTournoiUseCase>();
+        services.AddScoped<ICreateUtilisateurUseCase, CreateUtilisateurUseCase>();
+
+        services.AddScoped<IGetAllDisciplinesUseCase, GetAllDisciplinesUseCase>();
+        services.AddScoped<IGetAllDomainesUseCase, GetAllDomainesUseCase>();
+        services.AddScoped<IGetAllEquipesUseCase, GetAllEquipesUseCase>();
+        services.AddScoped<IGetAllEtatsUseCase, GetAllEtatsUseCase>();
+        services.AddScoped<IGetAllFormatsUseCase, GetAllFormatsUseCase>();
+        services.AddScoped<IGetAllTournoisUseCase, GetAllTournoisUseCase>();
+
+        services.AddScoped<IGetDisciplineByIdUseCase, GetDisciplineByIdUseCase>();
+        services.AddScoped<IGetDomaineByIdUseCase, GetDomaineByIdUseCase>();
+        services.AddScoped<IGetEtatByIdUseCase, GetEtatByIdUseCase>();
+        services.AddScoped<IGetFormatByIdUseCase, GetFormatByIdUseCase>();
+
+
         services.AddScoped<IPasswordHasher<Utilisateur>, PasswordHasher<Utilisateur>>();
 
         return services;

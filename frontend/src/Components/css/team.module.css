@@ -1,0 +1,91 @@
+/* Fond général et texte principal */
+.container {
+  padding: 32px;
+  background-color: var(--MuiPalette-background-default);
+  color: var(--MuiPalette-text-primary);
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+/* Titre */
+.title {
+  font-size: 28px;
+  margin-bottom: 20px;
+  color: var(--MuiPalette-text-primary);
+}
+
+/* Tabs */
+.tabs {
+  margin-bottom: 20px;
+}
+
+.tab {
+  border: 1px solid var(--MuiPalette-action-selected);
+  border-radius: 8px !important;
+  margin-right: 8px;
+  text-transform: none !important;
+  min-height: 40px !important;
+  color: var(--MuiPalette-text-primary);
+}
+
+.activeTab {
+  background-color: var(--MuiPalette-primary-main);
+  color: var(--MuiPalette-primary-contrastText) !important;
+}
+
+/* Filtres */
+.filters {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
+.dateFilter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.input {
+  width: 100px;
+}
+
+/* Bouton */
+.createBtn {
+  border-radius: 8px;
+  text-transform: none;
+  padding: 8px 16px;
+  font-weight: 500;
+  border: none;
+  cursor: pointer;
+}
+
+/* Liste */
+.list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* Card */
+.card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px solid var(--MuiPalette-action-hover);
+  padding: 12px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  background-color: var(--MuiPalette-background-paper);
+}
+
+.cardText {
+  font-size: 14px;
+  color: var(--MuiPalette-text-primary);
+}

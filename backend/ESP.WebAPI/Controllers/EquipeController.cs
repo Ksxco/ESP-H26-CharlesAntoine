@@ -1,0 +1,63 @@
+﻿using ESP.Application.DTOS.Equipe;
+using ESP.Application.UseCases.Interfaces;
+using Microsoft.AspNetCore.Mvc;
+
+[ApiController]
+[Route("api/[controller]")]
+public class EquipeController : ControllerBase
+{
+    private IGetAllEquipesUseCase _getAllEquipeUseCase;
+    private ICreateEquipeUseCase _createEquipeUseCase;
+    private IGetEquipesByUserIdUseCase _getEquipesByUserIdUseCase;
+    public EquipeController(
+        IGetAllEquipesUseCase getAllEquipeUseCase, 
+        ICreateEquipeUseCase createEquipeUseCase,
+        IGetEquipesByUserIdUseCase getEquipesByUserIdUseCase)
+    {
+        _getAllEquipeUseCase = getAllEquipeUseCase;
+        _createEquipeUseCase = createEquipeUseCase;
+        _getEquipesByUserIdUseCase = getEquipesByUserIdUseCase;
+    }
+
+    [HttpGet("getAllEquipes")]
+    public async Task<ActionResult<List<EquipeDto>>> GetAllEquipes()
+    {
+        try
+        {
+            var equipes = await _getAllEquipeUseCase.Execute();
+            return Ok(equipes);
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
+
+    [HttpPost("create")]
+    public async Task<ActionResult<CreateEquipeDto>> Create([FromBody] CreateEquipeDto createEquipeDto)
+    {
+        try
+        {
+            var equipe = await _createEquipeUseCase.Execute(createEquipeDto);
+            return CreatedAtAction(nameof(Create), new { id = equipe.Id }, equipe);
+        }
+        catch (InvalidDataException ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
+
+    [HttpGet("getEquipesByUserId/{userId}")]
+    public async Task<ActionResult<EquipeDto>> GetEquipesByUserId(int userId)
+    {
+        try
+        {
+            var equipes = await _getEquipesByUserIdUseCase.Execute(userId);
+            return Ok(equipes);
+        }
+        catch (InvalidDataException ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
+}

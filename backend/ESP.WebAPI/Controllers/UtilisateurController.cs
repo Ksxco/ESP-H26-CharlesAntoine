@@ -1,13 +1,13 @@
 ﻿using ESP.Application.DTOS.Utilisateur;
-using ESP.Application.UseCase;
+using ESP.Application.UseCases.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
 [Route("api/[controller]")]
 public class UtilisateurController : ControllerBase
 {
-    private IUtilisateurUseCase _addUseCase;
-    public UtilisateurController(IUtilisateurUseCase addUseCase)
+    private ICreateUtilisateurUseCase _addUseCase;
+    public UtilisateurController(ICreateUtilisateurUseCase addUseCase)
     {
         _addUseCase = addUseCase;
     }

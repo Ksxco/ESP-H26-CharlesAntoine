@@ -1,8 +1,8 @@
 ﻿using ESP.Application.DTOS.Utilisateur;
 
-namespace ESP.Application.UseCase;
+namespace ESP.Application.UseCases.Interfaces;
 
-public interface IUtilisateurUseCase
+public interface ICreateUtilisateurUseCase
 {
     Task<CreateUtilisateurDto> Execute(CreateUtilisateurDto utilisateurDto);
 }

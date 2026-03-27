@@ -26,6 +26,12 @@ public static class DependencyInjection
 
         services.AddScoped<IUtilisateurRepo, UtilisateurRepo>();
         services.AddScoped<IAuthRepo, AuthRepo>();
+        services.AddScoped<ITournoiRepo, TournoiRepo>();
+        services.AddScoped<IEquipeRepo, EquipeRepo>();
+        services.AddScoped<IDisciplineRepo, DisciplineRepo>();
+        services.AddScoped<IDomaineRepo, DomaineRepo>();
+        services.AddScoped<IEtatRepo, EtatRepo>();
+        services.AddScoped<IFormatRepo, FormatRepo>();
 
         // cette ligne ajoute les providers et definit les configurations pour le token
         services.AddScoped<ITokenProvider, TokenProvider>();

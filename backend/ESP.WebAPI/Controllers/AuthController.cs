@@ -1,15 +1,15 @@
 ﻿using ESP.Application.DTOS.Auth;
-using ESP.Application.UseCase;
+using ESP.Application.UseCases.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
 [Route("api/[controller]")]
 public class AuthController : ControllerBase
 {
-    private IAuthUseCase _authUseCase;
-    public AuthController(IAuthUseCase authUseCase)
+    private IAuthLoginUseCase _authLoginUseCase;
+    public AuthController(IAuthLoginUseCase authUseCase)
     {
-        _authUseCase = authUseCase;
+        _authLoginUseCase = authUseCase;
     }
 
     [HttpPost("login")]
@@ -17,8 +17,8 @@ public class AuthController : ControllerBase
     {
         try
         {
-            var auth = await _authUseCase.Execute(authDto.Courriel, authDto.MotDePasse);
-            return Ok(auth);
+            var user = await _authLoginUseCase.Execute(authDto.Courriel, authDto.MotDePasse);
+            return Ok(user);
         }
         catch (InvalidDataException ex)
         {
