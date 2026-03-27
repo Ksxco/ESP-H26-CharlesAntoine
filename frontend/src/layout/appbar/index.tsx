@@ -1,7 +1,7 @@
 import AppBar from '@mui/material/AppBar';
 import { useState } from 'react';
-import { LoginForm } from '../../Components/modal/Auth/login';
-import { RegisterForm } from '../../Components/modal/Auth/register';
+import { LoginForm } from '../../Components/Modal/Auth/login';
+import { RegisterForm } from '../../Components/Modal/Auth/register';
 import { useAppSelector } from '../../redux/hooks';
 import styles from '../../Components/css/appbar.module.css';
 import { UserAppBar } from './user';

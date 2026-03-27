@@ -5,12 +5,13 @@ import PersonIcon from '@mui/icons-material/Person';
 import { Layout } from "../layout";
 import styles from "../Components/css/team.module.css";
 import { fetchTeamsByUserId } from "../Components/apiCalls/team";
-import { ModalComponent } from "../Components/modal/modal";
-import { AddTeamForm } from "../Components/modal/Team/addTeam";
+import { ModalComponent } from "../Components/Modal";
+import { AddTeamForm } from "../Components/Modal/Team/addTeam";
+import type { Team } from "../Models/Team";
 
 export function Teams() {
     const [loading, setLoading] = useState(true);
-    const [teams, setTeams] = useState([]);
+    const [teams, setTeams] = useState<Team[]>([]);
     const [open, setOpen] = useState(false);
     const [modalContent, setModalContent] = useState<React.ReactNode>(null);
 
@@ -21,7 +22,7 @@ export function Teams() {
 
     useEffect(() => {
         fetchTeamsByUserId(localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")!) : 0)
-            .then((data) => {
+            .then((data: Team[]) => {
                 setTeams(data);
                 setLoading(false);
                 console.log("Fetched teams:", data);

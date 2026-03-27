@@ -1,7 +1,7 @@
 import { Button, Toolbar } from "@mui/material";
 import Text from '@mui/material/Typography';
 import { Link, useNavigate } from "react-router-dom";
-import { ModalComponent } from "../../../Components/modal/modal";
+import { ModalComponent } from "../../../Components/Modal";
 import styles from "../../../Components/css/appbar.module.css";
 import { useAppDispatch } from "../../../redux/hooks";
 import { logout } from "../../../redux/reducers";
