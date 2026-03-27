@@ -5,14 +5,15 @@ import EditIcon from '@mui/icons-material/Edit';
 import PersonIcon from '@mui/icons-material/Person';
 import { Layout } from "../layout";
 import styles from "../Components/css/tournament.module.css";
-import { CreateTournamentForm } from "../Components/modal/Tournament/addTournament";
+import { CreateTournamentForm } from "../Components/Modal/Tournament/addTournament";
 import { fetchAllTournaments } from "../Components/apiCalls/tournament";
-import { ModalComponent } from "../Components/modal/modal";
+import { ModalComponent } from "../Components/Modal";
+import type { Tournament } from "../Models/Tournament";
 
 export function Tournaments() {
     const [tab, setTab] = useState(0);
     const [loading, setLoading] = useState(true);
-    const [tournois, setTournois] = useState([]);
+    const [tournois, setTournois] = useState<Tournament[]>([]);
     const [open, setOpen] = useState(false);
     const [modalContent, setModalContent] = useState<React.ReactNode>(null);
 
@@ -23,7 +24,7 @@ export function Tournaments() {
 
     useEffect(() => {
         fetchAllTournaments()
-            .then((data) => {
+            .then((data: Tournament[]) => {
                 setTournois(data);
                 setLoading(false);
             })
@@ -73,7 +74,7 @@ export function Tournaments() {
                     tournois.map((t) => (
                     <div key={t.id} className={styles.card}>
                         <span className={styles.cardText}>
-                            {t.nomTournoi} - {t.description || "Pas de description"}
+                            {t.nom} - {t.description || "Pas de description"}
                         </span>
 
                         <div>
