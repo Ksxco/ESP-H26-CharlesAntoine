@@ -6,6 +6,14 @@
   min-height: 100vh;
 }
 
+/* En-tête */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+}
+
 /* Titre */
 .title {
   font-size: 28px;

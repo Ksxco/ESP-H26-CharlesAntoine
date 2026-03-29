@@ -1,5 +1,6 @@
 ﻿using ESP.Application.DTOS.Equipe;
 using ESP.Application.UseCases.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
@@ -47,6 +48,7 @@ public class EquipeController : ControllerBase
         }
     }
 
+    [Authorize]
     [HttpGet("getEquipesByUserId/{userId}")]
     public async Task<ActionResult<EquipeDto>> GetEquipesByUserId(int userId)
     {

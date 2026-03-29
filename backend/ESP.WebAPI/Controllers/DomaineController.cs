@@ -14,6 +14,7 @@ public class DomaineController : ControllerBase
         _getAllDomainesUseCase = getAllDomainesUseCase;
         _getDomaineByIdUseCase = getDomaineByIdUseCase;
     }
+
     [HttpGet("getAllDomaines")]
     public async Task<ActionResult> GetAllDomaines()
     {
@@ -27,6 +28,7 @@ public class DomaineController : ControllerBase
             return BadRequest(ex.Message);
         }
     }
+
     [HttpGet("getDomaineById/{id}")]
     public async Task<ActionResult> GetDomaineById(int id)
     {

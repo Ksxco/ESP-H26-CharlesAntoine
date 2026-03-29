@@ -1,6 +1,7 @@
 ﻿using ESP.Application.DTOS.Auth;
 using ESP.Application.UseCases.Interfaces;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.RateLimiting;
 
 [ApiController]
 [Route("api/[controller]")]
@@ -13,6 +14,7 @@ public class AuthController : ControllerBase
     }
 
     [HttpPost("login")]
+    [EnableRateLimiting("loginLimiter")]
     public async Task<ActionResult<AuthDto>> Login([FromBody] AuthDto authDto)
     {
         try

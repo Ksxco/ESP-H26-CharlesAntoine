@@ -3,6 +3,8 @@
 using ESP.Application;
 using ESP.Infrastructure;
 using DotNetEnv;
+using Microsoft.AspNetCore.RateLimiting;
+using System.Threading.RateLimiting;
 
 public class Program
 {
@@ -52,13 +54,26 @@ public class Program
             });
         });
 
+        // Configure RateLimiter
+        builder.Services.AddRateLimiter(options =>
+        {
+            options.AddFixedWindowLimiter("loginLimiter", opt =>
+            {
+                opt.PermitLimit = 5;
+                opt.Window = TimeSpan.FromSeconds(5);
+                opt.QueueProcessingOrder = QueueProcessingOrder.OldestFirst;
+                opt.QueueLimit = 0;
+            });
+        });
+
         var app = builder.Build();
 
         if (app.Environment.IsDevelopment()){
             app.UseSwagger();
             app.UseSwaggerUI();
         }
-        
+
+        app.UseRateLimiter();
         app.UseHttpsRedirection();
         app.UseCors();
 

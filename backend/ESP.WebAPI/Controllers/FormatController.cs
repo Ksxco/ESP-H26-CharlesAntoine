@@ -27,6 +27,7 @@ public class FormatController : ControllerBase
             return BadRequest(ex.Message);
         }
     }
+
     [HttpGet("getFormatById/{id}")]
     public async Task<ActionResult<FormatDto>> GetFormatById(int id)
     {
