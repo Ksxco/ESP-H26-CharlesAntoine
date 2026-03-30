@@ -25,11 +25,6 @@ public class CreateTournoiDto
     public int FormatId { get; set; }
     public int DisciplineId { get; set; }
     public int DomaineId { get; set; }
-    public virtual DisciplineDto Discipline { get; set; } = null!;
-    public virtual DomaineDto Domaine { get; set; } = null!;
-    public virtual EtatDto Etat { get; set; } = null!;
-    public virtual FormatDto Format { get; set; } = null!;
-    public virtual UtilisateurDto Responsable { get; set; } = null!;
     public virtual ICollection<EquipeDto> Equipes { get; set; } = new List<EquipeDto>();
 
     public CreateTournoiDto() { }
