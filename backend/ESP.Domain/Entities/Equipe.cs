@@ -14,10 +14,6 @@ public partial class Equipe
 
     public int DomaineId { get; set; }
 
-    public virtual Utilisateur Capitaine { get; set; } = null!;
-
-    public virtual Domaine Domaine { get; set; } = null!;
-
     public virtual ICollection<Tournoi> Tournois { get; set; } = new List<Tournoi>();
 
     public virtual ICollection<Utilisateur> Utilisateurs { get; set; } = new List<Utilisateur>();
