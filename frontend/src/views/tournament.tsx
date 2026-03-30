@@ -27,7 +27,6 @@ export function Tournaments() {
             .then((data: Tournament[]) => {
                 setTournaments(data);
                 setLoading(false);
-                console.log("Fetched tournaments:", data);
             })
             .catch((error) => {
                 console.error("Error fetching tournaments:", error);
@@ -78,7 +77,6 @@ export function Tournaments() {
                         <span className={styles.cardText}>
                             {t.nom} - {t.description || "Pas de description"}
                         </span>
-
                         <div>
                             <IconButton>
                                 <EditIcon />

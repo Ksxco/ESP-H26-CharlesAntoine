@@ -26,7 +26,6 @@ export function Teams() {
                 .then((data: Team[]) => {
                     setTeams(data);
                     setLoading(false);
-                    console.log("Fetched teams:", data);
                 })
                 .catch((error) => {
                     console.error("Error fetching teams:", error);
@@ -38,7 +37,6 @@ export function Teams() {
             .then((data: Team[]) => {
                 setTeams(data);
                 setLoading(false);
-                console.log("Fetched teams:", data);
             })
             .catch((error) => {
                 console.error("Error fetching teams:", error);
