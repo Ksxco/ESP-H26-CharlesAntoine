@@ -17,7 +17,7 @@ public class CreateEquipeUseCase : ICreateEquipeUseCase
         _validator = validator;
     }
 
-    public async Task<CreateEquipeDto> Execute(CreateEquipeDto createEquipeDto)
+    public async Task<CreateEquipeDto> Execute(CreateEquipeDto createEquipeDto, int userId)
     {
         // Valider les données d'entrée
         ValidationResult validationResult = await _validator.ValidateAsync(createEquipeDto);
@@ -26,7 +26,7 @@ public class CreateEquipeUseCase : ICreateEquipeUseCase
             throw new ValidationException(validationResult.Errors);
         }
         // Créer l'équipe dans le repo et retourner le résultat
-        return await _equipeRepo.Create(EquipeMapping.ToEntityCreate(createEquipeDto))
+        return await _equipeRepo.Create(EquipeMapping.ToEntityCreate(createEquipeDto), userId)
             .ContinueWith(task => EquipeMapping.ToDtoCreate(task.Result));
     }
 }

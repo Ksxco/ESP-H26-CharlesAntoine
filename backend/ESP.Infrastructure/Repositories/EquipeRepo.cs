@@ -22,7 +22,7 @@ public class EquipeRepo : IEquipeRepo
     public async Task<List<Equipe>> GetByUserId(int userId)
     {
         return await _context.Equipes
-            .Where(e => e.Utilisateurs.Any(u => u.Id == userId))
+            .Where(e => e.CapitaineId == userId || e.Utilisateurs.Any(u => u.Id == userId))
             .ToListAsync();
     }
     public async Task<List<Equipe>> GetByCapitainId(int capitaineId)
@@ -37,8 +37,11 @@ public class EquipeRepo : IEquipeRepo
             .Where(e => e.Tournois.Any(t => t.Id == tournoiId))
             .ToListAsync();
     }
-    public async Task<Equipe> Create(Equipe equipe)
+    public async Task<Equipe> Create(Equipe equipe, int userId)
     {
+        var user = await _context.Utilisateurs.FindAsync(equipe.CapitaineId);
+        equipe.CapitaineId = userId;
+        equipe.Utilisateurs = new List<Utilisateur> { user };
         _context.Equipes.Add(equipe);
         await _context.SaveChangesAsync();
         return equipe;
