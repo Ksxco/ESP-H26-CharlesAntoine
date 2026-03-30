@@ -45,7 +45,7 @@ async function fetchTeamsByUserId(userId: number) {
 
 async function createTeam(teamData: Team) {
     try {
-        const response = await fetch(`${API_URL}/Equipe/createEquipe`, {
+        const response = await fetch(`${API_URL}/Equipe/create?userId=${localStorage.getItem("userId")}`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -53,6 +53,7 @@ async function createTeam(teamData: Team) {
             },
             body: JSON.stringify(teamData),
         });
+        console.log("Response from server:", response); // Log de la réponse brute
         const result = await response.json();
         if (!response.ok) {
             throw new Error(result.message || "Erreur lors de la création de l'équipe.");

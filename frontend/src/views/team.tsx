@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Button, IconButton } from "@mui/material";
+import { Button, Card, IconButton } from "@mui/material";
 import EditIcon from '@mui/icons-material/Edit';
 import PersonIcon from '@mui/icons-material/Person';
 import { Layout } from "../layout";
@@ -65,7 +65,7 @@ export function Teams() {
                         <p>Aucune équipe trouvée.</p>
                     ) : (
                         teams.map((team) => (
-                            <div key={team.id} className={styles.teamCard}>
+                            <Card key={team.id} className={styles.teamCard}>
                                 <h2 className={styles.teamName}>{team.nomEquipe}</h2>
                                 <div className={styles.teamActions}>
                                     <IconButton color="primary">
@@ -75,7 +75,7 @@ export function Teams() {
                                         <PersonIcon />
                                     </IconButton>
                                 </div>
-                            </div>
+                            </Card>
                         ))
                     )}
                 </div>
