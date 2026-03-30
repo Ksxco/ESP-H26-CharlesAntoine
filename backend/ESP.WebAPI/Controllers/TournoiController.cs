@@ -1,5 +1,6 @@
 ﻿using ESP.Application.DTOS.Tournoi;
 using ESP.Application.UseCases.Interfaces;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
@@ -28,6 +29,7 @@ public class TournoiController : ControllerBase
         }
     }
 
+    [Authorize]
     [HttpPost("create")]
     public async Task<ActionResult<CreateTournoiDto>> Create([FromBody] CreateTournoiDto createTournoiDto)
     {

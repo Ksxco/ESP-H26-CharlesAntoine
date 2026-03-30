@@ -27,6 +27,7 @@ public class EtatController : ControllerBase
             return BadRequest(ex.Message);
         }
     }
+
     [HttpGet("getEtatById/{id}")]
     public async Task<ActionResult<EtatDto>> GetEtatById(int id)
     {

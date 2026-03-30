@@ -14,6 +14,7 @@ public class DisciplineController : ControllerBase
         _getAllDisciplinesUseCase = getAllDisciplinesUseCase;
         _getDisciplineByIdUseCase = getDisciplineByIdUseCase;
     }
+
     [HttpGet("getAllDisciplines")]
     public async Task<ActionResult> GetAllDisciplines()
     {
@@ -27,6 +28,7 @@ public class DisciplineController : ControllerBase
             return BadRequest(ex.Message);
         }
     }
+
     [HttpGet("getDisciplineById/{id}")]
     public async Task<ActionResult> GetDisciplineById(int id)
     {

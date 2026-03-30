@@ -7,8 +7,7 @@ async function fetchAllTeams() {
         const response = await fetch(`${API_URL}/Equipe/getAllEquipes`, {
             method: "GET",
             headers: {
-                "Content-Type": "application/json",
-                "Authorization": `Bearer ${localStorage.getItem("token")}`,
+                "Content-Type": "application/json"
             },
         });
         const result = await response.json();

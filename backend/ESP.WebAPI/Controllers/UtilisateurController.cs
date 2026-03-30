@@ -11,6 +11,7 @@ public class UtilisateurController : ControllerBase
     {
         _addUseCase = addUseCase;
     }
+
     [HttpPost("add")]
     public async Task<ActionResult<CreateUtilisateurDto>> Add([FromBody] CreateUtilisateurDto utilisateurDto)
     {

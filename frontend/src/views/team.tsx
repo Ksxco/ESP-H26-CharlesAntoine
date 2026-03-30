@@ -4,7 +4,7 @@ import EditIcon from '@mui/icons-material/Edit';
 import PersonIcon from '@mui/icons-material/Person';
 import { Layout } from "../layout";
 import styles from "../Components/css/team.module.css";
-import { fetchTeamsByUserId } from "../Components/apiCalls/team";
+import { fetchAllTeams, fetchTeamsByUserId } from "../Components/apiCalls/team";
 import { ModalComponent } from "../Components/Modal";
 import { AddTeamForm } from "../Components/Modal/Team/addTeam";
 import type { Team } from "../Models/Team";
@@ -21,7 +21,20 @@ export function Teams() {
     }
 
     useEffect(() => {
-        fetchTeamsByUserId(localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")!) : 0)
+        if (!localStorage.getItem("userId")) {
+            fetchAllTeams()
+                .then((data: Team[]) => {
+                    setTeams(data);
+                    setLoading(false);
+                    console.log("Fetched teams:", data);
+                })
+                .catch((error) => {
+                    console.error("Error fetching teams:", error);
+                    setLoading(false);
+                });
+        }
+        else {
+            fetchTeamsByUserId(localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")!) : 0)
             .then((data: Team[]) => {
                 setTeams(data);
                 setLoading(false);
@@ -31,13 +44,18 @@ export function Teams() {
                 console.error("Error fetching teams:", error);
                 setLoading(false);
             });
+        }
     }, []);
 
     return (
         <Layout>
             <div className={styles.container}>
                 <div className={styles.header}>
-                    <h1 className={styles.title}>VOS ÉQUIPES</h1>
+                    {!localStorage.getItem("userId") ? 
+                        <h1 className={styles.title}>TOUTES LES ÉQUIPES</h1> 
+                    : 
+                        <h1 className={styles.title}>VOS ÉQUIPES</h1>
+                    }
                     <Button variant="contained" color="primary" className={styles.createBtn} onClick={handleOpen}>
                         Créer une équipe
                     </Button>

@@ -13,7 +13,7 @@ import type { Tournament } from "../Models/Tournament";
 export function Tournaments() {
     const [tab, setTab] = useState(0);
     const [loading, setLoading] = useState(true);
-    const [tournois, setTournois] = useState<Tournament[]>([]);
+    const [tournaments, setTournaments] = useState<Tournament[]>([]);
     const [open, setOpen] = useState(false);
     const [modalContent, setModalContent] = useState<React.ReactNode>(null);
 
@@ -25,8 +25,9 @@ export function Tournaments() {
     useEffect(() => {
         fetchAllTournaments()
             .then((data: Tournament[]) => {
-                setTournois(data);
+                setTournaments(data);
                 setLoading(false);
+                console.log("Fetched tournaments:", data);
             })
             .catch((error) => {
                 console.error("Error fetching tournaments:", error);
@@ -37,7 +38,12 @@ export function Tournaments() {
     return (
         <Layout>
             <div className={styles.container}>
-                <h1 className={styles.title}>TOURNOIS</h1>
+                <div className={styles.header}>
+                    <h1 className={styles.title}>TOURNOIS</h1>
+                    <Button variant="contained" color="primary" className={styles.createBtn} onClick={handleOpen}>
+                        Créer un tournoi
+                    </Button>
+                </div>
 
                 <Tabs
                     value={tab}
@@ -58,20 +64,16 @@ export function Tournaments() {
                         <CalendarTodayIcon />
                     </IconButton>
                     </div>
-
-                    <Button className={styles.createBtn} onClick={handleOpen}>
-                        Créer un nouveau tournoi
-                    </Button>
                 </div>
 
                 {/* Liste */}
                 <div className={styles.list}>
                 {loading ? (
                     <p>Chargement des tournois...</p>
-                ) : tournois.length === 0 ? (
+                ) : tournaments.length === 0 ? (
                     <p>Aucun tournoi disponible.</p>
                 ) : (
-                    tournois.map((t) => (
+                    tournaments.map((t) => (
                     <div key={t.id} className={styles.card}>
                         <span className={styles.cardText}>
                             {t.nom} - {t.description || "Pas de description"}
