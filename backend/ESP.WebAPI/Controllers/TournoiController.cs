@@ -8,10 +8,15 @@ using Microsoft.AspNetCore.Mvc;
 public class TournoiController : ControllerBase
 {
     private IGetAllTournoisUseCase _getAllTournoisUseCase;
+    private IGetTournoiByIdUseCase _getTournoiByIdUseCase;
     private ICreateTournoiUseCase _createTournoiUseCase;
-    public TournoiController(IGetAllTournoisUseCase getAllTournoisUseCase, ICreateTournoiUseCase createTournoiUseCase)
+    public TournoiController(IGetAllTournoisUseCase getAllTournoisUseCase,
+        IGetTournoiByIdUseCase getTournoiByIdUseCase,
+        ICreateTournoiUseCase createTournoiUseCase
+        )
     {
         _getAllTournoisUseCase = getAllTournoisUseCase;
+        _getTournoiByIdUseCase = getTournoiByIdUseCase;
         _createTournoiUseCase = createTournoiUseCase;
     }
 
@@ -22,6 +27,20 @@ public class TournoiController : ControllerBase
         {
             var tournois = await _getAllTournoisUseCase.Execute();
             return Ok(tournois);
+        }
+        catch (Exception ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
+
+    [HttpGet("getTournoiById/{id}")]
+    public async Task<ActionResult<TournoiDto>> GetTournoiById(int id)
+    {
+        try
+        {
+            var tournoi = await _getTournoiByIdUseCase.Execute(id);
+            return Ok(tournoi);
         }
         catch (Exception ex)
         {
