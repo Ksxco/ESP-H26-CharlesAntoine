@@ -4,12 +4,14 @@ import { useAppSelector } from './redux/hooks';
 
 import {Home} from './views/home';
 import {Tournaments} from './views/tournament';
+import {InfoTournament} from './views/infoTournament';
 import {Teams} from './views/team';
 import {UserProfile} from './views/userProfile';
 import {AdminDashboard} from './views/admin/adminDashboard';
 import {AdminTournaments} from './views/admin/adminTournaments';
 import {AdminTeams} from './views/admin/adminTeams';
 import {AdminUsers} from './views/admin/adminUsers';
+
 
 const App: React.FC = () => {
   const authentifier = useAppSelector((state) => state.authentifier.authentifier);
@@ -18,8 +20,10 @@ const App: React.FC = () => {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="/tournaments" element={<Tournaments />} />
-      <Route path="/teams" element={<Teams />} />
+      <Route path="tournaments" element={<Tournaments />}>
+        <Route path=":id/details" element={<InfoTournament />} />
+      </Route>
+      <Route path="teams" element={<Teams />} />
 
       <Route path="user/profile">
         <Route index element={authentifier ? <UserProfile /> : <Navigate to="/" />} />

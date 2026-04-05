@@ -13,4 +13,6 @@ public interface ITournoiRepo
     Task<Tournoi> Create(Tournoi tournoi);
     Task<Tournoi> Update(Tournoi tournoi);
     Task Delete(int id);
+    Task RegisterEquipe(int tournoiId, int equipeId);
+    Task RegisterUtilisateur(int tournoiId, int userId);
 }

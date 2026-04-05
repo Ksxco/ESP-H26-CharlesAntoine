@@ -68,13 +68,13 @@
 }
 
 /* Liste */
-.list {
+.teamList {
   max-height: 300px;
   overflow-y: auto;
 }
 
 /* Card */
-.card {
+.teamCard {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -85,7 +85,7 @@
   background-color: var(--MuiPalette-background-paper);
 }
 
-.cardText {
+.teamName {
   font-size: 14px;
   color: var(--MuiPalette-text-primary);
 }

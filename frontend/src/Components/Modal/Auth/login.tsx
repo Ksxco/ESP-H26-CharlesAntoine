@@ -13,10 +13,10 @@ export function LoginForm({ openRegister } : { openRegister: () => void }) {
     const handleLogin = async (credentials: Login) => {
         loginUser(credentials).then((result) => {
             if (result) {
-                dispatch(setUserId(result.userId));
+                dispatch(setUserId(result.user.id));
                 dispatch(setToken(result.token));
-                dispatch(setUsername(result.username));
-                dispatch(setAdmin(result.isAdmin));
+                dispatch(setUsername(result.user.username));
+                dispatch(setAdmin(result.user.isAdmin));
                 dispatch(login());
                 navigate("/");
             } else {

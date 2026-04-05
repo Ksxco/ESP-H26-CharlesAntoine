@@ -1,21 +1,25 @@
 import { useEffect, useState } from "react";
-import { Button, IconButton, Tabs, Tab, TextField } from "@mui/material";
+import { Button, IconButton, Tabs, Tab, TextField, Card } from "@mui/material";
 import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
-import EditIcon from '@mui/icons-material/Edit';
-import PersonIcon from '@mui/icons-material/Person';
 import { Layout } from "../layout";
 import styles from "../Components/css/tournament.module.css";
 import { CreateTournamentForm } from "../Components/Modal/Tournament/addTournament";
 import { fetchAllTournaments } from "../Components/apiCalls/tournament";
 import { ModalComponent } from "../Components/Modal";
 import type { Tournament } from "../Models/Tournament";
+import { MoreVert } from "@mui/icons-material";
+import { Outlet } from "react-router";
+import { useNavigate } from "react-router";
 
 export function Tournaments() {
     const [tab, setTab] = useState(0);
     const [loading, setLoading] = useState(true);
-    const [tournaments, setTournaments] = useState<Tournament[]>([]);
     const [open, setOpen] = useState(false);
+    const navigate = useNavigate();
     const [modalContent, setModalContent] = useState<React.ReactNode>(null);
+
+    const [tournaments, setTournaments] = useState<Tournament[]>([]);
+
 
     const handleOpen = () => {
         setModalContent(<CreateTournamentForm />);
@@ -28,8 +32,7 @@ export function Tournaments() {
                 setTournaments(data);
                 setLoading(false);
             })
-            .catch((error) => {
-                console.error("Error fetching tournaments:", error);
+            .catch(() => {
                 setLoading(false);
             });
     }, []);
@@ -73,21 +76,21 @@ export function Tournaments() {
                     <p>Aucun tournoi disponible.</p>
                 ) : (
                     tournaments.map((t) => (
-                    <div key={t.id} className={styles.card}>
+                    <Card key={t.id} className={styles.card}>
                         <span className={styles.cardText}>
                             {t.nom} - {t.description || "Pas de description"}
                         </span>
                         <div>
-                            <IconButton>
-                                <EditIcon />
-                            </IconButton>
-                            <IconButton>
-                                <PersonIcon />
+                            <IconButton onClick={() => navigate(`/tournaments/${t.id}/details`)}>
+                                <MoreVert />
                             </IconButton>
                         </div>
-                    </div>
+                    </Card>
                     ))
                 )}
+                </div>
+                <div>
+                    <Outlet />
                 </div>
             </div>
             <ModalComponent open={open} handleClose={() => setOpen(false)} content={modalContent} />

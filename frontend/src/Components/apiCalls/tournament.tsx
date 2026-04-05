@@ -8,18 +8,33 @@ async function fetchAllTournaments() {
             method: "GET",
             headers: {
                 "Content-Type": "application/json",
-                "Authorization": `Bearer ${localStorage.getItem("token")}`,
             },
         });
         const result = await response.json();
         if (!response.ok) {
             throw new Error(result.message || "Erreur lors de la récupération des tournois.");
         }
-        return result; // retourne les données des tournois
+        return result;
     } catch (error) {
-        console.error("Error fetching tournaments:", error);
-        alert("Erreur lors de la récupération des tournois. Veuillez réessayer.");
-        return []; // retourne un tableau vide en cas d'erreur
+        throw new Error(error instanceof Error ? error.message : "Erreur lors de la récupération des tournois. Veuillez réessayer.");
+    }
+}
+
+async function fetchTournamentById(id: number) {
+    try {
+        const response = await fetch(`${API_URL}/Tournoi/getTournoiById/${id}`, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+            },
+        });
+        const result = await response.json();
+        if (!response.ok) {
+            throw new Error(result.message || "Erreur lors de la récupération du tournoi.");
+        }
+        return result;
+    } catch (error) {
+        throw new Error(error instanceof Error ? error.message : "Erreur lors de la récupération du tournoi. Veuillez réessayer.");
     }
 }
 
@@ -37,12 +52,29 @@ async function createTournament(tournamentData: Tournament) {
         if (!response.ok) {
             throw new Error(result.message || "Erreur lors de la création du tournoi.");
         }
-        return result; // retourne les données du tournoi créé
+        return result;
     } catch (error) {
-        console.error("Error creating tournament:", error);
-        alert("Erreur lors de la création du tournoi. Veuillez réessayer.");
-        return null; // retourne null en cas d'erreur
+        throw new Error(error instanceof Error ? error.message : "Erreur lors de la création du tournoi. Veuillez réessayer.");
     }
 }
 
-export { fetchAllTournaments, createTournament };
+async function registerTournament(tournamentId: number, userId: number, teamId: number) {
+    try {
+        const response = await fetch(`${API_URL}/Tournoi/register?tournamentId=${tournamentId}&userId=${userId}&teamId=${teamId}`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${localStorage.getItem("token")}`,
+            },
+        });
+        const result = await response.json();
+        if (!response.ok) {
+            throw new Error(result.message || "Erreur lors de l'inscription au tournoi.");
+        }
+        return result;
+    } catch (error) {
+        throw new Error(error instanceof Error ? error.message : "Erreur lors de l'inscription au tournoi. Veuillez réessayer.");
+    }
+}
+
+export { fetchAllTournaments, fetchTournamentById, createTournament, registerTournament };

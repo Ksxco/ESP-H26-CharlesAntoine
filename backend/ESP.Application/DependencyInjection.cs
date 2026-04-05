@@ -21,6 +21,8 @@ public static class DependencyInjection
         services.AddScoped<ICreateTournoiUseCase, CreateTournoiUseCase>();
         services.AddScoped<ICreateUtilisateurUseCase, CreateUtilisateurUseCase>();
 
+        services.AddScoped<IRegisterTournamentUseCase, RegisterTournamentUseCase>();
+
         services.AddScoped<IGetAllDisciplinesUseCase, GetAllDisciplinesUseCase>();
         services.AddScoped<IGetAllDomainesUseCase, GetAllDomainesUseCase>();
         services.AddScoped<IGetAllEquipesUseCase, GetAllEquipesUseCase>();

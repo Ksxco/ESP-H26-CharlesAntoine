@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
-import { Button, IconButton } from "@mui/material";
+import { Button, Card, IconButton } from "@mui/material";
 import EditIcon from '@mui/icons-material/Edit';
-import PersonIcon from '@mui/icons-material/Person';
 import { Layout } from "../layout";
 import styles from "../Components/css/team.module.css";
 import { fetchAllTeams, fetchTeamsByUserId } from "../Components/apiCalls/team";
 import { ModalComponent } from "../Components/Modal";
 import { AddTeamForm } from "../Components/Modal/Team/addTeam";
 import type { Team } from "../Models/Team";
+import { MoreVert } from "@mui/icons-material";
 
 export function Teams() {
     const [loading, setLoading] = useState(true);
@@ -27,8 +27,7 @@ export function Teams() {
                     setTeams(data);
                     setLoading(false);
                 })
-                .catch((error) => {
-                    console.error("Error fetching teams:", error);
+                .catch(() => {
                     setLoading(false);
                 });
         }
@@ -38,8 +37,7 @@ export function Teams() {
                 setTeams(data);
                 setLoading(false);
             })
-            .catch((error) => {
-                console.error("Error fetching teams:", error);
+            .catch(() => {
                 setLoading(false);
             });
         }
@@ -49,11 +47,7 @@ export function Teams() {
         <Layout>
             <div className={styles.container}>
                 <div className={styles.header}>
-                    {!localStorage.getItem("userId") ? 
-                        <h1 className={styles.title}>TOUTES LES ÉQUIPES</h1> 
-                    : 
-                        <h1 className={styles.title}>VOS ÉQUIPES</h1>
-                    }
+                    {!localStorage.getItem("userId") ? (<h1 className={styles.title}>TOUTES LES ÉQUIPES</h1>) : (<h1 className={styles.title}>MES ÉQUIPES</h1>)}
                     <Button variant="contained" color="primary" className={styles.createBtn} onClick={handleOpen}>
                         Créer une équipe
                     </Button>
@@ -65,17 +59,17 @@ export function Teams() {
                         <p>Aucune équipe trouvée.</p>
                     ) : (
                         teams.map((team) => (
-                            <div key={team.id} className={styles.teamCard}>
+                            <Card key={team.id} className={styles.teamCard}>
                                 <h2 className={styles.teamName}>{team.nomEquipe}</h2>
-                                <div className={styles.teamActions}>
-                                    <IconButton color="primary">
+                                {team.capitaineId === (localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")!) : 0) && (
+                                    <IconButton className={styles.editBtn} onClick={() => alert("Page de modification de l'équipe à venir !")}>
                                         <EditIcon />
                                     </IconButton>
-                                    <IconButton color="primary">
-                                        <PersonIcon />
-                                    </IconButton>
-                                </div>
-                            </div>
+                                )}
+                                <IconButton className={styles.membersBtn} onClick={() => alert("Page des informations de l'équipe à venir !")}>
+                                    <MoreVert />
+                                </IconButton>
+                            </Card>
                         ))
                     )}
                 </div>

@@ -66,4 +66,35 @@ public class TournoiRepo : ITournoiRepo
             await _context.SaveChangesAsync();
         }
     }
+    public async Task RegisterEquipe(int tournoiId, int equipeId)
+    {
+        var tournoi = await _context.Tournois.FindAsync(tournoiId);
+        if (tournoi != null)
+        {
+            var equipe = await _context.Equipes.FindAsync(equipeId);
+            if (equipe != null)
+            {
+                tournoi.Equipes.Add(equipe);
+                await _context.SaveChangesAsync();
+            }
+        }
+    }
+    public async Task RegisterUtilisateur(int tournoiId, int userId)
+    {
+        var tournoi = await _context.Tournois.FindAsync(tournoiId);
+        if (tournoi != null)
+        {
+            var utilisateur = await _context.Utilisateurs.FindAsync(userId);
+            if (utilisateur != null)
+            {
+                var equipe = new Equipe
+                {
+                    Tournois = new List<Tournoi> { tournoi },
+                    Utilisateurs = new List<Utilisateur> { utilisateur }
+                };
+                _context.Equipes.Add(equipe);
+                await _context.SaveChangesAsync();
+            }
+        }
+    }
 }

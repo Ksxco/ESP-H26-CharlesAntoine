@@ -5,11 +5,11 @@ export interface Tournament {
     dateFinInscription: string;
     dateDebutTournoi: string;
     dateFinTournoi: string;
-    description: string;
-    archive: boolean;
-    cashPrize: number;
-    dateCreation: string;
-    datePublication: string;
+    description: string | null;
+    archive: boolean | null;
+    cashPrize: number | null;
+    dateCreation: string | null;
+    datePublication: string | null;
     responsableId: number;
     etatId: number;
     formatId: number;

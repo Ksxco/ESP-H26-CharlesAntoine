@@ -3,7 +3,7 @@ using ESP.Domain.Interfaces.Repositories;
 
 namespace ESP.Application.Services.Tournoi;
 
-public class  TournoiService : ITournoiService
+public class TournoiService : ITournoiService
 {
     private readonly ITournoiRepo _tournoiRepo;
     public TournoiService(ITournoiRepo tournoiRepo)
@@ -234,5 +234,25 @@ public class  TournoiService : ITournoiService
             }
             _tournoiRepo.Delete(id);
         });
+    }
+    public async Task RegisterTournament(int tournoiId, int userId, int equipeId)
+    {
+        var tournoiToRegister = _tournoiRepo.GetById(tournoiId);
+        if (tournoiToRegister == null)
+        {
+            throw new Exception("Aucun tournoi trouvé pour cet id");
+        }
+        if (userId == 0)
+        {
+            throw new Exception("L'utilisateur doit être connecté pour s'inscrire à un tournoi");
+        }
+        if (equipeId == 0)
+        {
+            await _tournoiRepo.RegisterUtilisateur(tournoiId, userId);
+        }
+        else
+        {
+            await _tournoiRepo.RegisterEquipe(tournoiId, equipeId);
+        }
     }
 }

@@ -1,15 +1,49 @@
 import { TextField, Button, RadioGroup, FormControlLabel, Radio } from "@mui/material";
 import styles from "../../../Components/css/create.module.css";
+import { useEffect, useState } from "react";
+import { fetchAllDomaines } from "../../apiCalls/domaine";
+import type { Domaine } from "../../../Models/Domaine";
+import type { Team } from "../../../Models/Team";
+import { createTeam } from "../../apiCalls/team";
 
 export function AddTeamForm() {
+    const [domaine, setDomaine] = useState("");
+    const [domaines, setDomaines] = useState<Domaine[]>([]);
+
+    const handleDomaineChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+        setDomaine((event.target as HTMLInputElement).value);
+    };
+
+    useEffect(() => {
+        fetchAllDomaines().then((data: Domaine[]) => { setDomaines(data); });
+    }, []);
+
     return (
         <div className={styles.modalContainer}>
             <h2 className={styles.title}>Ajout d'une équipe</h2>
-            <form className={styles.form}>
+            <form className={styles.form} onSubmit={(e) => {
+                e.preventDefault();
+                const formData = new FormData(e.currentTarget);
+                const teamData = {
+                    id: 0, // L'ID sera généré par le backend
+                    nomEquipe: formData.get("teamName") as string,
+                    description: formData.get("description") as string,
+                    logo: "", // À gérer plus tard
+                    capitaineId: localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")!) : 0,
+                    domaineId: formData.get("domaine") ? parseInt(formData.get("domaine") as string) : 0
+                };
+                createTeam(teamData as Team).then((result) => {
+                    if (result) {
+                        window.location.reload();
+                    }
+                }).catch((error) => {
+                    throw error;
+                });
+            }}>
                 {/* Titre */}
                 <div className={styles.inputGroup}>
                     <label className={styles.label}>Nom de l'équipe</label>
-                    <TextField size="small" fullWidth />
+                    <TextField size="small" fullWidth name="teamName" />
                 </div>
 
                 {/* Domaine */}
@@ -19,9 +53,18 @@ export function AddTeamForm() {
                         row
                         name="domaine"
                         className={styles.radioGroup}
+                        value={domaine}
+                        onChange={handleDomaineChange}
                     >
-                        <FormControlLabel value="sport" control={<Radio />} label="Sport" />
-                        <FormControlLabel value="esport" control={<Radio />} label="Esport" />
+                        {domaines.map((d) => (
+                            <FormControlLabel
+                                key={d.id}
+                                value={d.id}
+                                control={<Radio />}
+                                label={d.domaine}
+                            />
+                        ))}
+
                     </RadioGroup>
                 </div>
 
@@ -30,12 +73,12 @@ export function AddTeamForm() {
                 {/* Description */}
                 <div className={styles.inputGroup}>
                     <label className={styles.label}>Description</label>
-                    <textarea className={styles.textarea} />
+                    <textarea className={styles.textarea} name="description" />
                 </div>
 
                 {/* Bouton */}
-                <Button variant="contained" color="primary" fullWidth>
-                    Créer le tournoi
+                <Button variant="contained" color="primary" fullWidth type="submit">
+                    Créer l'équipe
                 </Button>
             </form>
         </div>

@@ -14,11 +14,9 @@ async function fetchAllTeams() {
         if (!response.ok) {
             throw new Error(result.message || "Erreur lors de la récupération des équipes.");
         }
-        return result; // retourne les données
+        return result;
     } catch (error) {
-        console.error("Error fetching teams:", error);
-        alert("Erreur lors de la récupération des équipes. Veuillez réessayer.");
-        return []; // retourne un tableau vide en cas d'erreur
+        throw new Error(error instanceof Error ? error.message : "Erreur lors de la récupération des équipes. Veuillez réessayer.");
     }
 }
 
@@ -35,17 +33,15 @@ async function fetchTeamsByUserId(userId: number) {
         if (!response.ok) {
             throw new Error(result.message || "Erreur lors de la récupération des équipes.");
         }
-        return result; // retourne les données des équipes
+        return result;
     } catch (error) {
-        console.error("Error fetching teams by user ID:", error);
-        alert("Erreur lors de la récupération des équipes. Veuillez réessayer.");
-        return null; // retourne null en cas d'erreur
+        throw new Error(error instanceof Error ? error.message : "Erreur lors de la récupération des équipes. Veuillez réessayer.");
     }
 }
 
 async function createTeam(teamData: Team) {
     try {
-        const response = await fetch(`${API_URL}/Equipe/createEquipe`, {
+        const response = await fetch(`${API_URL}/Equipe/create?userId=${localStorage.getItem("userId")}`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
@@ -57,11 +53,9 @@ async function createTeam(teamData: Team) {
         if (!response.ok) {
             throw new Error(result.message || "Erreur lors de la création de l'équipe.");
         }
-        return result; // retourne les données de l'équipe créée
+        return result;
     } catch (error) {
-        console.error("Error creating team:", error);
-        alert("Erreur lors de la création de l'équipe. Veuillez réessayer.");
-        return null; // retourne null en cas d'erreur
+        throw new Error(error instanceof Error ? error.message : "Erreur lors de la création de l'équipe. Veuillez réessayer.");
     }
 }
 
