@@ -12,20 +12,20 @@ public class RegisterTournamentUseCase : IRegisterTournamentUseCase
         _tournoiRepo = tournoiRepo;
     }
 
-    public async Task Execute(int tournoiId, int userId, int? equipeId)
+    public async Task Execute(int tournoiId, int userId, int equipeId)
     {
         var tournoi = await _tournoiRepo.GetById(tournoiId);
         if (tournoi == null)
         {
             throw new Exception("Tournoi non trouvé");
         }
-        if (equipeId != null)
+        if (equipeId != 0)
         {
-            await _tournoiRepo.RegisterEquipe(tournoiId, equipeId.Value);
+            await _tournoiRepo.RegisterEquipe(tournoiId, equipeId);
         }
         else
         {
-            await _tournoiRepo.RegisterUser(tournoiId, userId);
+            await _tournoiRepo.RegisterUtilisateur(tournoiId, userId);
         }
     }
 }

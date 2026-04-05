@@ -68,7 +68,7 @@ public class TournoiController : ControllerBase
 
     [Authorize]
     [HttpPost("registerTournament")]
-    public async Task<ActionResult> RegisterTournament(int tournoiId, int userId, int? equipeId)
+    public async Task<ActionResult> RegisterTournament([FromQuery] int tournoiId, [FromQuery] int userId, [FromQuery] int equipeId)
     {
         try
         {

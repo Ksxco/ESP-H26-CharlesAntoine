@@ -13,4 +13,5 @@ public interface ITournoiService
     Task<CreateTournoiDto> Create(CreateTournoiDto createTournoiDto);
     Task<TournoiDto> Update(TournoiDto tournoiDto);
     Task Delete(int id);
+    Task RegisterTournament(int tournoiId, int userId, int equipeId);
 }
