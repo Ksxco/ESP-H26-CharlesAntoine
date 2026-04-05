@@ -14,9 +14,7 @@ async function fetchAllDisciplines(){
         }
         return result; // retourne les données des disciplines
     } catch (error) {
-        console.error("Error fetching disciplines:", error);
-        alert("Erreur lors de la récupération des disciplines. Veuillez réessayer.");
-        return []; // retourne un tableau vide en cas d'erreur
+        throw new Error(error instanceof Error ? error.message : "Erreur lors de la récupération des disciplines. Veuillez réessayer.");
     }
 }
 
@@ -34,9 +32,7 @@ async function fetchDisciplineById(id: number) {
         }
         return result; // retourne les données de la discipline
     } catch (error) {
-        console.error("Error fetching discipline:", error);
-        alert("Erreur lors de la récupération de la discipline. Veuillez réessayer.");
-        return null; // retourne null en cas d'erreur
+        throw new Error(error instanceof Error ? error.message : "Erreur lors de la récupération de la discipline. Veuillez réessayer.");
     }
 }
 

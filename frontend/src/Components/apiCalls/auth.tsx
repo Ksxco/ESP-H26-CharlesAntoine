@@ -16,11 +16,9 @@ async function loginUser(credentials: Login) {
         if (!response.ok) {
             throw new Error(result.message || "Erreur de connexion. Veuillez réessayer.");
         }
-        return result; // retourne les données de l'utilisateur connecté
+        return result;
     } catch (error) {
-        console.error("Login error:", error);
-        alert("Erreur de connexion. Veuillez réessayer.");
-        return null; // retourne null en cas d'erreur
+        throw new Error(error instanceof Error ? error.message : "Erreur de connexion. Veuillez réessayer.");
     }
 }
 
@@ -37,11 +35,9 @@ async function registerUser(userData: User) {
         if (!response.ok) {
             throw new Error(result.message || "Erreur d'inscription. Veuillez réessayer.");
         }
-        return result; // retourne les données de l'utilisateur inscrit
+        return result;
     } catch (error) {
-        console.error("Registration error:", error);
-        alert("Erreur d'inscription. Veuillez réessayer.");
-        return null; // retourne null en cas d'erreur
+        throw new Error(error instanceof Error ? error.message : "Erreur d'inscription. Veuillez réessayer.");
     }
 }
 

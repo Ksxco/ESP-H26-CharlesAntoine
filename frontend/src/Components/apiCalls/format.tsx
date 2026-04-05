@@ -10,13 +10,11 @@ async function fetchAllFormats(){
         });
         const result = await response.json();
         if (!response.ok) {
-            throw new Error(result.message || "Erreur lors de la récupération des disciplines.");
+            throw new Error(result.message || "Erreur lors de la récupération des formats.");
         }
-        return result; // retourne les données des formats
+        return result;
     } catch (error) {
-        console.error("Error fetching formats:", error);
-        alert("Erreur lors de la récupération des formats. Veuillez réessayer.");
-        return []; // retourne un tableau vide en cas d'erreur
+        throw new Error(error instanceof Error ? error.message : "Erreur lors de la récupération des formats. Veuillez réessayer.");
     }
 }
 
@@ -32,11 +30,9 @@ async function fetchFormatById(id: number) {
         if (!response.ok) {
             throw new Error(result.message || "Erreur lors de la récupération du format.");
         }
-        return result; // retourne les données du format
+        return result;
     } catch (error) {
-        console.error("Error fetching format:", error);
-        alert("Erreur lors de la récupération du format. Veuillez réessayer.");
-        return null; // retourne null en cas d'erreur
+        throw new Error(error instanceof Error ? error.message : "Erreur lors de la récupération du format. Veuillez réessayer.");
     }
 }
 

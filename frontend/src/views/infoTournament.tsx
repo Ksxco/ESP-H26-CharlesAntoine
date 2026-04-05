@@ -1,7 +1,5 @@
 import { useParams } from "react-router";
-import { fetchTournamentById } from "../Components/apiCalls/tournament";
 import { useEffect, useState } from "react";
-import type { Tournament } from "../Models/Tournament";
 import { Button, Card } from "@mui/material";
 import styles from "../Components/css/tournament.module.css";
 
@@ -9,11 +7,16 @@ import type { Discipline } from "../Models/Discipline";
 import type { Domaine } from "../Models/Domaine";
 import type { Etat } from "../Models/Etat";
 import type { Format } from "../Models/Format";
+import type { Tournament } from "../Models/Tournament";
 
 import { fetchDisciplineById } from "../Components/apiCalls/discipline";
 import { fetchDomaineById } from "../Components/apiCalls/domaine";
 import { fetchEtatById } from "../Components/apiCalls/etat";
 import { fetchFormatById } from "../Components/apiCalls/format";
+import { fetchTournamentById } from "../Components/apiCalls/tournament";
+
+import { ModalComponent } from "../Components/Modal";
+import { RegisterTournament } from "../Components/Modal/Tournament/registerTournament";
 
 export function InfoTournament() {
     const id = useParams();
@@ -22,9 +25,14 @@ export function InfoTournament() {
     const [domaine, setDomaine] = useState<string>("");
     const [etat, setEtat] = useState<string>("");
     const [format, setFormat] = useState<string>("");
+    const [modalContent, setModalContent] = useState<React.ReactNode>(null);
+    const [open, setOpen] = useState(false);
 
-    const handleInscription = () => {
-        alert("Fonction d'inscription non implémentée pour le moment.");
+    const handleOpen = () => {
+        if (tournament) {
+            setModalContent(<RegisterTournament tournament={tournament} />);
+            setOpen(true);
+        }
     }
 
     useEffect(() => {
@@ -33,15 +41,17 @@ export function InfoTournament() {
             fetchDomaineById(parseInt(id.id)).then((data: Domaine) => { setDomaine(data ? data.domaine : "Domaine inconnu"); });
             fetchEtatById(parseInt(id.id)).then((data: Etat) => { setEtat(data ? data.etat : "État inconnu"); });
             fetchFormatById(parseInt(id.id)).then((data: Format) => { setFormat(data ? data.format : "Format inconnu"); });
+            console.log([discipline, domaine, etat, format]);
             fetchTournamentById(parseInt(id.id))
                 .then((data: Tournament) => {
                     setTournament(data);
-                    
-                    console.log("Détails du tournoi :", data);
                 })
                 .catch((error) => {
                     console.error("Erreur lors de la récupération du tournoi :", error);
                 });
+        }
+        else {
+            throw new Error("ID du tournoi manquant dans l'URL.");
         }
     }, [id]);
 
@@ -57,7 +67,7 @@ export function InfoTournament() {
                         <p>État : {etat}</p>
                         <p>Format : {format}</p>
                         <p>Dates : {new Date(tournament.dateDebutTournoi).toLocaleDateString()} - {new Date(tournament.dateFinTournoi).toLocaleDateString()}</p>
-                        <Button variant="contained" color="primary" onClick={handleInscription}>
+                        <Button variant="contained" color="primary" onClick={handleOpen}>
                             S'inscrire
                         </Button>
 
@@ -66,6 +76,7 @@ export function InfoTournament() {
                     <p>Chargement des détails du tournoi...</p>
                 )}
             </Card>
+            <ModalComponent open={open} handleClose={() => setOpen(false)} content={modalContent} />
         </>    
     );
 }

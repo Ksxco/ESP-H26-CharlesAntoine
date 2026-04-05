@@ -32,8 +32,7 @@ export function Tournaments() {
                 setTournaments(data);
                 setLoading(false);
             })
-            .catch((error) => {
-                console.error("Error fetching tournaments:", error);
+            .catch(() => {
                 setLoading(false);
             });
     }, []);

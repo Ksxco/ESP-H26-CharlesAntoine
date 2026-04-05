@@ -10,14 +10,17 @@ public class TournoiController : ControllerBase
     private IGetAllTournoisUseCase _getAllTournoisUseCase;
     private IGetTournoiByIdUseCase _getTournoiByIdUseCase;
     private ICreateTournoiUseCase _createTournoiUseCase;
+    private IRegisterTournamentUseCase _registerTournamentUseCase;
     public TournoiController(IGetAllTournoisUseCase getAllTournoisUseCase,
         IGetTournoiByIdUseCase getTournoiByIdUseCase,
-        ICreateTournoiUseCase createTournoiUseCase
+        ICreateTournoiUseCase createTournoiUseCase,
+        IRegisterTournamentUseCase registerTournamentUseCase
         )
     {
         _getAllTournoisUseCase = getAllTournoisUseCase;
         _getTournoiByIdUseCase = getTournoiByIdUseCase;
         _createTournoiUseCase = createTournoiUseCase;
+        _registerTournamentUseCase = registerTournamentUseCase;
     }
 
     [HttpGet("getAllTournois")]
@@ -56,6 +59,21 @@ public class TournoiController : ControllerBase
         {
             var tournoi = await _createTournoiUseCase.Execute(createTournoiDto);
             return CreatedAtAction(nameof(Create), new { id = tournoi.Id }, tournoi);
+        }
+        catch (InvalidDataException ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
+
+    [Authorize]
+    [HttpPost("registerTournament")]
+    public async Task<ActionResult> RegisterTournament(int tournoiId, int userId, int? equipeId)
+    {
+        try
+        {
+            await _registerTournamentUseCase.Execute(tournoiId, userId, equipeId);
+            return Ok();
         }
         catch (InvalidDataException ex)
         {

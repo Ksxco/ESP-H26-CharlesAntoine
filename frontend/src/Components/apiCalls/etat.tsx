@@ -12,11 +12,9 @@ async function fetchAllEtats(){
         if (!response.ok) {
             throw new Error(result.message || "Erreur lors de la récupération des états.");
         }
-        return result; // retourne les données des états
+        return result;
     } catch (error) {
-        console.error("Error fetching états:", error);
-        alert("Erreur lors de la récupération des états. Veuillez réessayer.");
-        return []; // retourne un tableau vide en cas d'erreur
+        throw new Error(error instanceof Error ? error.message : "Erreur lors de la récupération des états. Veuillez réessayer.");
     }
 }
 
@@ -32,11 +30,9 @@ async function fetchEtatById(id: number) {
         if (!response.ok) {
             throw new Error(result.message || "Erreur lors de la récupération de l'état.");
         }
-        return result; // retourne les données de l'état
+        return result;
     } catch (error) {
-        console.error("Error fetching etat:", error);
-        alert("Erreur lors de la récupération de l'état. Veuillez réessayer.");
-        return null; // retourne null en cas d'erreur
+        throw new Error(error instanceof Error ? error.message : "Erreur lors de la récupération de l'état. Veuillez réessayer.");
     }
 }
 

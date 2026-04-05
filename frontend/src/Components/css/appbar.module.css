@@ -9,11 +9,13 @@
 }
 
 .link {
+  font-family: "Moonspace", sans-serif;
   color: inherit;
   text-decoration: none;
 }
 
 .linkText {
+  font-family: "Moonspace", sans-serif;
   flex-grow: 1;
 }
 

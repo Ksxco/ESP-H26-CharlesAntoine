@@ -32,13 +32,12 @@ export function AddTeamForm() {
                     capitaineId: localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")!) : 0,
                     domaineId: formData.get("domaine") ? parseInt(formData.get("domaine") as string) : 0
                 };
-                console.log("Team data to create:", teamData); // Log des données de l'équipe à créer
                 createTeam(teamData as Team).then((result) => {
                     if (result) {
                         window.location.reload();
-                    } else {
-                        alert("Erreur lors de la création de l'équipe. Veuillez réessayer.");
                     }
+                }).catch((error) => {
+                    throw error;
                 });
             }}>
                 {/* Titre */}

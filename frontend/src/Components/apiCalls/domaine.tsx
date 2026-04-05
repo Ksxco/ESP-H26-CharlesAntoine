@@ -10,13 +10,11 @@ async function fetchAllDomaines(){
         });
         const result = await response.json();
         if (!response.ok) {
-            throw new Error(result.message || "Erreur lors de la récupération des disciplines.");
+            throw new Error(result.message || "Erreur lors de la récupération des domaines.");
         }
-        return result; // retourne les données des domaines
+        return result;
     } catch (error) {
-        console.error("Error fetching domaines:", error);
-        alert("Erreur lors de la récupération des domaines. Veuillez réessayer.");
-        return []; // retourne un tableau vide en cas d'erreur
+        throw new Error(error instanceof Error ? error.message : "Erreur lors de la récupération des domaines. Veuillez réessayer.");
     }
 }
 
@@ -32,11 +30,9 @@ async function fetchDomaineById(id: number) {
         if (!response.ok) {
             throw new Error(result.message || "Erreur lors de la récupération du domaine.");
         }
-        return result; // retourne les données du domaine
+        return result;
     } catch (error) {
-        console.error("Error fetching domaine:", error);
-        alert("Erreur lors de la récupération du domaine. Veuillez réessayer.");
-        return null; // retourne null en cas d'erreur
+        throw new Error(error instanceof Error ? error.message : "Erreur lors de la récupération du domaine. Veuillez réessayer.");
     }
 }
 
