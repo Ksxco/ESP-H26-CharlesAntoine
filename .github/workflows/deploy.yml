@@ -47,14 +47,19 @@ jobs:
           cd frontend
           npm install
 
-      - name: Build frontend
+      - name: Create .env for frontend
         run: |
           cd frontend
           if [ "${{ env.ENVIRONMENT }}" = "PROD" ]; then
-            VITE_API_URL=${{ secrets.API_URL_PROD }} npm run build
+            echo "VITE_API_URL=${{ secrets.API_URL }}" >> .env
           else
-            VITE_API_URL=${{ secrets.API_URL_DEV }} npm run build
+            echo "VITE_API_URL=${{ secrets.DEV_API_URL }}" >> .env
           fi
+
+      - name: Build frontend
+        run: |
+          cd frontend
+          npm run build
           
       # --------------------
       # DETERMINE SERVER PATH
