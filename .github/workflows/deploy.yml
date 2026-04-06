@@ -50,7 +50,11 @@ jobs:
       - name: Build frontend
         run: |
           cd frontend
-          npm run build
+          if [ "${{ env.ENVIRONMENT }}" = "PROD" ]; then
+            VITE_API_URL=${{ secrets.API_URL_PROD }} npm run build
+          else
+            VITE_API_URL=${{ secrets.API_URL_DEV }} npm run build
+          fi
           
       # --------------------
       # DETERMINE SERVER PATH
@@ -159,7 +163,6 @@ jobs:
 
             sudo rm -rf ${{ env.DEPLOY_PATH }}/backend_old
             sudo mv ${{ env.DEPLOY_PATH }}/backend ${{ env.DEPLOY_PATH }}/backend_old || true
-
             sudo mv ${{ env.DEPLOY_PATH }}/backend_new ${{ env.DEPLOY_PATH }}/backend
 
             sudo systemctl start ${{ env.SERVICE_NAME }}
