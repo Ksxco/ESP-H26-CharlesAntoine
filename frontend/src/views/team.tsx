@@ -8,11 +8,13 @@ import { ModalComponent } from "../Components/Modal";
 import { AddTeamForm } from "../Components/Modal/Team/addTeam";
 import type { Team } from "../Models/Team";
 import { MoreVert } from "@mui/icons-material";
+import { useNavigate } from "react-router";
 
 export function Teams() {
     const [loading, setLoading] = useState(true);
     const [teams, setTeams] = useState<Team[]>([]);
     const [open, setOpen] = useState(false);
+    const navigate = useNavigate();
     const [modalContent, setModalContent] = useState<React.ReactNode>(null);
 
     const handleOpen = () => {
@@ -67,7 +69,7 @@ export function Teams() {
                                             <EditIcon />
                                         </IconButton>
                                     )}
-                                    <IconButton className={styles.membersBtn} onClick={() => alert("Page des informations de l'équipe à venir !")}>
+                                    <IconButton className={styles.membersBtn} onClick={() => navigate(`/teams/${team.id}`)}>
                                         <MoreVert />
                                     </IconButton>
                                 </div>

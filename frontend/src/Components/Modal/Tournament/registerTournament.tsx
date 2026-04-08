@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { fetchTeamsByUserId } from "../../apiCalls/team";
+import { fetchTeamsByTournamentId, fetchTeamsByUserId } from "../../apiCalls/team";
 import { registerTournament } from "../../apiCalls/tournament";
 import styles from "../../../Components/css/registerTournament.module.css";
 import type { Tournament } from "../../../Models/Tournament";
@@ -8,17 +8,18 @@ import { Button } from "@mui/material";
 
 export function RegisterTournament({tournament}: {tournament: Tournament}) {
     const [team, setTeam] = useState<Team[]>([]);
+    const [listRegistration, setListRegistration] = useState<string[]>([]);
     const [selectedTeam, setSelectedTeam] = useState<number | null>(null);
 
     const handleInscription = () => {
         registerTournament(tournament ? tournament.id : 0, localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")!) : 0, team ? (selectedTeam ? selectedTeam : 0) : 0)
-        .then((result: any) => {
+        .then((result) => {
             if (result) {
-                alert("Inscription réussie !");
+                window.location.reload();
             }
         })
-        .catch((error: any) => {
-            throw new Error(error instanceof Error ? error.message : "Erreur lors de l'inscription au tournoi. Veuillez réessayer.");
+        .catch((error) => {
+            console.error(error instanceof Error ? error.message : "Erreur lors de l'inscription au tournoi. Veuillez réessayer.");
         });
     }
 
@@ -26,6 +27,12 @@ export function RegisterTournament({tournament}: {tournament: Tournament}) {
         fetchTeamsByUserId(localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")!) : 0).then((data: Team[]) => {
             if (data.length > 0) {
                 setTeam(data);
+            }
+        });
+        fetchTeamsByTournamentId(tournament ? tournament.id : 0).then((data: Team[]) => {
+            if (data.length > 0) {
+                const registeredTeams = data.map((t) => t.nomEquipe);
+                setListRegistration(registeredTeams);
             }
         });
     }, []);
@@ -43,9 +50,15 @@ export function RegisterTournament({tournament}: {tournament: Tournament}) {
                         <p>Équipes disponibles : </p>
                         <select className={styles.select} value={selectedTeam || ""} onChange={(e) => setSelectedTeam(parseInt(e.target.value))}>
                             <option value="" disabled>Choisissez votre équipe</option>
-                            {team.map((t) => (
-                                <option key={t.id} value={t.id}>{t.nomEquipe}</option>
-                            ))}
+                            {team.length > 0 && listRegistration.length > 0 ? (
+                                team.map((t) => {
+                                    if (!listRegistration.includes(t.nomEquipe)) {
+                                        return <option key={t.id} value={t.id}>{t.nomEquipe}</option>
+                                    }
+                                })
+                            ) : (
+                                <option value="" disabled>Aucune équipe disponible</option>
+                            )}
                         </select>
                     </div>
                 </div>

@@ -39,6 +39,42 @@ async function fetchTeamsByUserId(userId: number) {
     }
 }
 
+async function fetchTeamById(teamId: number) {
+    try {
+        const response = await fetch(`${API_URL}/Equipe/getEquipeById/${teamId}`, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json"
+            },
+        });
+        const result = await response.json();
+        if (!response.ok) {
+            throw new Error(result.message || "Erreur lors de la récupération de l'équipe.");
+        }
+        return result;
+    } catch (error) {
+        throw new Error(error instanceof Error ? error.message : "Erreur lors de la récupération de l'équipe. Veuillez réessayer.");
+    }
+}
+
+async function fetchTeamsByTournamentId(tournamentId: number) {
+    try {
+        const response = await fetch(`${API_URL}/Equipe/getEquipesByTournoiId/${tournamentId}`, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json"
+            },
+        });
+        const result = await response.json();
+        if (!response.ok) {
+            throw new Error(result.message || "Erreur lors de la récupération des équipes du tournoi.");
+        }
+        return result;
+    } catch (error) {
+        throw new Error(error instanceof Error ? error.message : "Erreur lors de la récupération des équipes du tournoi. Veuillez réessayer.");
+    }
+}
+
 async function createTeam(teamData: Team) {
     try {
         const response = await fetch(`${API_URL}/Equipe/create?userId=${localStorage.getItem("userId")}`, {
@@ -59,4 +95,4 @@ async function createTeam(teamData: Team) {
     }
 }
 
-export { fetchAllTeams, fetchTeamsByUserId, createTeam };
+export { fetchAllTeams, fetchTeamsByUserId, fetchTeamById, createTeam, fetchTeamsByTournamentId };
