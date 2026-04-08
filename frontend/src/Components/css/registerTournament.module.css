@@ -42,6 +42,15 @@
   align-items: center;
 }
 
+.teamSelection {
+  margin-bottom: 20px;
+}
+
+.teamList {
+  display: flex;
+  flex-direction: row;
+}
+
 .select {
   padding: 8px;
   border-radius: 6px;
@@ -58,19 +67,4 @@
   border: 1px solid var(--MuiPalette-action-hover);
   background-color: transparent;
   color: var(--MuiPalette-text-primary);
-}
-
-.button {
-  margin-top: 12px;
-  padding: 10px;
-  border-radius: 8px;
-  background-color: #64b5f6;
-  color: #0d1b2a;
-  border: none;
-  cursor: pointer;
-  transition: 0.2s;
-}
-
-.button:hover {
-  background-color: #2196f3;
 }

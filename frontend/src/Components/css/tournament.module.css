@@ -90,3 +90,9 @@
   font-size: 14px;
   color: var(--MuiPalette-text-primary);
 }
+
+/* Erreur */
+.error {
+  color: red;
+  margin-top: 10px;
+}

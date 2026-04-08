@@ -20,8 +20,9 @@ const App: React.FC = () => {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
-      <Route path="tournaments" element={<Tournaments />}>
-        <Route path=":id/details" element={<InfoTournament />} />
+      <Route path="tournaments">
+        <Route index element={<Tournaments />} />
+        <Route path=":id" element={<InfoTournament />} />
       </Route>
       <Route path="teams" element={<Teams />} />
 
@@ -29,7 +30,7 @@ const App: React.FC = () => {
         <Route index element={authentifier ? <UserProfile /> : <Navigate to="/" />} />
       </Route>
 
-      <Route path="admin" element={authentifier && isAdmin ? <AdminDashboard /> : <Navigate to="/" />} >
+      <Route path="admin">
         <Route index element={authentifier && isAdmin ? <AdminDashboard /> : <Navigate to="/" />} />
         <Route path="tournaments" element={authentifier && isAdmin ? <AdminTournaments /> : <Navigate to="/" />} />
         <Route path="teams" element={authentifier && isAdmin ? <AdminTeams /> : <Navigate to="/" />} />

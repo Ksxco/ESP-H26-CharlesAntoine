@@ -22,7 +22,7 @@ export default function AppBarCustom() {
   };
 
   return (
-    <AppBar position="static" className={styles.appBar}>
+    <AppBar className={styles.appBar}>
     {isAdmin ? (
         <AdminAppBar open={open} setOpen={setOpen} modalContent={modalContent} openLogin={openLogin} />
     ) : (

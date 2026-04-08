@@ -13,48 +13,45 @@ export function AdminAppBar({open, setOpen, modalContent, openLogin}: {open: boo
 
     return (
         <Toolbar className={styles.toolbar}>
-        <Link to="/" className={styles.link}>
-            <Text variant="h6" component="div" className={styles.linkText}>
-            Challenger
-            </Text>
-        </Link>
-
-        <div className={styles.navGroup}>
-            <Link to="/admin/tournaments" className={styles.link}>
-            <Button color="inherit">Gestion des tournois</Button>
+            <Link to="/" className={styles.link}>
+                <Text variant="h6" component="div" className={styles.linkText}>
+                Challenger
+                </Text>
             </Link>
-            <Link to="/admin/teams" className={styles.link}>
-            <Button color="inherit">Gestion des équipes</Button>
-            </Link>
-        </div>
-
-        <div className={styles.navGroup}>
-            <Text className={styles.userText} variant="h6" component="div">
-            {username ? `${username}` : ""}
-            </Text>
-
-            {localStorage.getItem("token") ? (
             <div className={styles.navGroup}>
-                <Button
-                color="inherit"
-                onClick={() => {
-                    dispatch(logout());
-                    navigate("/");
-                }}
-                >
-                Se déconnecter
-                </Button>
+                <Link to="/admin/tournaments" className={styles.link}>
+                <Button color="inherit">Gestion des tournois</Button>
+                </Link>
+                <Link to="/admin/teams" className={styles.link}>
+                <Button color="inherit">Gestion des équipes</Button>
+                </Link>
             </div>
-            ) : (
             <div className={styles.navGroup}>
-                <Button color="inherit" onClick={openLogin}>
-                Se connecter
-                </Button>
-            </div>
-            )}
-        </div>
+                <Text className={styles.userText} variant="h6" component="div">
+                {username ? `${username}` : ""}
+                </Text>
 
-        <ModalComponent open={open} handleClose={() => setOpen(false)} content={modalContent} />
+                {localStorage.getItem("token") ? (
+                <div className={styles.navGroup}>
+                    <Button
+                    color="inherit"
+                    onClick={() => {
+                        dispatch(logout());
+                        navigate("/");
+                    }}
+                    >
+                    Se déconnecter
+                    </Button>
+                </div>
+                ) : (
+                <div className={styles.navGroup}>
+                    <Button color="inherit" onClick={openLogin}>
+                    Se connecter
+                    </Button>
+                </div>
+                )}
+            </div>
+            <ModalComponent open={open} handleClose={() => setOpen(false)} content={modalContent} />
         </Toolbar>
     )
 }
