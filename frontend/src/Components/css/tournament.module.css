@@ -6,6 +6,15 @@
   min-height: 100vh;
 }
 
+/* Conteneur principal pour les informations du tournoi */
+.infoContainer {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row;
+  max-width: 50%;
+  margin: 0 auto;
+}
+
 /* En-tête */
 .header {
   display: flex;

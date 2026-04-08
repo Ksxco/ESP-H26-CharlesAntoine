@@ -6,6 +6,7 @@ import {Home} from './views/home';
 import {Tournaments} from './views/tournament';
 import {InfoTournament} from './views/infoTournament';
 import {Teams} from './views/team';
+import {InfoTeam} from './views/infoTeam';
 import {UserProfile} from './views/userProfile';
 import {AdminDashboard} from './views/admin/adminDashboard';
 import {AdminTournaments} from './views/admin/adminTournaments';
@@ -24,7 +25,10 @@ const App: React.FC = () => {
         <Route index element={<Tournaments />} />
         <Route path=":id" element={<InfoTournament />} />
       </Route>
-      <Route path="teams" element={<Teams />} />
+      <Route path="teams">
+        <Route index element={<Teams />} />
+        <Route path=":id" element={<InfoTeam />} />
+      </Route>
 
       <Route path="user/profile">
         <Route index element={authentifier ? <UserProfile /> : <Navigate to="/" />} />

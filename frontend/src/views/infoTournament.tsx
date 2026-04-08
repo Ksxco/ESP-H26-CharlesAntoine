@@ -1,6 +1,6 @@
 import { useParams } from "react-router";
 import { useEffect, useState } from "react";
-import { Button } from "@mui/material";
+import { Button, Card } from "@mui/material";
 import styles from "../Components/css/tournament.module.css";
 
 import type { Discipline } from "../Models/Discipline";
@@ -18,6 +18,8 @@ import { fetchTournamentById } from "../Components/apiCalls/tournament";
 import { ModalComponent } from "../Components/Modal";
 import { RegisterTournament } from "../Components/Modal/Tournament/registerTournament";
 import { Layout } from "../layout";
+import { fetchTeamsByTournamentId } from "../Components/apiCalls/team";
+import type { Team } from "../Models/Team";
 
 export function InfoTournament() {
     const id = useParams();
@@ -26,6 +28,7 @@ export function InfoTournament() {
     const [domaine, setDomaine] = useState<string>("");
     const [etat, setEtat] = useState<string>("");
     const [format, setFormat] = useState<string>("");
+    const [listRegistration, setListRegistration] = useState<string[]>([]);
     const [modalContent, setModalContent] = useState<React.ReactNode>(null);
     const [open, setOpen] = useState(false);
 
@@ -44,6 +47,12 @@ export function InfoTournament() {
                     fetchDomaineById(parseInt(data.domaineId.toString())).then((data: Domaine) => { setDomaine(data ? data.domaine : "Domaine inconnu"); });
                     fetchEtatById(parseInt(data.etatId.toString())).then((data: Etat) => { setEtat(data ? data.etat : "État inconnu"); });
                     fetchFormatById(parseInt(data.formatId.toString())).then((data: Format) => { setFormat(data ? data.format : "Format inconnu"); });
+                    fetchTeamsByTournamentId(parseInt(data.id.toString())).then((data: Team[]) => {
+                        if (data.length > 0) {
+                            const inscriptions = data.map((team) => team.nomEquipe);
+                            setListRegistration(inscriptions);
+                        }
+                    });
                     setTournament(data);
                 })
                 .catch((error) => {
@@ -57,16 +66,41 @@ export function InfoTournament() {
 
     return (
         <Layout>
-            <div className={styles.infoContainer}>
-                <h1 className={styles.infoTitle}>{tournament ? tournament.nom : "Tournoi non trouvé"}</h1>
-                <p><strong>Description :</strong> {tournament ? tournament.description : "Aucune description disponible"}</p>
-                <p><strong>Discipline :</strong> {discipline}</p>
-                <p><strong>Domaine :</strong> {domaine}</p>
-                <p><strong>Format :</strong> {format}</p>
-                <p><strong>État :</strong> {etat}</p>
-                <Button variant="contained" color="primary" onClick={handleOpen} disabled={!tournament || etat !== "Inscription ouverte"}>
-                    S'inscrire
-                </Button>
+            <div className={styles.container}>
+                {tournament ? (
+                    <div className={styles.infoContainer}>
+                        <div>
+                            <h1 className={styles.title}>{tournament.nom}</h1>
+                            <p><strong>Discipline :</strong> {discipline}</p>
+                            <p><strong>Domaine :</strong> {domaine}</p>
+                            <p><strong>État :</strong> {etat}</p>
+                            <p><strong>Format :</strong> {format}</p>
+                            <p><strong>Date de début :</strong> {new Date(tournament.dateDebutTournoi).toLocaleDateString()}</p>
+                            <p><strong>Date de fin :</strong> {new Date(tournament.dateFinTournoi).toLocaleDateString()}</p>
+                            <Button variant="contained" color="primary" onClick={handleOpen} disabled={localStorage.getItem("userId") ? false : true}>
+                                S'inscrire au tournoi
+                            </Button>
+                            {!localStorage.getItem("userId") && <p className={styles.error}>Veuillez vous connecter pour vous inscrire à ce tournoi.</p>}
+                        </div>
+                        <div className={styles.listRegistration}>
+                            <h2 className={styles.subtitle}>Inscriptions</h2>
+                            <p>Nombre d'inscriptions : {listRegistration.length}</p>
+                            {listRegistration.length > 0 ? (
+                                <Card className={styles.registrationCard}>
+                                    <ul>
+                                        {listRegistration.map((inscription, index) => (
+                                            <li key={index}>{inscription}</li>
+                                        ))}
+                                    </ul>
+                                </Card>
+                            ) : (
+                                <p>Aucune inscription pour le moment.</p>
+                            )}
+                        </div>
+                    </div>
+                ) : (
+                    <p>Tournoi non trouvé.</p>
+                )}
             </div>
             <ModalComponent open={open} handleClose={() => setOpen(false)} content={modalContent} />
         </Layout>

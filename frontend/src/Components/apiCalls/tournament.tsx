@@ -63,15 +63,18 @@ async function registerTournament(tournamentId: number, userId: number, teamId: 
         const response = await fetch(`${API_URL}/Tournoi/registerTournament?tournoiId=${tournamentId}&userId=${userId}&equipeId=${teamId}`, {
             method: "POST",
             headers: {
-                "Content-Type": "application/json",
                 "Authorization": `Bearer ${localStorage.getItem("token")}`,
             },
         });
-        const result = await response.json();
+
+        const responseText = await response.text();
+        const result = responseText ? JSON.parse(responseText) : null;
+
         if (!response.ok) {
             throw new Error(result.message || "Erreur lors de l'inscription au tournoi.");
         }
-        return result;
+
+        return result ?? { success: true };
     } catch (error) {
         throw new Error(error instanceof Error ? error.message : "Erreur lors de l'inscription au tournoi. Veuillez réessayer.");
     }
