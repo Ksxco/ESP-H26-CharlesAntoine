@@ -31,6 +31,7 @@ public static class DependencyInjection
         services.AddScoped<IGetAllTournoisUseCase, GetAllTournoisUseCase>();
 
         services.AddScoped<IGetEquipesByUserIdUseCase, GetEquipesByUserIdUseCase>();
+        services.AddScoped<IGetEquipeByIdUseCase, GetEquipeByIdUseCase>();
         services.AddScoped<IGetTournoiByIdUseCase, GetTournoiByIdUseCase>();
 
         services.AddScoped<IGetDisciplineByIdUseCase, GetDisciplineByIdUseCase>();
