@@ -11,16 +11,19 @@ public class EquipeController : ControllerBase
     private ICreateEquipeUseCase _createEquipeUseCase;
     private IGetEquipesByUserIdUseCase _getEquipesByUserIdUseCase;
     private IGetEquipeByIdUseCase _getEquipeByIdUseCase;
+    private IGetEquipesByTournoiIdUseCase _getEquipesByTournoiIdUseCase;
     public EquipeController(
         IGetAllEquipesUseCase getAllEquipeUseCase, 
         ICreateEquipeUseCase createEquipeUseCase,
         IGetEquipesByUserIdUseCase getEquipesByUserIdUseCase,
-        IGetEquipeByIdUseCase getEquipeByIdUseCase)
+        IGetEquipeByIdUseCase getEquipeByIdUseCase,
+        IGetEquipesByTournoiIdUseCase getEquipesByTournoiIdUseCase)
     {
         _getAllEquipeUseCase = getAllEquipeUseCase;
         _createEquipeUseCase = createEquipeUseCase;
         _getEquipesByUserIdUseCase = getEquipesByUserIdUseCase;
         _getEquipeByIdUseCase = getEquipeByIdUseCase;
+        _getEquipesByTournoiIdUseCase = getEquipesByTournoiIdUseCase;
     }
 
     [HttpGet("getAllEquipes")]
@@ -51,6 +54,20 @@ public class EquipeController : ControllerBase
         }
     }
 
+    [HttpGet("getEquipesByTournoiId/{tournoiId}")]
+    public async Task<ActionResult<EquipeDto>> GetEquipesByTournoiId(int tournoiId)
+    {
+        try
+        {
+            var equipes = await _getEquipesByTournoiIdUseCase.Execute(tournoiId);
+            return Ok(equipes);
+        }
+        catch (InvalidDataException ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
+
     [Authorize]
     [HttpGet("getEquipesByUserId/{userId}")]
     public async Task<ActionResult<EquipeDto>> GetEquipesByUserId(int userId)
@@ -66,6 +83,7 @@ public class EquipeController : ControllerBase
         }
     }
 
+    [Authorize]
     [HttpPost("create")]
     public async Task<ActionResult<CreateEquipeDto>> Create([FromBody] CreateEquipeDto createEquipeDto, [FromQuery] int userId)
     {
