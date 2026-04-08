@@ -61,14 +61,16 @@ export function Teams() {
                         teams.map((team) => (
                             <Card key={team.id} className={styles.teamCard}>
                                 <h2 className={styles.teamName}>{team.nomEquipe}</h2>
-                                {team.capitaineId === (localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")!) : 0) && (
-                                    <IconButton className={styles.editBtn} onClick={() => alert("Page de modification de l'équipe à venir !")}>
-                                        <EditIcon />
+                                <div>
+                                    {team.capitaineId === (localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")!) : 0) && (
+                                        <IconButton className={styles.editBtn} onClick={() => alert("Page de modification de l'équipe à venir !")}>
+                                            <EditIcon />
+                                        </IconButton>
+                                    )}
+                                    <IconButton className={styles.membersBtn} onClick={() => alert("Page des informations de l'équipe à venir !")}>
+                                        <MoreVert />
                                     </IconButton>
-                                )}
-                                <IconButton className={styles.membersBtn} onClick={() => alert("Page des informations de l'équipe à venir !")}>
-                                    <MoreVert />
-                                </IconButton>
+                                </div>
                             </Card>
                         ))
                     )}

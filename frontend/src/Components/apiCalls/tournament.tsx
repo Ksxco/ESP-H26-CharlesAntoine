@@ -60,7 +60,7 @@ async function createTournament(tournamentData: Tournament) {
 
 async function registerTournament(tournamentId: number, userId: number, teamId: number) {
     try {
-        const response = await fetch(`${API_URL}/Tournoi/register?tournamentId=${tournamentId}&userId=${userId}&teamId=${teamId}`, {
+        const response = await fetch(`${API_URL}/Tournoi/registerTournament?tournoiId=${tournamentId}&userId=${userId}&equipeId=${teamId}`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",

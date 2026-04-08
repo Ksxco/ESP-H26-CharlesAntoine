@@ -8,8 +8,7 @@ import { fetchAllTournaments } from "../Components/apiCalls/tournament";
 import { ModalComponent } from "../Components/Modal";
 import type { Tournament } from "../Models/Tournament";
 import { MoreVert } from "@mui/icons-material";
-import { Outlet } from "react-router";
-import { useNavigate } from "react-router";
+import { Outlet, useNavigate } from "react-router";
 
 export function Tournaments() {
     const [tab, setTab] = useState(0);
@@ -81,7 +80,7 @@ export function Tournaments() {
                             {t.nom} - {t.description || "Pas de description"}
                         </span>
                         <div>
-                            <IconButton onClick={() => navigate(`/tournaments/${t.id}/details`)}>
+                            <IconButton onClick={() => navigate(`/tournaments/${t.id}`)}>
                                 <MoreVert />
                             </IconButton>
                         </div>
@@ -89,9 +88,7 @@ export function Tournaments() {
                     ))
                 )}
                 </div>
-                <div>
-                    <Outlet />
-                </div>
+                <Outlet />
             </div>
             <ModalComponent open={open} handleClose={() => setOpen(false)} content={modalContent} />
         </Layout>

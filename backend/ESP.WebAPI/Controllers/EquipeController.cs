@@ -10,14 +10,17 @@ public class EquipeController : ControllerBase
     private IGetAllEquipesUseCase _getAllEquipeUseCase;
     private ICreateEquipeUseCase _createEquipeUseCase;
     private IGetEquipesByUserIdUseCase _getEquipesByUserIdUseCase;
+    private IGetEquipeByIdUseCase _getEquipeByIdUseCase;
     public EquipeController(
         IGetAllEquipesUseCase getAllEquipeUseCase, 
         ICreateEquipeUseCase createEquipeUseCase,
-        IGetEquipesByUserIdUseCase getEquipesByUserIdUseCase)
+        IGetEquipesByUserIdUseCase getEquipesByUserIdUseCase,
+        IGetEquipeByIdUseCase getEquipeByIdUseCase)
     {
         _getAllEquipeUseCase = getAllEquipeUseCase;
         _createEquipeUseCase = createEquipeUseCase;
         _getEquipesByUserIdUseCase = getEquipesByUserIdUseCase;
+        _getEquipeByIdUseCase = getEquipeByIdUseCase;
     }
 
     [HttpGet("getAllEquipes")]
@@ -34,15 +37,15 @@ public class EquipeController : ControllerBase
         }
     }
 
-    [HttpPost("create")]
-    public async Task<ActionResult<CreateEquipeDto>> Create([FromBody] CreateEquipeDto createEquipeDto, [FromQuery] int userId)
+    [HttpGet("getEquipeById/{id}")]
+    public async Task<ActionResult<EquipeDto>> GetEquipeById(int id)
     {
         try
         {
-            var equipe = await _createEquipeUseCase.Execute(createEquipeDto, userId);
-            return CreatedAtAction(nameof(Create), new { id = equipe.Id }, equipe);
+            var equipe = await _getEquipeByIdUseCase.Execute(id);
+            return Ok(equipe);
         }
-        catch (InvalidDataException ex)
+        catch (Exception ex)
         {
             return BadRequest(ex.Message);
         }
@@ -56,6 +59,20 @@ public class EquipeController : ControllerBase
         {
             var equipes = await _getEquipesByUserIdUseCase.Execute(userId);
             return Ok(equipes);
+        }
+        catch (InvalidDataException ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
+
+    [HttpPost("create")]
+    public async Task<ActionResult<CreateEquipeDto>> Create([FromBody] CreateEquipeDto createEquipeDto, [FromQuery] int userId)
+    {
+        try
+        {
+            var equipe = await _createEquipeUseCase.Execute(createEquipeDto, userId);
+            return CreatedAtAction(nameof(Create), new { id = equipe.Id }, equipe);
         }
         catch (InvalidDataException ex)
         {

@@ -7,11 +7,11 @@ import type { Team } from "../../../Models/Team";
 import { Button } from "@mui/material";
 
 export function RegisterTournament({tournament}: {tournament: Tournament}) {
-    const [team, setTeam] = useState<Team | null>(null);
+    const [team, setTeam] = useState<Team[]>([]);
     const [selectedTeam, setSelectedTeam] = useState<number | null>(null);
 
     const handleInscription = () => {
-        registerTournament(tournament ? tournament.id : 0, localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")!) : 0, team ? team.id : 0)
+        registerTournament(tournament ? tournament.id : 0, localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")!) : 0, team ? (selectedTeam ? selectedTeam : 0) : 0)
         .then((result: any) => {
             if (result) {
                 alert("Inscription réussie !");
@@ -24,14 +24,11 @@ export function RegisterTournament({tournament}: {tournament: Tournament}) {
 
     useEffect(() => {
         fetchTeamsByUserId(localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")!) : 0).then((data: Team[]) => {
-            console.log("Équipes récupérées pour l'utilisateur :", data);
             if (data.length > 0) {
-                setTeam(data[0]);
+                setTeam(data);
             }
         });
     }, []);
-
-    console.log("Tournoi reçu dans le modal d'inscription :", tournament);
 
     return (
         <div className={styles.container}>
@@ -40,15 +37,20 @@ export function RegisterTournament({tournament}: {tournament: Tournament}) {
             {tournament.formatId === 1 || tournament.formatId === 9 ?
                 <p>Format : 1vs1 / Solo</p>
             :
-                <>
+                <div className={styles.teamSelection}>
                     <p>Format : Équipe</p>
-                    <select className={styles.select} value={selectedTeam || ""} onChange={(e) => setSelectedTeam(parseInt(e.target.value))}>
-                        <option value="" disabled>Choisissez votre équipe</option>
-                        {team ? <option value={team.id}>{team.nomEquipe}</option> : <option value="">Aucune équipe disponible</option>}
-                    </select>
-                </> 
+                    <div className={styles.teamList}>
+                        <p>Équipes disponibles : </p>
+                        <select className={styles.select} value={selectedTeam || ""} onChange={(e) => setSelectedTeam(parseInt(e.target.value))}>
+                            <option value="" disabled>Choisissez votre équipe</option>
+                            {team.map((t) => (
+                                <option key={t.id} value={t.id}>{t.nomEquipe}</option>
+                            ))}
+                        </select>
+                    </div>
+                </div>
             }
-            <Button variant="contained" color="primary" className={styles.registerBtn} onClick={handleInscription} disabled={tournament.formatId !== 1 && tournament.formatId !== 9 && !selectedTeam}>
+            <Button variant="contained" color="primary" onClick={handleInscription} disabled={!selectedTeam}>
                 S'inscrire
             </Button>
         </div>
