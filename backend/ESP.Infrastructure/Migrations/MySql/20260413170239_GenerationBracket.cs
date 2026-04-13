@@ -11,8 +11,8 @@ namespace ESP.Infrastructure.Migrations.MySql
         protected override void Up(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.Sql(@"
-                ALTER TABLE `tournois` ADD COLUMN `bracket` JSON NULL;
-                UPDATE `tournois` SET `bracket` = JSON_OBJECT() WHERE `bracket` IS NULL;
+                ALTER TABLE `tournois` ADD COLUMN `bracket` VARCHAR(1000) NULL;
+                UPDATE `tournois` SET `bracket` = '[]' WHERE `bracket` IS NULL;
             ");
         }
 
