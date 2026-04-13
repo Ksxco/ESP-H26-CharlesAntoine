@@ -1,9 +1,9 @@
 import { useParams } from "react-router"
 import { useEffect, useState } from "react";
-import styles from "../Components/css/team.module.css";
-import { fetchTeamById } from "../Components/apiCalls/team";
-import type { Team } from "../Models/Team";
-import { Layout } from "../layout";
+import styles from "../../Components/css/team.module.css";
+import { fetchTeamById } from "../../Components/apiCalls/team";
+import type { Team } from "../../Models/Team";
+import { Layout } from "../../layout";
 
 export function InfoTeam() {
     const id = useParams();

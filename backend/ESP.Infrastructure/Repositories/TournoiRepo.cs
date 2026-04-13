@@ -1,4 +1,5 @@
 ﻿using ESP.Application.Entities;
+using ESP.Application.Services.Equipe;
 using ESP.Domain.Interfaces.Repositories;
 using Microsoft.EntityFrameworkCore;
 
@@ -95,6 +96,15 @@ public class TournoiRepo : ITournoiRepo
                 _context.Equipes.Add(equipe);
                 await _context.SaveChangesAsync();
             }
+        }
+    }
+    public async Task GenerateUpdateBracket(int tournoiId, string bracket)
+    {
+        var tournoi = await _context.Tournois.FindAsync(tournoiId);
+        if (tournoi != null)
+        {
+            tournoi.Bracket = bracket;
+            await _context.SaveChangesAsync();
         }
     }
 }

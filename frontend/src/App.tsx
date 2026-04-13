@@ -4,9 +4,9 @@ import { useAppSelector } from './redux/hooks';
 
 import {Home} from './views/home';
 import {Tournaments} from './views/tournament';
-import {InfoTournament} from './views/infoTournament';
+import {InfoTournament} from './views/info/infoTournament';
 import {Teams} from './views/team';
-import {InfoTeam} from './views/infoTeam';
+import {InfoTeam} from './views/info/infoTeam';
 import {UserProfile} from './views/userProfile';
 import {AdminDashboard} from './views/admin/adminDashboard';
 import {AdminTournaments} from './views/admin/adminTournaments';

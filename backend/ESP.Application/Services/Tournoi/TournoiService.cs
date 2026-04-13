@@ -255,4 +255,21 @@ public class TournoiService : ITournoiService
             await _tournoiRepo.RegisterEquipe(tournoiId, equipeId);
         }
     }
+    public Task GenerateUpdateBracket(int tournoiId, string typeBracket)
+    {
+        var tournoiToGenerate = _tournoiRepo.GetById(tournoiId);
+        return tournoiToGenerate.ContinueWith(task =>
+        {
+            var tournoi = task.Result;
+            if (tournoi == null)
+            {
+                throw new Exception("Aucun tournoi trouvé pour cet id");
+            }
+            if (typeBracket != "simple" && typeBracket != "double")
+            {
+                throw new Exception("Le type de bracket doit être simple ou double");
+            }
+            _tournoiRepo.GenerateUpdateBracket(tournoiId, typeBracket);
+        });
+    }
 }
