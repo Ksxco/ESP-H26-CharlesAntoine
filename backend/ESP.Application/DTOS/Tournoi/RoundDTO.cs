@@ -1,7 +1,7 @@
-﻿namespace ESP.Application.DTOS.Tournoi;
+﻿namespace ESP.Application.DTOS;
 
-public class RoundDTO
+public class RoundDto
 {
     public string Nom { get; set; } = null!;
-    public List<MatchDTO> Matchs { get; set; } = new List<MatchDTO>();
+    public List<MatchDto> Matches { get; set; } = new List<MatchDto>();
 }

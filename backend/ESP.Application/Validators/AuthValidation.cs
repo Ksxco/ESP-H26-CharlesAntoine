@@ -1,4 +1,4 @@
-﻿using ESP.Application.DTOS.Auth;
+﻿using ESP.Application.DTOS;
 using FluentValidation;
 
 namespace ESP.Application.Validators;

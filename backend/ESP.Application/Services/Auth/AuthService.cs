@@ -1,4 +1,4 @@
-﻿using ESP.Application.DTOS.Auth;
+﻿using ESP.Application.DTOS;
 using ESP.Application.Service.Auth;
 using ESP.Domain.Interfaces.Repositories;
 using Microsoft.AspNetCore.Identity;

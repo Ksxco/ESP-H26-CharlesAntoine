@@ -1,4 +1,4 @@
-﻿using ESP.Application.DTOS.Tournoi;
+﻿using ESP.Application.DTOS;
 using ESP.Domain.Interfaces.Repositories;
 
 namespace ESP.Application.Services.Tournoi;
@@ -269,7 +269,8 @@ public class TournoiService : ITournoiService
             {
                 throw new Exception("Le type de bracket doit être simple ou double");
             }
-            _tournoiRepo.GenerateUpdateBracket(tournoiId, typeBracket);
+            var bracketDto = new BracketDto { Type = typeBracket };
+            _tournoiRepo.GenerateUpdateBracket(tournoiId, TournoiMapping.ToBracketEntity(bracketDto));
         });
     }
 }

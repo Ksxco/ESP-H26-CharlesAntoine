@@ -1,4 +1,4 @@
-﻿namespace ESP.Application.DTOS.Utilisateur;
+﻿namespace ESP.Application.DTOS;
 
 public class UtilisateurDto
 {

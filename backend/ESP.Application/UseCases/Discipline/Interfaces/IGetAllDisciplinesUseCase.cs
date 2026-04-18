@@ -1,4 +1,4 @@
-﻿using ESP.Application.DTOS.Discipline;
+﻿using ESP.Application.DTOS;
 
 namespace ESP.Application.UseCases.Interfaces;
 

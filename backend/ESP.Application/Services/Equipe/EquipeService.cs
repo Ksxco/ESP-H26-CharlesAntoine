@@ -1,4 +1,4 @@
-﻿using ESP.Application.DTOS.Equipe;
+﻿using ESP.Application.DTOS;
 using ESP.Domain.Interfaces.Repositories;
 
 namespace ESP.Application.Services.Equipe;

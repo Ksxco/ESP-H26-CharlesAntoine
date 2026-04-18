@@ -1,11 +1,6 @@
-﻿using ESP.Application.DTOS.Utilisateur;
-using ESP.Application.DTOS.Discipline;
-using ESP.Application.DTOS.Domaine;
-using ESP.Application.DTOS.Etat;
-using ESP.Application.DTOS.Format;
-using ESP.Application.DTOS.Equipe;
+﻿using ESP.Application.DTOS;
 
-namespace ESP.Application.DTOS.Tournoi;
+namespace ESP.Application.DTOS;
 
 public class TournoiDto
 {

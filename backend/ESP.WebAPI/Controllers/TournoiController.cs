@@ -1,4 +1,4 @@
-﻿using ESP.Application.DTOS.Tournoi;
+﻿using ESP.Application.DTOS;
 using ESP.Application.UseCases.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -11,16 +11,19 @@ public class TournoiController : ControllerBase
     private IGetTournoiByIdUseCase _getTournoiByIdUseCase;
     private ICreateTournoiUseCase _createTournoiUseCase;
     private IRegisterTournamentUseCase _registerTournamentUseCase;
+    private IGenerateBracketUseCase _generateBracketUseCase;
     public TournoiController(IGetAllTournoisUseCase getAllTournoisUseCase,
         IGetTournoiByIdUseCase getTournoiByIdUseCase,
         ICreateTournoiUseCase createTournoiUseCase,
-        IRegisterTournamentUseCase registerTournamentUseCase
+        IRegisterTournamentUseCase registerTournamentUseCase,
+        IGenerateBracketUseCase createBracketUseCase
         )
     {
         _getAllTournoisUseCase = getAllTournoisUseCase;
         _getTournoiByIdUseCase = getTournoiByIdUseCase;
         _createTournoiUseCase = createTournoiUseCase;
         _registerTournamentUseCase = registerTournamentUseCase;
+        _generateBracketUseCase = createBracketUseCase;
     }
 
     [HttpGet("getAllTournois")]
@@ -73,6 +76,21 @@ public class TournoiController : ControllerBase
         try
         {
             await _registerTournamentUseCase.Execute(tournoiId, userId, equipeId);
+            return Ok();
+        }
+        catch (InvalidDataException ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
+
+    [Authorize]
+    [HttpPost("generateBracket")]
+    public async Task<ActionResult> GenerateBracket([FromQuery] int tournoiId, [FromBody] string typeBracket)
+    {
+        try
+        {
+            await _generateBracketUseCase.Execute(tournoiId, typeBracket);
             return Ok();
         }
         catch (InvalidDataException ex)

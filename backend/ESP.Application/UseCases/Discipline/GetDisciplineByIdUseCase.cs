@@ -1,4 +1,4 @@
-﻿using ESP.Application.DTOS.Discipline;
+﻿using ESP.Application.DTOS;
 using ESP.Domain.Interfaces.Repositories;
 using ESP.Application.UseCases.Interfaces;
 
@@ -18,7 +18,7 @@ public class GetDisciplineByIdUseCase :  IGetDisciplineByIdUseCase
         {
             throw new InvalidDataException("Discipline non trouvée");
         }
-        return new DTOS.Discipline.DisciplineDto
+        return new DisciplineDto
         {
             Id = discipline.Id,
             Discipline = discipline.Discipline1,

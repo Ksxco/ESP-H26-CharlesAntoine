@@ -1,4 +1,4 @@
-﻿using ESP.Application.DTOS.Equipe;
+﻿using ESP.Application.DTOS;
 using ESP.Application.UseCases.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;

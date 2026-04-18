@@ -1,5 +1,5 @@
 ﻿using ESP.Application.Entities;
-using ESP.Application.DTOS.Equipe;
+using ESP.Application.DTOS;
 
 public static class EquipeMapping
 {
@@ -78,5 +78,15 @@ public static class EquipeMapping
             CapitaineId = entity.CapitaineId,
             DomaineId = entity.DomaineId
         };
+    }
+    // Mapping pour une liste d'équipes
+    public static List<EquipeDto> ToEquipeDtos(List<Equipe> entities)
+    {
+        return entities.Select(e => e.ToDto()).ToList();
+    }
+    // Mapping inverse pour une liste d'équipes
+    public static List<Equipe> ToEquipeEntities(List<EquipeDto> dtos)
+    {
+        return dtos.Select(d => d.ToEntity()).ToList();
     }
 }

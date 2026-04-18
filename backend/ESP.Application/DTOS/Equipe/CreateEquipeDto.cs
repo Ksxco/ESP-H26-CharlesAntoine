@@ -1,4 +1,4 @@
-﻿namespace ESP.Application.DTOS.Equipe;
+﻿namespace ESP.Application.DTOS;
 
 public class CreateEquipeDto
 {

@@ -53,6 +53,10 @@ public partial class Tournoi
     public Bracket Bracket
     {
         get => string.IsNullOrEmpty(BracketJson) ? new Bracket() : JsonSerializer.Deserialize<Bracket>(BracketJson) ?? new Bracket();
-        set => BracketJson = JsonSerializer.Serialize(value);
+        private set => BracketJson = JsonSerializer.Serialize(value);
+    }
+    public void SetBracket(Bracket bracket)
+    {
+        Bracket = bracket;
     }
 }

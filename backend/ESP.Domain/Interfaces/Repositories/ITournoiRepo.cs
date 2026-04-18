@@ -15,5 +15,5 @@ public interface ITournoiRepo
     Task Delete(int id);
     Task RegisterEquipe(int tournoiId, int equipeId);
     Task RegisterUtilisateur(int tournoiId, int userId);
-    Task GenerateUpdateBracket(int tournoiId, string bracket);
+    Task GenerateUpdateBracket(int tournoiId, Bracket bracket);
 }
