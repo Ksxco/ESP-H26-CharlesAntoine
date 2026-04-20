@@ -1,14 +1,15 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import { Button } from "@mui/material";
-import styles from "../../../Components/css/tournament.module.css";
-
+import styles from "../../../Components/css/bracket.module.css";
 import type { Tournament } from "../../../Models/Tournament";
+
 import { fetchTournamentById, generateBracket } from "../../apiCalls/tournament";
 
-export function GenerateBracket({setIsGenerated}: {setIsGenerated: React.Dispatch<React.SetStateAction<boolean>>}) {
+export function GenerateBracket() {
     const id = useParams();
     const [tournament, setTournament] = useState<Tournament | null>(null);
+    const [selectedType, setSelectedType] = useState<string>("");
 
     useEffect(() => {
         if (id.id) {
@@ -26,23 +27,32 @@ export function GenerateBracket({setIsGenerated}: {setIsGenerated: React.Dispatc
     }, [id]);
 
     const handleGenerate = () => {
-        generateBracket(parseInt(id.id!))
+        generateBracket(parseInt(id.id!), selectedType)
             .then(() => {
-                alert("Arbre généré avec succès !");
-                setIsGenerated(true);
+                if (tournament) {
+                    setTournament({ ...tournament, isBracketGenerated: true });
+                }
             })
             .catch((error) => {
-                alert("Erreur lors de la génération de l'arbre : " + error.message);
+                console.log(error);
+                alert("Erreur lors de la génération de l'arbre : " + error);
             });
     }
 
     return (
-        <div className={styles.container}>
+        <div className={styles.modalContainer}>
             <h2>Générer l'arbre du tournoi : {tournament ? tournament.nom : "Chargement..."}</h2>
-            <p>Êtes-vous sûr de vouloir générer l'arbre pour ce tournoi ? Cette action est irréversible.</p>
-            <Button variant="contained" color="primary" onClick={handleGenerate}>
-                Générer l'arbre
-            </Button>
+            <div className={styles.content}>
+                <select className={styles.select} value={selectedType} onChange={(e) => setSelectedType(e.target.value)}>
+                    <option value="">Sélectionnez le type de bracket</option>
+                    <option value="single">Simple élimination</option>
+                    <option value="double" disabled>Double élimination (non disponible)</option>
+                </select>
+                <Button className={styles.button} variant="contained" color="primary" onClick={handleGenerate}>
+                    Générer l'arbre
+                </Button>
+            </div>
+            <p className={styles.warningText}>Attention : Cette action est irréversible. Assurez-vous que tous les participants sont correctement inscrits avant de générer l'arbre.</p>
         </div>
     );
 }

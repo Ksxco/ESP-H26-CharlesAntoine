@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Button, Card } from "@mui/material";
 import styles from "../../Components/css/tournament.module.css";
 
+import type { Bracket } from "../../Models/Bracket";
 import type { Discipline } from "../../Models/Discipline";
 import type { Domaine } from "../../Models/Domaine";
 import type { Etat } from "../../Models/Etat";
@@ -21,6 +22,7 @@ import { Layout } from "../../layout";
 import { fetchTeamsByTournamentId } from "../../Components/apiCalls/team";
 import type { Team } from "../../Models/Team";
 import { GenerateBracket } from "../../Components/Modal/Tournament/generateBracket";
+import BracketView from "../bracket";
 
 export function InfoTournament() {
     const id = useParams();
@@ -29,12 +31,12 @@ export function InfoTournament() {
     const [domaine, setDomaine] = useState<string>("");
     const [etat, setEtat] = useState<string>("");
     const [format, setFormat] = useState<string>("");
+    const [bracket, setBracket] = useState<Bracket | null>(null);
     const [listRegistration, setListRegistration] = useState<string[]>([]);
 
     const [modalContent, setModalContent] = useState<React.ReactNode>(null);
     const [open, setOpen] = useState(false);
     const [isVisible, setIsVisible] = useState(false);
-    const [isGenerated, setIsGenerated] = useState(false);
 
     const handleOpenRegister = () => {
         if (tournament) {
@@ -45,7 +47,7 @@ export function InfoTournament() {
 
     const handleOpenGenerate = () => {
         if (tournament) {
-            setModalContent(<GenerateBracket setIsGenerated={setIsGenerated} />);
+            setModalContent(<GenerateBracket />);
             setOpen(true);
         }
     }
@@ -64,7 +66,11 @@ export function InfoTournament() {
                             setListRegistration(inscriptions);
                         }
                     });
+                    console.log(data);
                     setTournament(data);
+                    if (data.bracket) {
+                        setBracket(data.bracket);
+                    }
                 })
                 .catch((error) => {
                     console.error("Erreur lors de la récupération du tournoi :", error);
@@ -128,10 +134,10 @@ export function InfoTournament() {
                         </div>
                         <div className={styles.arbreContainer}>
                             <h2 className={styles.subtitle}>Arbre du tournoi</h2>
-                            {!isGenerated ? (
+                            {!tournament?.isBracketGenerated ? (
                                 <>
                                     <Button variant="outlined" color="secondary" 
-                                    disabled={listRegistration.length === 0 || new Date(tournament.dateFinInscription) < new Date()}
+                                    disabled={listRegistration.length === 0}
                                     onClick={handleOpenGenerate}>
                                         Générer l'arbre du tournoi
                                     </Button>
@@ -141,7 +147,11 @@ export function InfoTournament() {
                                 <p className={styles.info}>L'arbre du tournoi a été généré.</p>
                             )}
                             <Card className={styles.arbreCard}>
-                                <p className={styles.info}>L'arbre du tournoi sera affiché ici une fois généré.</p>
+                                {tournament?.isBracketGenerated ? (
+                                    <BracketView bracket={bracket!} />
+                                ) : (
+                                    <p>L'arbre du tournoi n'est pas encore généré.</p>
+                                )}
                             </Card>
                         </div>
                     </>
