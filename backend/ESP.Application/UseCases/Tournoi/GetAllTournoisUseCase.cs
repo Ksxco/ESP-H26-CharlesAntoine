@@ -33,7 +33,9 @@ public class GetAllTournoisUseCase : IGetAllTournoisUseCase
             EtatId = t.EtatId,
             FormatId = t.FormatId,
             DisciplineId = t.DisciplineId,
-            DomaineId = t.DomaineId
+            DomaineId = t.DomaineId,
+            Bracket = t.Bracket,
+            IsBracketGenerated = t.IsBracketGenerated
         }).ToList();
     }
 }

@@ -37,7 +37,9 @@ public class GetTournoiByIdUseCase : IGetTournoiByIdUseCase
             EtatId = tournoi.EtatId,
             FormatId = tournoi.FormatId,
             DisciplineId = tournoi.DisciplineId,
-            DomaineId = tournoi.DomaineId
+            DomaineId = tournoi.DomaineId,
+            Bracket = tournoi.Bracket,
+            IsBracketGenerated = tournoi.IsBracketGenerated
         };
     }
 }

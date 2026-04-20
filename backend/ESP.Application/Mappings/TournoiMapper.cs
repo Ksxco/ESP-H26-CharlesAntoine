@@ -23,7 +23,9 @@ public static class TournoiMapping
             EtatId = entity.EtatId,
             FormatId = entity.FormatId,
             DisciplineId = entity.DisciplineId,
-            DomaineId = entity.DomaineId
+            DomaineId = entity.DomaineId,
+            Bracket = entity.Bracket,
+            IsBracketGenerated = entity.IsBracketGenerated
         };
     }
     // Mapping inverse du DTO TournoiDto vers l'entité Tournoi
@@ -46,7 +48,9 @@ public static class TournoiMapping
             EtatId = dto.EtatId,
             FormatId = dto.FormatId,
             DisciplineId = dto.DisciplineId,
-            DomaineId = dto.DomaineId
+            DomaineId = dto.DomaineId,
+            Bracket = dto.Bracket,
+            IsBracketGenerated = dto.IsBracketGenerated
         };
     }
     // Mapping pour la création d'un tournoi (sans Id)
