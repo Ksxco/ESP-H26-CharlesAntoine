@@ -103,6 +103,7 @@ public class TournoiRepo : ITournoiRepo
         if (tournoi != null)
         {
             tournoi.SetBracket(bracket);
+            tournoi.IsBracketGenerated = true;
             _context.Tournois.Update(tournoi);
             await _context.SaveChangesAsync();
         }

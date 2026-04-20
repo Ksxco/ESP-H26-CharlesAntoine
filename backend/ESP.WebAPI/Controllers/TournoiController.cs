@@ -86,7 +86,7 @@ public class TournoiController : ControllerBase
 
     [Authorize]
     [HttpPost("generateBracket")]
-    public async Task<ActionResult> GenerateBracket([FromQuery] int tournoiId, [FromBody] string typeBracket)
+    public async Task<ActionResult> GenerateBracket([FromQuery] int tournoiId, [FromQuery] string typeBracket)
     {
         try
         {

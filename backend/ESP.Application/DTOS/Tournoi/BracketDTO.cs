@@ -17,6 +17,15 @@ public class BracketDto
         {
             rounds.Add(new RoundDto { Matches = new List<MatchDto>() });
         }
+        // Calculer le nombre de matchs pour chaque round
+        for (int i = 0; i < numberOfRounds; i++)
+        {
+            int matchesInRound = (int)Math.Pow(2, numberOfRounds - i - 1);
+            for (int j = 0; j < matchesInRound; j++)
+            {
+                rounds[i].Matches.Add(new MatchDto());
+            }
+        }
         // Générer les matchs pour le premier tour
         int equipesIndex = 0;
         foreach (var match in rounds[0].Matches)

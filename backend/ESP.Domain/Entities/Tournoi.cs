@@ -39,6 +39,8 @@ public partial class Tournoi
 
     public string? Bracket { get; set; }
 
+    public bool IsBracketGenerated { get; set; }
+
     public virtual Discipline Discipline { get; set; } = null!;
 
     public virtual Domaine Domaine { get; set; } = null!;
