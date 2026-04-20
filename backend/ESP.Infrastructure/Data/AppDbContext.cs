@@ -1,9 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using Microsoft.EntityFrameworkCore;
-using Pomelo.EntityFrameworkCore.MySql.Scaffolding.Internal;
-using DotNetEnv;
+﻿using DotNetEnv;
 using ESP.Application.Entities;
+using Microsoft.EntityFrameworkCore;
+using System.Text.Json;
 
 namespace ESP.Infrastructure;
 
@@ -217,7 +215,10 @@ public partial class AppDbContext : DbContext
                 .HasColumnName("nom");
             entity.Property(e => e.ResponsableId).HasColumnName("responsable_id");
             entity.Property(e => e.Bracket)
-                .HasColumnType("json")
+                .HasConversion(
+                    v => System.Text.Json.JsonSerializer.Serialize(v, (JsonSerializerOptions)null),
+                    v => System.Text.Json.JsonSerializer.Deserialize<Bracket>(v, (JsonSerializerOptions)null)
+                )
                 .HasColumnName("bracket");
 
             entity.HasOne(d => d.Discipline).WithMany(p => p.Tournois)
