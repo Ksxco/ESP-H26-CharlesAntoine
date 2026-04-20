@@ -23,7 +23,7 @@ public class BracketDto
             int matchesInRound = (int)Math.Pow(2, numberOfRounds - i - 1);
             for (int j = 0; j < matchesInRound; j++)
             {
-                rounds[i].Matches.Add(new MatchDto());
+                rounds[i].Matches.Add(new MatchDto { Id = j + 1 });
             }
         }
         // Générer les matchs pour le premier tour
