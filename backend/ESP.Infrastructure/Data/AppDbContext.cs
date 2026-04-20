@@ -214,12 +214,11 @@ public partial class AppDbContext : DbContext
                 .HasMaxLength(50)
                 .HasColumnName("nom");
             entity.Property(e => e.ResponsableId).HasColumnName("responsable_id");
-            entity.Property(e => e.Bracket)
+            entity.Property(e => e.Bracket).HasColumnName("bracket")
                 .HasConversion(
-                    v => System.Text.Json.JsonSerializer.Serialize(v, (JsonSerializerOptions)null),
-                    v => System.Text.Json.JsonSerializer.Deserialize<Bracket>(v, (JsonSerializerOptions)null)
-                )
-                .HasColumnName("bracket");
+                    v => JsonSerializer.Serialize(v, (JsonSerializerOptions)null),
+                    v => JsonSerializer.Deserialize<Bracket>(v, (JsonSerializerOptions)null)
+                );
 
             entity.HasOne(d => d.Discipline).WithMany(p => p.Tournois)
                 .HasForeignKey(d => d.DisciplineId)
