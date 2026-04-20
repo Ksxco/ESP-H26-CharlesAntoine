@@ -18,7 +18,10 @@ public class TournoiConfiguration : IEntityTypeConfiguration<Tournoi>
         builder.Property(t => t.Archive).HasDefaultValue(false);
         builder.Property(t => t.DateCreation).HasDefaultValueSql("GETDATE()");
         builder.Property(t => t.DatePublication);
-        builder.Property(t => t.ToBracket).HasColumnName("bracket");
+        builder.Property(t => t.ToBracket).HasColumnName("bracket")
+            .HasConversion(
+                b => JsonSerializer.Serialize(b, (JsonSerializerOptions)null),
+                s => JsonSerializer.Deserialize<Bracket>(s, (JsonSerializerOptions)null));
         builder.HasOne(t => t.Domaine)
             .WithMany(d => d.Tournois)
             .HasForeignKey(t => t.DomaineId)
