@@ -36,7 +36,7 @@ public partial class Tournoi
 
     public int DomaineId { get; set; }
 
-    public string? BracketJson { get; set; }
+    public string? Bracket { get; set; }
 
     public virtual Discipline Discipline { get; set; } = null!;
 
@@ -50,13 +50,13 @@ public partial class Tournoi
 
     public virtual ICollection<Equipe> Equipes { get; set; } = new List<Equipe>();
 
-    public Bracket Bracket
+    public Bracket ToBracket
     {
-        get => string.IsNullOrEmpty(BracketJson) ? new Bracket() : JsonSerializer.Deserialize<Bracket>(BracketJson) ?? new Bracket();
-        private set => BracketJson = JsonSerializer.Serialize(value);
+        get => string.IsNullOrEmpty(Bracket) ? new Bracket() : JsonSerializer.Deserialize<Bracket>(Bracket) ?? new Bracket();
+        private set => Bracket = JsonSerializer.Serialize(value);
     }
     public void SetBracket(Bracket bracket)
     {
-        Bracket = bracket;
+        ToBracket = bracket;
     }
 }
