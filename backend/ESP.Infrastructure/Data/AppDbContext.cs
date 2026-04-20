@@ -216,6 +216,9 @@ public partial class AppDbContext : DbContext
                 .HasMaxLength(50)
                 .HasColumnName("nom");
             entity.Property(e => e.ResponsableId).HasColumnName("responsable_id");
+            entity.Property(e => e.Bracket)
+                .HasColumnType("json")
+                .HasColumnName("bracket");
 
             entity.HasOne(d => d.Discipline).WithMany(p => p.Tournois)
                 .HasForeignKey(d => d.DisciplineId)
