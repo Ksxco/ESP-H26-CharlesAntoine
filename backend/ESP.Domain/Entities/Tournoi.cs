@@ -1,4 +1,5 @@
-﻿using System.Text.Json;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json;
 
 namespace ESP.Application.Entities;
 
@@ -50,9 +51,33 @@ public partial class Tournoi
 
     public virtual ICollection<Equipe> Equipes { get; set; } = new List<Equipe>();
 
+    [NotMapped]
     public Bracket ToBracket
     {
-        get => string.IsNullOrEmpty(Bracket) ? new Bracket() : JsonSerializer.Deserialize<Bracket>(Bracket) ?? new Bracket();
+        get
+        {
+            if (string.IsNullOrWhiteSpace(Bracket))
+                return new Bracket();
+            try
+            {
+                var result = JsonSerializer.Deserialize<Bracket>(Bracket);
+                if (result != null)
+                    return result;
+                return new Bracket();
+            }
+            catch (JsonException)
+            {
+                try
+                {
+                    var innerJson = JsonSerializer.Deserialize<string>(Bracket);
+                    return JsonSerializer.Deserialize<Bracket>(innerJson!) ?? new Bracket();
+                }
+                catch
+                {
+                    return new Bracket();
+                }
+            }
+        }
         private set => Bracket = JsonSerializer.Serialize(value);
     }
     public void SetBracket(Bracket bracket)
