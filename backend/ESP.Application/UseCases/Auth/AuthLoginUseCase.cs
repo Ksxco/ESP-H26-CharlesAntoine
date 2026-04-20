@@ -1,4 +1,4 @@
-﻿using ESP.Application.DTOS.Auth;
+﻿using ESP.Application.DTOS;
 using ESP.Application.Entities;
 using ESP.Application.Interfaces;
 using ESP.Application.UseCases.Interfaces;

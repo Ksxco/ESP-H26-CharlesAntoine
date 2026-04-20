@@ -1,4 +1,4 @@
-﻿namespace ESP.Application.DTOS.Etat;
+﻿namespace ESP.Application.DTOS;
 
 public class EtatDto
 {

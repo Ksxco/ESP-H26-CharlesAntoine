@@ -1,4 +1,4 @@
-﻿namespace ESP.Application.DTOS.Auth;
+﻿namespace ESP.Application.DTOS;
 
 public class AuthDto
 {

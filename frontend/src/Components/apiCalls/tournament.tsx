@@ -80,4 +80,23 @@ async function registerTournament(tournamentId: number, userId: number, teamId: 
     }
 }
 
-export { fetchAllTournaments, fetchTournamentById, createTournament, registerTournament };
+async function generateBracket(tournamentId: number) {
+    try {
+        const response = await fetch(`${API_URL}/Tournoi/generateBracket?tournoiId=${tournamentId}`, {
+            method: "POST",
+            headers: {
+                "Authorization": `Bearer ${localStorage.getItem("token")}`,
+            },
+        });
+        const responseText = await response.text();
+        const result = responseText ? JSON.parse(responseText) : null;
+        if (!response.ok) {
+            throw new Error(result.message || "Erreur lors de la génération de l'arbre du tournoi.");
+        }
+        return result ?? { success: true };
+    } catch (error) {
+        throw new Error(error instanceof Error ? error.message : "Erreur lors de la génération de l'arbre du tournoi. Veuillez réessayer.");
+    }
+}
+
+export { fetchAllTournaments, fetchTournamentById, createTournament, registerTournament, generateBracket };

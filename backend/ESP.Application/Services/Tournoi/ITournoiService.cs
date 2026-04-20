@@ -1,4 +1,4 @@
-﻿using ESP.Application.DTOS.Tournoi;
+﻿using ESP.Application.DTOS;
 
 namespace ESP.Application.Services.Tournoi;
 
@@ -14,4 +14,5 @@ public interface ITournoiService
     Task<TournoiDto> Update(TournoiDto tournoiDto);
     Task Delete(int id);
     Task RegisterTournament(int tournoiId, int userId, int equipeId);
+    Task GenerateUpdateBracket(int tournoiId, string typeBracket);
 }

@@ -1,4 +1,4 @@
-﻿using ESP.Application.DTOS.Auth;
+﻿using ESP.Application.DTOS;
 
 namespace ESP.Application.Service.Auth;
 

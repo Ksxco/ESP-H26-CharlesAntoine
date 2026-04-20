@@ -97,4 +97,14 @@ public class TournoiRepo : ITournoiRepo
             }
         }
     }
+    public async Task GenerateUpdateBracket(int tournoiId, Bracket bracket)
+    {
+        var tournoi = await _context.Tournois.FindAsync(tournoiId);
+        if (tournoi != null)
+        {
+            tournoi.SetBracket(bracket);
+            _context.Tournois.Update(tournoi);
+            await _context.SaveChangesAsync();
+        }
+    }
 }

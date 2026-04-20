@@ -1,4 +1,4 @@
-﻿using ESP.Application.DTOS.Auth;
+﻿using ESP.Application.DTOS;
 using ESP.Application.UseCases.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;

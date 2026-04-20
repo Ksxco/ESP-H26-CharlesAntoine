@@ -1,4 +1,4 @@
-﻿using ESP.Application.DTOS.Etat;
+﻿using ESP.Application.DTOS;
 
 namespace ESP.Application.Services.Etat;
 

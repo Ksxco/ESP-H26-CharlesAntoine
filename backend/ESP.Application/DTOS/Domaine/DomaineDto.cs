@@ -1,4 +1,4 @@
-﻿namespace ESP.Application.DTOS.Domaine;
+﻿namespace ESP.Application.DTOS;
 
 public class DomaineDto
 {

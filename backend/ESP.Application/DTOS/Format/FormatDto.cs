@@ -1,4 +1,4 @@
-﻿namespace ESP.Application.DTOS.Format;
+﻿namespace ESP.Application.DTOS;
 
 public class FormatDto
 {

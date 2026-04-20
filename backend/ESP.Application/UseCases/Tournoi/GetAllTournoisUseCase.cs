@@ -1,4 +1,4 @@
-﻿using ESP.Application.DTOS.Tournoi;
+﻿using ESP.Application.DTOS;
 using ESP.Application.UseCases.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
 

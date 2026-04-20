@@ -1,4 +1,4 @@
-﻿namespace ESP.Application.DTOS.Discipline;
+﻿namespace ESP.Application.DTOS;
 
 public class DisciplineDto
 {
