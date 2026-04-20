@@ -13,6 +13,7 @@ namespace ESP.Infrastructure.Migrations.MySql
             migrationBuilder.Sql(@"
                 ALTER TABLE `tournois` ADD COLUMN `bracket` json NULL;
                 UPDATE `tournois` SET `bracket` = '[]' WHERE `bracket` IS NULL;
+                ALTER TABLE `tournois` ADD COLUMN `isBracketGenerated` boolean NOT NULL DEFAULT false;
             ");
         }
 

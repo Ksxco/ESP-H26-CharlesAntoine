@@ -7,23 +7,30 @@ namespace ESP.Application.UseCases;
 public class GenerateBracketUseCase : IGenerateBracketUseCase
 {
     private readonly ITournoiRepo _tournoiRepo;
-    public GenerateBracketUseCase(ITournoiRepo tournoiRepo)
+    private readonly IEquipeRepo _equipeRepo;
+    public GenerateBracketUseCase(ITournoiRepo tournoiRepo, IEquipeRepo equipeRepo)
     {
         _tournoiRepo = tournoiRepo;
+        _equipeRepo = equipeRepo;
     }
 
     public async Task Execute(int tournoiId, string typeBracket)
     {
         var tournoi = await _tournoiRepo.GetById(tournoiId);
+        var equipes = await _equipeRepo.GetByTournoiId(tournoiId);
         if (tournoi == null)
         {
             throw new InvalidDataException("Le tournoi n'existe pas.");
         }
+        if (equipes == null || equipes.Count == 0)
+        {
+            throw new InvalidDataException("Le tournoi n'a pas de participants.");
+        }
 
-        if (tournoi.Equipes.Count >= 2)
+        if (equipes.Count >= 2)
         {
             var bracket = new BracketDto { Type = typeBracket };
-            bracket.Generate(EquipeMapping.ToEquipeDtos(tournoi.Equipes.ToList()));
+            bracket.Generate(EquipeMapping.ToEquipeDtos(equipes));
             await _tournoiRepo.GenerateUpdateBracket(tournoiId, TournoiMapping.ToBracketEntity(bracket));
         }
         else
