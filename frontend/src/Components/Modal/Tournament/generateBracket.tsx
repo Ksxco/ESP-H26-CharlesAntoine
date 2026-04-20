@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router";
 import { Button } from "@mui/material";
-import styles from "../../Components/css/tournament.module.css";
+import styles from "../../../Components/css/tournament.module.css";
 
 import type { Tournament } from "../../../Models/Tournament";
 import { fetchTournamentById, generateBracket } from "../../apiCalls/tournament";
