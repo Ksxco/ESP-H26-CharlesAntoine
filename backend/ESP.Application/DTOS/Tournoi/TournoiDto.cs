@@ -20,6 +20,8 @@ public class TournoiDto
     public int FormatId { get; set; }
     public int DisciplineId { get; set; }
     public int DomaineId { get; set; }
+    public string? Bracket { get; set; }
+    public bool IsBracketGenerated { get; set; }
     public virtual DisciplineDto Discipline { get; set; } = null!;
     public virtual DomaineDto Domaine { get; set; } = null!;
     public virtual EtatDto Etat { get; set; } = null!;

@@ -37,7 +37,9 @@ public class TournoiService : ITournoiService
                 EtatId = t.EtatId,
                 FormatId = t.FormatId,
                 DisciplineId = t.DisciplineId,
-                DomaineId = t.DomaineId
+                DomaineId = t.DomaineId,
+                Bracket = t.Bracket,
+                IsBracketGenerated = t.IsBracketGenerated
             }).ToList();
         });
     }
@@ -68,7 +70,9 @@ public class TournoiService : ITournoiService
                 EtatId = t.EtatId,
                 FormatId = t.FormatId,
                 DisciplineId = t.DisciplineId,
-                DomaineId = t.DomaineId
+                DomaineId = t.DomaineId,
+                Bracket = t.Bracket,
+                IsBracketGenerated = t.IsBracketGenerated
             }).ToList();
         });
     }
@@ -99,7 +103,9 @@ public class TournoiService : ITournoiService
                 EtatId = t.EtatId,
                 FormatId = t.FormatId,
                 DisciplineId = t.DisciplineId,
-                DomaineId = t.DomaineId
+                DomaineId = t.DomaineId,
+                Bracket = t.Bracket,
+                IsBracketGenerated = t.IsBracketGenerated
             }).ToList();
         });
     }
@@ -130,7 +136,9 @@ public class TournoiService : ITournoiService
                 EtatId = t.EtatId,
                 FormatId = t.FormatId,
                 DisciplineId = t.DisciplineId,
-                DomaineId = t.DomaineId
+                DomaineId = t.DomaineId,
+                Bracket = t.Bracket,
+                IsBracketGenerated = t.IsBracketGenerated
             }).ToList();
         });
     }
@@ -161,7 +169,9 @@ public class TournoiService : ITournoiService
                 EtatId = t.EtatId,
                 FormatId = t.FormatId,
                 DisciplineId = t.DisciplineId,
-                DomaineId = t.DomaineId
+                DomaineId = t.DomaineId,
+                Bracket = t.Bracket,
+                IsBracketGenerated = t.IsBracketGenerated
             }).ToList();
         });
     }
@@ -192,7 +202,9 @@ public class TournoiService : ITournoiService
                 EtatId = tournoi.EtatId,
                 FormatId = tournoi.FormatId,
                 DisciplineId = tournoi.DisciplineId,
-                DomaineId = tournoi.DomaineId
+                DomaineId = tournoi.DomaineId,
+                Bracket = tournoi.Bracket,
+                IsBracketGenerated = tournoi.IsBracketGenerated
             };
         });
     }
