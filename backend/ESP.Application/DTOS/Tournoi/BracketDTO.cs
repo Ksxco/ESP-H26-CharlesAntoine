@@ -7,7 +7,7 @@ public class BracketDto
     public string Type { get; set; } = null!;
     public List<RoundDto> Rounds { get; set; } = new List<RoundDto>();
 
-    public void Generate(List<EquipeDto> equipes, string typeBracket)
+    public void Generate(List<EquipeDto> equipes)
     {
         var shuffledEquipes = equipes.OrderBy(e => Guid.NewGuid()).ToList();
         var numberOfRounds = (int)Math.Ceiling(Math.Log2(shuffledEquipes.Count));

@@ -22,13 +22,8 @@ public class GenerateBracketUseCase : IGenerateBracketUseCase
 
         if (tournoi.Equipes.Count >= 2)
         {
-            var bracket = new BracketDto
-            {
-                Type = typeBracket,
-                Rounds = new List<RoundDto>()
-            };
-            var equipes = new List<EquipeDto>();
-            bracket.Generate(EquipeMapping.ToEquipeDtos(tournoi.Equipes.ToList()), typeBracket);
+            var bracket = new BracketDto { Type = typeBracket };
+            bracket.Generate(EquipeMapping.ToEquipeDtos(tournoi.Equipes.ToList()));
             await _tournoiRepo.GenerateUpdateBracket(tournoiId, TournoiMapping.ToBracketEntity(bracket));
         }
         else
