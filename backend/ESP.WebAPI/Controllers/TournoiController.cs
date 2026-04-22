@@ -2,6 +2,7 @@
 using ESP.Application.UseCases.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Text.Json;
 
 [ApiController]
 [Route("api/[controller]")]
@@ -90,8 +91,8 @@ public class TournoiController : ControllerBase
     {
         try
         {
-            await _generateBracketUseCase.Execute(tournoiId, typeBracket);
-            return Ok();
+            var bracket = await _generateBracketUseCase.Execute(tournoiId, typeBracket);
+            return Ok(bracket);
         }
         catch (InvalidDataException ex)
         {

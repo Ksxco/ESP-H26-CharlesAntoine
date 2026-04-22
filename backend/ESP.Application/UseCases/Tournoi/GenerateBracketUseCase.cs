@@ -1,6 +1,7 @@
 ﻿using ESP.Application.DTOS;
 using ESP.Application.UseCases.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
+using System.Text.Json;
 
 namespace ESP.Application.UseCases;
 
@@ -14,7 +15,7 @@ public class GenerateBracketUseCase : IGenerateBracketUseCase
         _equipeRepo = equipeRepo;
     }
 
-    public async Task Execute(int tournoiId, string typeBracket)
+    public async Task<BracketDto> Execute(int tournoiId, string typeBracket)
     {
         var tournoi = await _tournoiRepo.GetById(tournoiId);
         var equipes = await _equipeRepo.GetByTournoiId(tournoiId);
@@ -32,6 +33,7 @@ public class GenerateBracketUseCase : IGenerateBracketUseCase
             var bracket = new BracketDto { Type = typeBracket };
             bracket.Generate(EquipeMapping.ToEquipeDtos(equipes));
             await _tournoiRepo.GenerateUpdateBracket(tournoiId, TournoiMapping.ToBracketEntity(bracket));
+            return bracket;
         }
         else
         {

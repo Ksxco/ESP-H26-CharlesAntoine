@@ -5,6 +5,7 @@ import styles from "../../../Components/css/bracket.module.css";
 import type { Tournament } from "../../../Models/Tournament";
 
 import { fetchTournamentById, generateBracket } from "../../apiCalls/tournament";
+import { mapBracket } from "../../mapper/bracketMapper";
 
 export function GenerateBracket() {
     const id = useParams();
@@ -26,17 +27,16 @@ export function GenerateBracket() {
         }
     }, [id]);
 
-    const handleGenerate = () => {
-        generateBracket(parseInt(id.id!), selectedType)
-            .then(() => {
-                if (tournament) {
-                    setTournament({ ...tournament, isBracketGenerated: true });
-                }
-            })
-            .catch((error) => {
-                console.log(error);
-                alert("Erreur lors de la génération de l'arbre : " + error);
-            });
+    const handleGenerate = async () => {
+        try{
+            const bracket = await generateBracket(parseInt(id.id!), selectedType);
+            const updatedTournament = await fetchTournamentById(parseInt(id.id!));
+            setTournament({...updatedTournament, bracket: bracket});
+            //window.location.reload();
+        }
+        catch (error) {
+            console.error("Erreur lors de la génération de l'arbre :", error);
+        }
     }
 
     return (

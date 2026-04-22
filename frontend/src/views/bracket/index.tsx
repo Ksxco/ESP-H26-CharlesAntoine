@@ -6,7 +6,8 @@ type BracketProps = {
 };
 
 export default function BracketView({ bracket }: BracketProps) {
-    const rounds = bracket?.rounds || [];
+    const rounds = bracket.rounds;
+
     if (!rounds || rounds.length === 0) {
         return <div>Aucun bracket disponible</div>;
     }
