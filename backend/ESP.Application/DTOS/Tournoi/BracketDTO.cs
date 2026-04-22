@@ -56,7 +56,7 @@ public class BracketDto
         }
         // Nommer les rounds
         string[] roundsName = { "Quarts de finale", "Demi-finales", "Finale" }; // Noms pour les rounds, à adapter selon le nombre de rounds 
-        for (int i = 0; i < numberOfRounds - 1; ++i)
+        for (int i = 0; i < numberOfRounds; ++i)
         {
             rounds[i].Nom = roundsName[numberOfRounds - 1];
         }
