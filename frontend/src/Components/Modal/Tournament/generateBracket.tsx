@@ -5,7 +5,6 @@ import styles from "../../../Components/css/bracket.module.css";
 import type { Tournament } from "../../../Models/Tournament";
 
 import { fetchTournamentById, generateBracket } from "../../apiCalls/tournament";
-import { mapBracket } from "../../mapper/bracketMapper";
 
 export function GenerateBracket() {
     const id = useParams();

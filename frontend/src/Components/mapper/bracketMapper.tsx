@@ -1,13 +1,10 @@
 import type { Bracket } from "../../Models/Bracket";
 
 export function mapBracket(raw: any): Bracket {
-    console.log("Mapping RAW bracket:", raw);
-    console.log("Type of RAW bracket:", raw.Type);
-    console.log("Rounds of RAW bracket:", raw.Rounds);
-
+    const parsed = typeof raw === "string" ? JSON.parse(raw) : raw;
     return {
-        type: raw.Type,
-        rounds: raw.Rounds?.map((round: any) => ({
+        type: parsed.Type,
+        rounds: parsed.Rounds?.map((round: any) => ({
             nom: round.Nom,
             matches: round.Matches?.map((match: any) => ({
                 id: match.Id,

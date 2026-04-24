@@ -1,3 +1,4 @@
+import { Card } from "@mui/material";
 import styles from "../../Components/css/bracket.module.css";
 import { MatchCard } from "./matchCard";
 
@@ -8,7 +9,7 @@ export function Round({ round, roundIndex }: { round: any; roundIndex: number })
         <div className={styles.round}>
             <h3 className={styles.roundTitle}>{round.nom}</h3>
             {round.matches.map((match: any, index: number) => (
-                <div
+                <Card
                     key={index}
                     className={styles.matchContainer}
                     style={{
@@ -16,7 +17,7 @@ export function Round({ round, roundIndex }: { round: any; roundIndex: number })
                     }}
                 >
                     <MatchCard match={match} />
-                </div>
+                </Card>
             ))}
         </div>
     );

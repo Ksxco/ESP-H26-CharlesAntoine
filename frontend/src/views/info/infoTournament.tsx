@@ -155,13 +155,11 @@ export function InfoTournament() {
                             ) : (
                                 <p className={styles.info}>L'arbre du tournoi a été généré.</p>
                             )}
-                            <Card className={styles.arbreCard}>
-                                {tournament?.isBracketGenerated && tournament.bracket ? (
-                                    <BracketView bracket={tournament.bracket} />
-                                ) : (
-                                    <p>L'arbre du tournoi n'est pas encore généré.</p>
-                                )}
-                            </Card>
+                            {tournament?.isBracketGenerated && tournament.bracket ? (
+                                <BracketView bracket={tournament.bracket} />
+                            ) : (
+                                <p>L'arbre du tournoi n'est pas encore généré.</p>
+                            )}
                         </div>
                     </>
                 ) : (
