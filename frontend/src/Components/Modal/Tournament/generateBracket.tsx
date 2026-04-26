@@ -6,7 +6,7 @@ import type { Tournament } from "../../../Models/Tournament";
 
 import { fetchTournamentById, generateBracket } from "../../apiCalls/tournament";
 
-export function GenerateBracket() {
+export function GenerateBracket({ setOpen }: { setOpen: (open: boolean) => void }) {
     const id = useParams();
     const [tournament, setTournament] = useState<Tournament | null>(null);
     const [selectedType, setSelectedType] = useState<string>("");
@@ -31,7 +31,7 @@ export function GenerateBracket() {
             const bracket = await generateBracket(parseInt(id.id!), selectedType);
             const updatedTournament = await fetchTournamentById(parseInt(id.id!));
             setTournament({...updatedTournament, bracket: bracket});
-            //window.location.reload();
+            setOpen(false);
         }
         catch (error) {
             console.error("Erreur lors de la génération de l'arbre :", error);

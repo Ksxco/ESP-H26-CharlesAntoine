@@ -41,7 +41,7 @@ export function InfoTournament() {
 
     const handleOpenGenerate = () => {
         if (tournament) {
-            setModalContent(<GenerateBracket />);
+            setModalContent(<GenerateBracket setOpen={setOpen} />);
             setOpen(true);
         }
     }
@@ -69,7 +69,6 @@ export function InfoTournament() {
                 ]);
 
                 const mappedBracket = tournamentData.bracket ? mapBracket(tournamentData.bracket) : null;
-                console.log("Bracket mappé :", mappedBracket);
 
                 setTournament({ ...tournamentData, bracket: mappedBracket });
                 setDiscipline(disciplineData?.discipline ?? "Discipline inconnue");

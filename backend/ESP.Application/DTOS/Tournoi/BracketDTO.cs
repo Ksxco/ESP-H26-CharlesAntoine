@@ -74,6 +74,15 @@ public class BracketDto
         }
     }
 
+    public void Winner(int matchId, int gagnant)
+    {
+        var match = Rounds.SelectMany(r => r.Matches).First(m => m.Id == matchId);
+        if (match != null)
+        {
+            match.WinnerTeam(gagnant);
+        }
+    }
+
     private string GetRoundName(int teamCount)
     {
         return teamCount switch

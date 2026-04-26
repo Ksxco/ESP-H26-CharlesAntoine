@@ -1,180 +1,107 @@
-/* 🌑 Container principal */
-.container {
+.bracketContainer {
   display: flex;
-  gap: 40px;
-  padding: 20px;
+  position: relative;
+  gap: 100px;
+  padding: 40px 60px;
   overflow-x: auto;
-  background-color: #0f0f13;
-  min-height: 100vh;
-}
-
-/* 📦 Bracket container (AJOUT IMPORTANT) */
-.bracket {
-  display: flex;
-  gap: 60px;
+  background: linear-gradient(180deg, #0b1a2b, #0e2238);
   align-items: flex-start;
 }
 
-/* 📦 Section */
-.section {
+.bracketContainer::-webkit-scrollbar {
+  height: 8px;
+}
+.bracketContainer::-webkit-scrollbar-thumb {
+  background: #2f3b52;
+  border-radius: 4px;
+}
+
+.roundWrapper {
+  position: relative;
   display: flex;
-  flex-direction: column;
-  min-width: 200px;
 }
 
-.sectionTitle {
-  color: #ffffff;
-  font-size: 20px;
-  font-weight: 600;
-  margin-bottom: 15px;
-}
-
-/* 🧱 Rounds */
-.rounds {
-  display: flex;
-  gap: 30px;
-}
-
-/* 🧱 Round */
 .round {
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  position: relative; /* AJOUT IMPORTANT pour les lignes */
+  align-items: center;
 }
 
 .roundTitle {
-  color: #9ca3af;
-  font-size: 13px;
-  margin-bottom: 10px;
+  margin-bottom: 30px;
+  font-size: 14px;
+  color: #9fb3c8;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
-/* 🧱 Match wrapper (IMPORTANT pour connexions) */
 .matchWrapper {
+  margin: 0;
   position: relative;
-  display: flex;
-  align-items: center;
 }
 
-/* 🎮 Match Card */
-.match {
-  background: linear-gradient(145deg, #1a1a22, #111118);
-  border-radius: 14px;
-  padding: 10px 12px;
-  width: 180px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+.matchContainer {
+  margin: 10px 0 !important;
+}
+
+.matchCard {
+  background: linear-gradient(145deg, #1e2a3a, #22324a);
+  border-radius: 10px;
+  padding: 8px;
+  width: 220px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
+  border: 1px solid rgba(255,255,255,0.05);
   transition: transform 0.15s ease, box-shadow 0.15s ease;
-  cursor: pointer;
-  position: relative;
 }
 
-.match:hover {
-  transform: translateY(-2px) scale(1.01);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.8);
+.matchCard:hover {
+  transform: scale(1.03);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.7);
 }
 
-/* 👥 Team row */
 .teamRow {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  padding: 5px 6px;
-  border-bottom: 1px solid #2a2a35;
-}
-
-.teamRow:last-child {
-  border-bottom: none;
-}
-
-/* 🧑 Team name */
-.teamName {
-  color: #e5e7eb;
-  font-size: 14px;
-  font-weight: 500;
-}
-
-/* 🔢 Score */
-.score {
-  color: #9ca3af;
+  padding: 6px 10px;
+  background: #2f3b52;
+  margin: 3px 0;
+  border-radius: 6px;
   font-size: 13px;
+  color: #e6edf3;
+  transition: background 0.2s;
 }
 
-/* 🏆 Winner */
+.teamRow:hover {
+  background: #3a4a66;
+}
+
 .winner {
-  color: #22c55e;
-  font-weight: 600;
+  background: linear-gradient(90deg, #3fa34d, #4ecb5f);
+  color: #fff;
+  font-weight: bold;
 }
 
-/* ❌ Loser */
-.loser {
-  opacity: 0.5;
+.globalLines {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 999;
 }
 
-/* ⏳ Pending */
-.pending {
+.line {
+  stroke: #7f8fa6;
+  stroke-width: 2;
+  fill: none;
   opacity: 0.8;
 }
 
-/* 🔴 Highlight match en cours */
-.activeMatch {
-  border: 1px solid #3b82f6;
-}
-
-/* 🏁 Final */
-.final {
-  border: 1px solid gold;
-  box-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
-}
-
-/* 🔗 Connector (version bracket propre) */
 .connector {
-  position: absolute;
-  left: 100%;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 80px;
-  height: 80px;
-  pointer-events: none;
+  display: none;
 }
 
-/* 📱 Select */
-.select {
-  width: 100%;
-  margin: 15px 0;
-  background-color: #1a1a22;
-  color: #e5e7eb;
-  padding: 8px;
-  border-radius: 8px;
-  border: 1px solid #ccc;
-}
-
-/* 🔘 Button */
-.button {
-  background-color: #3b82f6;
-  color: #e5e7eb;
-  padding: 10px 15px;
-  border: none;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-/* 📱 Responsive */
-@media (max-width: 768px) {
-  .container {
-    gap: 20px;
-    padding: 10px;
-  }
-
-  .match {
-    width: 140px;
-  }
-
-  .teamName {
-    font-size: 12px;
-  }
-
-  .connector {
-    width: 50px;
-    height: 50px;
-  }
+.round:nth-child(2) .matchContainer,
+.round:nth-child(3) .matchContainer,
+.round:nth-child(4) .matchContainer {
+  margin-top: 0 !important;
 }
