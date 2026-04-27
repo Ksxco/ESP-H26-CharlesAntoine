@@ -3,10 +3,6 @@ import { useEffect, useState } from "react";
 import { Button, Card } from "@mui/material";
 import styles from "../../Components/css/tournament.module.css";
 
-import type { Discipline } from "../../Models/Discipline";
-import type { Domaine } from "../../Models/Domaine";
-import type { Etat } from "../../Models/Etat";
-import type { Format } from "../../Models/Format";
 import type { Tournament } from "../../Models/Tournament";
 
 import { fetchDisciplineById } from "../../Components/apiCalls/discipline";
@@ -19,8 +15,9 @@ import { ModalComponent } from "../../Components/Modal";
 import { RegisterTournament } from "../../Components/Modal/Tournament/registerTournament";
 import { Layout } from "../../layout";
 import { fetchTeamsByTournamentId } from "../../Components/apiCalls/team";
-import type { Team } from "../../Models/Team";
 import { GenerateBracket } from "../../Components/Modal/Tournament/generateBracket";
+import BracketView from "../bracket";
+import { mapBracket } from "../../Components/mapper/bracketMapper";
 
 export function InfoTournament() {
     const id = useParams();
@@ -34,7 +31,6 @@ export function InfoTournament() {
     const [modalContent, setModalContent] = useState<React.ReactNode>(null);
     const [open, setOpen] = useState(false);
     const [isVisible, setIsVisible] = useState(false);
-    const [isGenerated, setIsGenerated] = useState(false);
 
     const handleOpenRegister = () => {
         if (tournament) {
@@ -45,43 +41,61 @@ export function InfoTournament() {
 
     const handleOpenGenerate = () => {
         if (tournament) {
-            setModalContent(<GenerateBracket setIsGenerated={setIsGenerated} />);
+            setModalContent(<GenerateBracket setOpen={setOpen} />);
             setOpen(true);
         }
     }
 
     useEffect(() => {
-        if (id.id) {
-            fetchTournamentById(parseInt(id.id))
-                .then((data: Tournament) => {
-                    fetchDisciplineById(parseInt(data.disciplineId.toString())).then((data: Discipline) => { setDiscipline(data ? data.discipline : "Discipline inconnue"); });
-                    fetchDomaineById(parseInt(data.domaineId.toString())).then((data: Domaine) => { setDomaine(data ? data.domaine : "Domaine inconnu"); });
-                    fetchEtatById(parseInt(data.etatId.toString())).then((data: Etat) => { setEtat(data ? data.etat : "État inconnu"); });
-                    fetchFormatById(parseInt(data.formatId.toString())).then((data: Format) => { setFormat(data ? data.format : "Format inconnu"); });
-                    fetchTeamsByTournamentId(parseInt(data.id.toString())).then((data: Team[]) => {
-                        if (data.length > 0) {
-                            const inscriptions = data.map((team) => team.nomEquipe);
-                            setListRegistration(inscriptions);
-                        }
-                    });
-                    setTournament(data);
-                })
-                .catch((error) => {
-                    console.error("Erreur lors de la récupération du tournoi :", error);
-                });
-        }
-        else {
-            throw new Error("ID du tournoi manquant dans l'URL.");
-        }
-    }, [id]);
+        const loadData = async () => {
+            if (!id.id) {
+                throw new Error("ID du tournoi manquant dans l'URL.");
+            }
+
+            try {
+                const tournamentData = await fetchTournamentById(parseInt(id.id));
+                const [
+                    disciplineData,
+                    domaineData,
+                    etatData,
+                    formatData,
+                    teamsData
+                ] = await Promise.all([
+                    fetchDisciplineById(tournamentData.disciplineId),
+                    fetchDomaineById(tournamentData.domaineId),
+                    fetchEtatById(tournamentData.etatId),
+                    fetchFormatById(tournamentData.formatId),
+                    fetchTeamsByTournamentId(tournamentData.id)
+                ]);
+
+                const mappedBracket = tournamentData.bracket ? mapBracket(tournamentData.bracket) : null;
+
+                setTournament({ ...tournamentData, bracket: mappedBracket });
+                setDiscipline(disciplineData?.discipline ?? "Discipline inconnue");
+                setDomaine(domaineData?.domaine ?? "Domaine inconnu");
+                setEtat(etatData?.etat ?? "État inconnu");
+                setFormat(formatData?.format ?? "Format inconnu");
+
+                if (teamsData?.length > 0) {
+                    setListRegistration(teamsData.map((t: { nomEquipe: any; }) => t.nomEquipe));
+                }
+
+            } catch (error) {
+                console.error("Erreur :", error);
+            }
+        };
+
+        loadData();
+    }, [id.id]);
 
     useEffect(() => {
-        if (tournament) {
-            const now = new Date();
-            const dateDebut = new Date(tournament.dateDebutTournoi);
-            const dateFin = new Date(tournament.dateFinTournoi);
-            setIsVisible(now >= dateDebut && now <= dateFin);
-        }
+        if (!tournament) return;
+
+        const now = new Date();
+        setIsVisible(
+            now >= new Date(tournament.dateDebutTournoi) &&
+            now <= new Date(tournament.dateFinTournoi)
+        );
     }, [tournament]);
 
     return (
@@ -128,10 +142,10 @@ export function InfoTournament() {
                         </div>
                         <div className={styles.arbreContainer}>
                             <h2 className={styles.subtitle}>Arbre du tournoi</h2>
-                            {!isGenerated ? (
+                            {!tournament?.isBracketGenerated ? (
                                 <>
                                     <Button variant="outlined" color="secondary" 
-                                    disabled={listRegistration.length === 0 || new Date(tournament.dateFinInscription) < new Date()}
+                                    disabled={listRegistration.length === 0}
                                     onClick={handleOpenGenerate}>
                                         Générer l'arbre du tournoi
                                     </Button>
@@ -140,9 +154,11 @@ export function InfoTournament() {
                             ) : (
                                 <p className={styles.info}>L'arbre du tournoi a été généré.</p>
                             )}
-                            <Card className={styles.arbreCard}>
-                                <p className={styles.info}>L'arbre du tournoi sera affiché ici une fois généré.</p>
-                            </Card>
+                            {tournament?.isBracketGenerated && tournament.bracket ? (
+                                <BracketView bracket={tournament.bracket} />
+                            ) : (
+                                <p>L'arbre du tournoi n'est pas encore généré.</p>
+                            )}
                         </div>
                     </>
                 ) : (

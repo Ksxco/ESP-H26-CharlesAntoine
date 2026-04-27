@@ -3,11 +3,11 @@ using ESP.Domain.Interfaces.Repositories;
 
 namespace ESP.Application.UseCases;
 
-public class RegisterTournamentUseCase : IRegisterTournamentUseCase
+public class RegisterTournoiUseCase : IRegisterTournoiUseCase
 {
     private readonly ITournoiRepo _tournoiRepo;
 
-    public RegisterTournamentUseCase(ITournoiRepo tournoiRepo)
+    public RegisterTournoiUseCase(ITournoiRepo tournoiRepo)
     {
         _tournoiRepo = tournoiRepo;
     }

@@ -3,7 +3,7 @@ using FluentValidation;
 
 namespace ESP.Application.Validators;
 
-public class EquipeValidator : AbstractValidator<CreateEquipeDto>
+public class EquipeValidator : AbstractValidator<CreateUpdateEquipeDto>
 {
     public EquipeValidator()
     {

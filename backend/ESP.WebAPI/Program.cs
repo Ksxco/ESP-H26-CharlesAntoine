@@ -5,6 +5,7 @@ using ESP.Infrastructure;
 using DotNetEnv;
 using Microsoft.AspNetCore.RateLimiting;
 using System.Threading.RateLimiting;
+using System.Text.Json;
 
 public class Program
 {
@@ -23,7 +24,11 @@ public class Program
             .AddEnvironmentVariables();
 
         // Add services to the container.
-        builder.Services.AddControllers();
+        builder.Services.AddControllers()
+            .AddJsonOptions(options =>
+            {
+                options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
+            });
 
         // Add Application Layer
         builder.Services.AddApplication();

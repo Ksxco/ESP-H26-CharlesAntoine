@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ESP.Application.UseCases.Interfaces;
 
-public interface IUpdateBracketUseCase
+public interface IRegisterTournoiUseCase
 {
-    public Task Execute(int tournoiId, string typeBracket);
+    public Task Execute(int tournoiId, int userId, int equipeId);
 }

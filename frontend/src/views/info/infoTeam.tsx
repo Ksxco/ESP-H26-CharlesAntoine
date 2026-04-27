@@ -13,7 +13,6 @@ export function InfoTeam() {
         if (id.id) {
             fetchTeamById(parseInt(id.id))
                 .then((data: Team) => {
-                    console.log(data);
                     setTeam(data);
                 })
                 .catch((error) => {

@@ -80,9 +80,9 @@ async function registerTournament(tournamentId: number, userId: number, teamId: 
     }
 }
 
-async function generateBracket(tournamentId: number) {
+async function generateBracket(tournamentId: number, tournamentType: string) {
     try {
-        const response = await fetch(`${API_URL}/Tournoi/generateBracket?tournoiId=${tournamentId}`, {
+        const response = await fetch(`${API_URL}/Tournoi/generateBracket?tournoiId=${tournamentId}&typeBracket=${tournamentType}`, {
             method: "POST",
             headers: {
                 "Authorization": `Bearer ${localStorage.getItem("token")}`,

@@ -9,15 +9,15 @@ namespace ESP.Application.UseCases;
 public class CreateTournoiUseCase : ICreateTournoiUseCase
 {
     private readonly ITournoiRepo _tournoiRepo;
-    private readonly IValidator<CreateTournoiDto> _validator;
+    private readonly IValidator<CreateUpdateTournoiDto> _validator;
 
-    public CreateTournoiUseCase(ITournoiRepo tournoiRepository, IValidator<CreateTournoiDto> validator)
+    public CreateTournoiUseCase(ITournoiRepo tournoiRepository, IValidator<CreateUpdateTournoiDto> validator)
     {
         _tournoiRepo = tournoiRepository;
         _validator = validator;
     }
 
-    public async Task<CreateTournoiDto> Execute(CreateTournoiDto createTournoiDto)
+    public async Task<CreateUpdateTournoiDto> Execute(CreateUpdateTournoiDto createTournoiDto)
     {
         // Valider les données d'entrée
         ValidationResult validationResult = await _validator.ValidateAsync(createTournoiDto);

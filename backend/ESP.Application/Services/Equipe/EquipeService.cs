@@ -115,7 +115,7 @@ public class EquipeService : IEquipeService
             }).ToList();
         });
     }
-    public Task<CreateEquipeDto> Create(CreateEquipeDto createEquipeDto, int userId)
+    public Task<CreateUpdateEquipeDto> Create(CreateUpdateEquipeDto createEquipeDto, int userId)
     {
         var equipeToCreate = EquipeMapping.ToEntityCreate(createEquipeDto);
         return _equipeRepo.Create(equipeToCreate, userId).ContinueWith(task =>

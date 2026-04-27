@@ -1,3 +1,5 @@
+import type { Bracket } from "./Bracket";
+
 export interface Tournament {
     id: number;
     nom: string;
@@ -15,5 +17,7 @@ export interface Tournament {
     formatId: number;
     disciplineId: number;
     domaineId: number;
+    bracket: Bracket | null;
+    isBracketGenerated: boolean;
     listeEquipes: number[]; // IDs des équipes inscrites
 }

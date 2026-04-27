@@ -2,6 +2,7 @@
 using ESP.Application.UseCases.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Text.Json;
 
 [ApiController]
 [Route("api/[controller]")]
@@ -10,19 +11,25 @@ public class TournoiController : ControllerBase
     private IGetAllTournoisUseCase _getAllTournoisUseCase;
     private IGetTournoiByIdUseCase _getTournoiByIdUseCase;
     private ICreateTournoiUseCase _createTournoiUseCase;
-    private IRegisterTournamentUseCase _registerTournamentUseCase;
+    private IUpdateTournoiUseCase _updateTournoiUseCase;
+    private IDeleteTournoiUseCase _deleteTournoiUseCase;
+    private IRegisterTournoiUseCase _registerTournoiUseCase;
     private IGenerateBracketUseCase _generateBracketUseCase;
     public TournoiController(IGetAllTournoisUseCase getAllTournoisUseCase,
         IGetTournoiByIdUseCase getTournoiByIdUseCase,
         ICreateTournoiUseCase createTournoiUseCase,
-        IRegisterTournamentUseCase registerTournamentUseCase,
+        IUpdateTournoiUseCase updateTournoiUseCase,
+        IDeleteTournoiUseCase deleteTournoiUseCase,
+        IRegisterTournoiUseCase registerTournoiUseCase,
         IGenerateBracketUseCase createBracketUseCase
         )
     {
         _getAllTournoisUseCase = getAllTournoisUseCase;
         _getTournoiByIdUseCase = getTournoiByIdUseCase;
         _createTournoiUseCase = createTournoiUseCase;
-        _registerTournamentUseCase = registerTournamentUseCase;
+        _updateTournoiUseCase = updateTournoiUseCase;
+        _deleteTournoiUseCase = deleteTournoiUseCase;
+        _registerTournoiUseCase = registerTournoiUseCase;
         _generateBracketUseCase = createBracketUseCase;
     }
 
@@ -56,7 +63,7 @@ public class TournoiController : ControllerBase
 
     [Authorize]
     [HttpPost("create")]
-    public async Task<ActionResult<CreateTournoiDto>> Create([FromBody] CreateTournoiDto createTournoiDto)
+    public async Task<ActionResult<CreateUpdateTournoiDto>> Create([FromBody] CreateUpdateTournoiDto createTournoiDto)
     {
         try
         {
@@ -70,12 +77,42 @@ public class TournoiController : ControllerBase
     }
 
     [Authorize]
-    [HttpPost("registerTournament")]
-    public async Task<ActionResult> RegisterTournament([FromQuery] int tournoiId, [FromQuery] int userId, [FromQuery] int equipeId)
+    [HttpPut("update")]
+    public async Task<ActionResult> Update([FromBody] CreateUpdateTournoiDto updateTournoiDto)
     {
         try
         {
-            await _registerTournamentUseCase.Execute(tournoiId, userId, equipeId);
+            await _updateTournoiUseCase.Execute(updateTournoiDto);
+            return Ok();
+        }
+        catch (InvalidDataException ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
+
+    [Authorize]
+    [HttpDelete("delete")]
+    public async Task<ActionResult> Delete([FromQuery] int id)
+    {
+        try
+        {
+            await _deleteTournoiUseCase.Execute(id);
+            return Ok();
+        }
+        catch (InvalidDataException ex)
+        {
+            return BadRequest(ex.Message);
+        }
+    }
+
+    [Authorize]
+    [HttpPost("registerTournoi")]
+    public async Task<ActionResult> RegisterTournoi([FromQuery] int tournoiId, [FromQuery] int userId, [FromQuery] int equipeId)
+    {
+        try
+        {
+            await _registerTournoiUseCase.Execute(tournoiId, userId, equipeId);
             return Ok();
         }
         catch (InvalidDataException ex)
@@ -90,8 +127,8 @@ public class TournoiController : ControllerBase
     {
         try
         {
-            await _generateBracketUseCase.Execute(tournoiId, typeBracket);
-            return Ok();
+            var bracket = await _generateBracketUseCase.Execute(tournoiId, typeBracket);
+            return Ok(bracket);
         }
         catch (InvalidDataException ex)
         {

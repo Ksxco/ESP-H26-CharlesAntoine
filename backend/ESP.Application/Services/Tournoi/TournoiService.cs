@@ -208,7 +208,7 @@ public class TournoiService : ITournoiService
             };
         });
     }
-    public Task<CreateTournoiDto> Create(CreateTournoiDto createTournoiDto)
+    public Task<CreateUpdateTournoiDto> Create(CreateUpdateTournoiDto createTournoiDto)
     {
         var tournoiToCreate = TournoiMapping.ToEntityCreate(createTournoiDto);
         return _tournoiRepo.Create(tournoiToCreate).ContinueWith(task =>

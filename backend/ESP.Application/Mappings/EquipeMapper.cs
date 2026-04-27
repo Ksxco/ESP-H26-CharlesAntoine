@@ -30,7 +30,7 @@ public static class EquipeMapping
         };
     }
     // Mapping pour la création d'une équipe (sans Id)
-    public static Equipe ToEntityCreate(this CreateEquipeDto dto)
+    public static Equipe ToEntityCreate(this CreateUpdateEquipeDto dto)
     {
         return new Equipe
         {
@@ -42,9 +42,9 @@ public static class EquipeMapping
         };
     }
     // Mapping inverse pour la création d'une équipe (sans Id)
-    public static CreateEquipeDto ToDtoCreate(this Equipe entity)
+    public static CreateUpdateEquipeDto ToDtoCreate(this Equipe entity)
     {
-        return new CreateEquipeDto
+        return new CreateUpdateEquipeDto
         {
             NomEquipe = entity.NomEquipe,
             Description = entity.Description != null ? entity.Description : string.Empty,
@@ -54,7 +54,7 @@ public static class EquipeMapping
         };
     }
     // Mapping pour la mise à jour d'une équipe (avec Id)
-    public static Equipe ToEntityUpdate(this EquipeDto dto)
+    public static Equipe ToEntityUpdate(this CreateUpdateEquipeDto dto)
     {
         return new Equipe
         {
@@ -67,9 +67,9 @@ public static class EquipeMapping
         };
     }
     // Mapping inverse pour la mise à jour d'une équipe (avec Id)
-    public static EquipeDto ToDtoUpdate(this Equipe entity)
+    public static CreateUpdateEquipeDto ToDtoUpdate(this Equipe entity)
     {
-        return new EquipeDto
+        return new CreateUpdateEquipeDto
         {
             Id = entity.Id,
             NomEquipe = entity.NomEquipe,

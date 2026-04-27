@@ -7,61 +7,63 @@ public class BracketDto
     public string Type { get; set; } = null!;
     public List<RoundDto> Rounds { get; set; } = new List<RoundDto>();
 
+    // La logique de génération du bracket est basée sur un système de tournoi à élimination directe (single elimination),
+    // celui-ci a été partiellement réalisé par l'IA. (Ajustements manuels effectués au fur et à mesure)
+    // https://chatgpt.com/c/69dd0e0c-60c0-8326-bac1-e671c235c5fc
     public void Generate(List<EquipeDto> equipes)
     {
-        var shuffledEquipes = equipes.OrderBy(e => Guid.NewGuid()).ToList();
-        var numberOfRounds = (int)Math.Ceiling(Math.Log2(shuffledEquipes.Count));
-        List<RoundDto> rounds = new List<RoundDto>();
-        // Initialiser les rounds
-        for (int i = 0; i < numberOfRounds; i++)
+        var shuffled = equipes.OrderBy(e => Guid.NewGuid()).ToList();
+
+        var rounds = new List<RoundDto>();
+        int matchId = 1;
+
+        var currentTeams = shuffled.Select(e => e.Id).ToList();
+
+        while (currentTeams.Count > 1)
         {
-            rounds.Add(new RoundDto { Matches = new List<MatchDto>() });
-        }
-        // Calculer le nombre de matchs pour chaque round
-        for (int i = 0; i < numberOfRounds; i++)
-        {
-            int matchesInRound = (int)Math.Pow(2, numberOfRounds - i - 1);
-            for (int j = 0; j < matchesInRound; j++)
+            var matches = new List<MatchDto>();
+
+            for (int i = 0; i < currentTeams.Count; i += 2)
             {
-                rounds[i].Matches.Add(new MatchDto());
+                var team1 = currentTeams[i];
+                var team2 = (i + 1 < currentTeams.Count) ? currentTeams[i + 1] : 0;
+
+                matches.Add(new MatchDto
+                {
+                    Id = matchId++,
+                    Equipe1Id = team1,
+                    Equipe2Id = team2,
+                    ScoreEquipe1 = 0,
+                    ScoreEquipe2 = 0,
+                    GagnantId = 0,
+                    ProchainMatchId = 0
+                });
+            }
+
+            rounds.Add(new RoundDto
+            {
+                Nom = GetRoundName(currentTeams.Count),
+                Matches = matches
+            });
+
+            currentTeams = Enumerable.Repeat(0, matches.Count).ToList();
+        }
+
+        for (int i = 0; i < rounds.Count - 1; i++)
+        {
+            var currentRound = rounds[i].Matches;
+            var nextRound = rounds[i + 1].Matches;
+
+            for (int j = 0; j < currentRound.Count; j++)
+            {
+                int nextMatchIndex = j / 2;
+                currentRound[j].ProchainMatchId = nextRound[nextMatchIndex].Id;
             }
         }
-        // Générer les matchs pour le premier tour
-        int equipesIndex = 0;
-        foreach (var match in rounds[0].Matches)
-        {
-            if (equipesIndex < shuffledEquipes.Count)
-            {
-                match.SetTeams(shuffledEquipes[equipesIndex].Id, shuffledEquipes[equipesIndex + 1].Id);
-                equipesIndex += 2;
-            }
-        }
-        // Générer les matchs pour les tours suivants
-        for (int i = 1; i < numberOfRounds; i++)
-        {
-            int matchesInRound = (int)Math.Pow(2, numberOfRounds - i - 1);
-            for (int j = 0; j < matchesInRound; j++)
-            {
-                rounds[i].Matches.Add(new MatchDto { ProchainMatchId = rounds[i - 1].Matches[j * 2].Id });
-                rounds[i].Matches.Add(new MatchDto { ProchainMatchId = rounds[i - 1].Matches[j * 2 + 1].Id });
-            }
-        }
-        // Lier les matchs entre les rounds
-        for (int i = 0; i < numberOfRounds - 1; i++)
-        {
-            for (int j = 0; j < rounds[i].Matches.Count; j++)
-            {
-                rounds[i].Matches[j].ProchainMatchId = rounds[i + 1].Matches[j / 2].Id;
-            }
-        }
-        // Nommer les rounds
-        string[] roundsName = { "Quarts de finale", "Demi-finales", "Finale" }; // Noms pour les rounds, à adapter selon le nombre de rounds 
-        for (int i = 0; i < numberOfRounds - 1; ++i)
-        {
-            rounds[i].Nom = roundsName[numberOfRounds - 1];
-        }
+
         Rounds = rounds;
     }
+
 
     public void Update(int matchId, int scoreEquipe1, int scoreEquipe2)
     {
@@ -70,5 +72,27 @@ public class BracketDto
         {
             match.SetResult(scoreEquipe1, scoreEquipe2);
         }
+    }
+
+    public void Winner(int matchId, int scoreEquipe1, int scoreEquipe2)
+    {
+        var match = Rounds.SelectMany(r => r.Matches).First(m => m.Id == matchId);
+        if (match != null)
+        {
+            match.WinnerTeam(scoreEquipe1, scoreEquipe2);
+        }
+    }
+
+    private string GetRoundName(int teamCount)
+    {
+        return teamCount switch
+        {
+            2 => "Finale",
+            4 => "Demi-finale",
+            8 => "Quart de finale",
+            16 => "Huitième de finale",
+            32 => "Seizième de finale",
+            _ => $"Tour {teamCount}"
+        };
     }
 }
