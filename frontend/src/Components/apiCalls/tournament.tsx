@@ -58,9 +58,47 @@ async function createTournament(tournamentData: Tournament) {
     }
 }
 
+async function updateTournament(tournamentData: Tournament) {
+    try {
+        const response = await fetch(`${API_URL}/Tournoi/update`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${localStorage.getItem("token")}`,
+            },
+            body: JSON.stringify(tournamentData),
+        });
+        const result = await response.json();
+        if (!response.ok) {
+            throw new Error(result.message || "Erreur lors de la mise à jour du tournoi.");
+        }
+        return result;
+    } catch (error) {
+        throw new Error(error instanceof Error ? error.message : "Erreur lors de la mise à jour du tournoi. Veuillez réessayer.");
+    }
+}
+
+async function deleteTournament(id: number) {
+    try {
+        const response = await fetch(`${API_URL}/Tournoi/delete/${id}`, {
+            method: "DELETE",
+            headers: {
+                "Authorization": `Bearer ${localStorage.getItem("token")}`,
+            },
+        });
+        const result = await response.json();
+        if (!response.ok) {
+            throw new Error(result.message || "Erreur lors de la suppression du tournoi.");
+        }
+        return result;
+    } catch (error) {
+        throw new Error(error instanceof Error ? error.message : "Erreur lors de la suppression du tournoi. Veuillez réessayer.");
+    }
+}
+
 async function registerTournament(tournamentId: number, userId: number, teamId: number) {
     try {
-        const response = await fetch(`${API_URL}/Tournoi/registerTournament?tournoiId=${tournamentId}&userId=${userId}&equipeId=${teamId}`, {
+        const response = await fetch(`${API_URL}/Tournoi/registerTournoi?tournoiId=${tournamentId}&userId=${userId}&equipeId=${teamId}`, {
             method: "POST",
             headers: {
                 "Authorization": `Bearer ${localStorage.getItem("token")}`,
@@ -99,4 +137,12 @@ async function generateBracket(tournamentId: number, tournamentType: string) {
     }
 }
 
-export { fetchAllTournaments, fetchTournamentById, createTournament, registerTournament, generateBracket };
+export { 
+    fetchAllTournaments, 
+    fetchTournamentById, 
+    createTournament,
+    updateTournament, 
+    deleteTournament,
+    registerTournament, 
+    generateBracket
+};

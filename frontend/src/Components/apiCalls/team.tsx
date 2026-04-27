@@ -95,4 +95,51 @@ async function createTeam(teamData: Team) {
     }
 }
 
-export { fetchAllTeams, fetchTeamsByUserId, fetchTeamById, createTeam, fetchTeamsByTournamentId };
+async function updateTeam(teamData: Team) {
+    try {
+        const response = await fetch(`${API_URL}/Equipe/update`, {
+            method: "PUT",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${localStorage.getItem("token")}`,
+            },
+            body: JSON.stringify(teamData),
+        });
+        const result = await response.json();
+        if (!response.ok) {
+            throw new Error(result.message || "Erreur lors de la mise à jour de l'équipe.");
+        }
+        return result;
+    } catch (error) {
+        throw new Error(error instanceof Error ? error.message : "Erreur lors de la mise à jour de l'équipe. Veuillez réessayer.");
+    }
+}
+
+async function deleteTeam(teamId: number) {
+    try {
+        const response = await fetch(`${API_URL}/Equipe/delete/${teamId}`, {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${localStorage.getItem("token")}`,
+            },
+        });
+        const result = await response.json();
+        if (!response.ok) {
+            throw new Error(result.message || "Erreur lors de la suppression de l'équipe.");
+        }
+        return result;
+    } catch (error) {
+        throw new Error(error instanceof Error ? error.message : "Erreur lors de la suppression de l'équipe. Veuillez réessayer.");
+    }
+}
+
+export { 
+    fetchAllTeams, 
+    fetchTeamsByUserId, 
+    fetchTeamById, 
+    fetchTeamsByTournamentId,
+    createTeam, 
+    updateTeam, 
+    deleteTeam
+};
