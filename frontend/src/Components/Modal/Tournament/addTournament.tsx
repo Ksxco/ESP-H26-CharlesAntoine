@@ -80,6 +80,8 @@ export function CreateTournamentForm() {
                     disciplineId: formData.get("discipline") ? parseInt(formData.get("discipline") as string) : 0,
                     formatId: formData.get("format") ? parseInt(formData.get("format") as string) : 0,
                     description: formData.get("description") as string,
+                    bracket: null,
+                    isBracketGenerated: false,
                     listeEquipes: [] // Initialement vide, les équipes s'inscriront plus tard
                 };
                 createTournament(tournamentData).then((result) => {
