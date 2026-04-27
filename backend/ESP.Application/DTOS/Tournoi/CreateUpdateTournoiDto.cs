@@ -1,8 +1,6 @@
-﻿using ESP.Application.DTOS;
+﻿namespace ESP.Application.DTOS;
 
-namespace ESP.Application.DTOS;
-
-public class CreateTournoiDto
+public class CreateUpdateTournoiDto
 {
     public int Id { get; set; }
     public string Nom { get; set; } = null!;
@@ -22,5 +20,5 @@ public class CreateTournoiDto
     public int DomaineId { get; set; }
     public virtual ICollection<EquipeDto> Equipes { get; set; } = new List<EquipeDto>();
 
-    public CreateTournoiDto() { }
+    public CreateUpdateTournoiDto() { }
 }

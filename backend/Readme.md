@@ -1,16 +1,88 @@
-﻿# Pour instancier la bd, exécuter dans
+﻿# Backend — ESP-H26-CharlesAntoine
 
-1. Installer ef core https://learn.microsoft.com/en-us/ef/core/get-started/overview/install 
-1. Ajouter Pomelo à ton projet qui possède le lien vers la base de données.
-1. Faire un build de la solution.
-1. Ouvrir une fenêtre console dans visual studio en cliquant droit sur le projet ESP.Infrastructure + terminal
-1. Faire la commmande ci-dessous pour importer la base de données dans le code selon l'approche data first
+API backend du projet **ESP-H26-CharlesAntoine**.
 
-```powershell
-dotnet ef dbcontext scaffold "server=localhost;port=3306;database=LE_NOM_DE_TA_BD;uid=root;password=root" Pomelo.EntityFrameworkCore.MySql -o ../ESP.Domain/Entities -c AppDbContext
+## 📦 Prérequis
+
+- [Node.js](https://nodejs.org/) (v18+ recommandé)
+- npm (ou yarn/pnpm)
+- Base de données (selon configuration du projet)
+
+## 🚀 Installation
+
+```bash
+# Cloner le projet
+git clone <url-du-repo>
+cd backend
+
+# Installer les dépendances
+npm install
 ```
 
-La ligne de commande va te produire un nouveau fichier AppDbContext que tu pourras utiliser pour remplacer celui qui est existant. Toutes tes entités seront ainsi crées à partir de la base de données.
+## ⚙️ Configuration
 
-Tu dois donc couper coller le fichier AppDbcontext.cs de la couche domain vers la couche infrastructure. 
+Créer un fichier `.env` à la racine du dossier `backend` :
 
+```env
+PORT=3000
+DATABASE_URL=
+JWT_SECRET=
+```
+
+> Adapter les variables selon l’environnement local.
+
+## ▶️ Lancer le projet
+
+```bash
+# Développement
+npm run dev
+
+# Production
+npm run build
+npm start
+```
+
+## 🧪 Tests
+
+```bash
+npm test
+```
+
+## 📁 Structure (exemple)
+
+```txt
+backend/
+├─ src/
+│  ├─ controllers/
+│  ├─ routes/
+│  ├─ services/
+│  ├─ middlewares/
+│  └─ app.ts
+├─ tests/
+├─ .env
+├─ package.json
+└─ README.md
+```
+
+## 🔌 Endpoints
+
+Documenter ici les routes principales :
+
+- `GET /health` — Vérification de l’état de l’API
+- `POST /auth/login` — Authentification
+- `GET /users` — Liste des utilisateurs
+
+## 🛠️ Scripts utiles
+
+- `npm run dev` : lance le serveur en mode développement
+- `npm run build` : compile le projet
+- `npm start` : lance la version production
+- `npm test` : exécute les tests
+
+## 👤 Auteur
+
+Charles-Antoine
+
+## 📄 Licence
+
+Spécifier la licence du projet (ex. MIT).

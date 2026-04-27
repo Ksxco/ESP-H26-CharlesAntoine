@@ -54,7 +54,7 @@ public static class TournoiMapping
         };
     }
     // Mapping pour la création d'un tournoi (sans Id)
-    public static Tournoi ToEntityCreate(this CreateTournoiDto dto)
+    public static Tournoi ToEntityCreate(this CreateUpdateTournoiDto dto)
     {
         return new Tournoi
         {
@@ -76,9 +76,9 @@ public static class TournoiMapping
         };
     }
     // Mapping inverse du DTO TournoiDto vers l'entité Tournoi pour la création (sans Id)
-    public static CreateTournoiDto ToDtoCreate(this Tournoi entity)
+    public static CreateUpdateTournoiDto ToDtoCreate(this Tournoi entity)
     {
-        return new CreateTournoiDto
+        return new CreateUpdateTournoiDto
         {
             Nom = entity.Nom,
             DateDebutInscription = entity.DateDebutInscription,
@@ -98,7 +98,7 @@ public static class TournoiMapping
         };
     }
     // Mapping pour la mise à jour d'un tournoi (avec Id)
-    public static Tournoi ToEntityUpdate(this TournoiDto dto)
+    public static Tournoi ToEntityUpdate(this CreateUpdateTournoiDto dto)
     {
         return new Tournoi
         {
@@ -120,10 +120,10 @@ public static class TournoiMapping
             DomaineId = dto.DomaineId
         };
     }
-    // Mapping inverse du DTO TournoiDto vers l'entité Tournoi pour la mise à jour (avec Id)
-    public static TournoiDto ToDtoUpdate(this Tournoi entity)
+    // Mapping inverse du DTO CreateUpdateTournoiDto vers l'entité Tournoi pour la mise à jour (avec Id)
+    public static CreateUpdateTournoiDto ToDtoUpdate(this Tournoi entity)
     {
-        return new TournoiDto
+        return new CreateUpdateTournoiDto
         {
             Id = entity.Id,
             Nom = entity.Nom,
@@ -189,6 +189,7 @@ public static class TournoiMapping
             Equipe2Id = entity.Equipe2Id,
             ScoreEquipe1 = entity.ScoreEquipe1,
             ScoreEquipe2 = entity.ScoreEquipe2,
+            LimiteScore = entity.LimiteScore,
             GagnantId = entity.GagnantId,
             ProchainMatchId = entity.ProchainMatchId
         };
@@ -203,6 +204,7 @@ public static class TournoiMapping
             Equipe2Id = dto.Equipe2Id,
             ScoreEquipe1 = dto.ScoreEquipe1,
             ScoreEquipe2 = dto.ScoreEquipe2,
+            LimiteScore = dto.LimiteScore,
             GagnantId = dto.GagnantId,
             ProchainMatchId = dto.ProchainMatchId
         };

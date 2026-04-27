@@ -9,15 +9,15 @@ namespace ESP.Application.UseCases;
 public class CreateEquipeUseCase : ICreateEquipeUseCase
 {
     private readonly IEquipeRepo _equipeRepo;
-    private readonly IValidator<CreateEquipeDto> _validator;
+    private readonly IValidator<CreateUpdateEquipeDto> _validator;
 
-    public CreateEquipeUseCase(IEquipeRepo equipeRepo, IValidator<CreateEquipeDto> validator)
+    public CreateEquipeUseCase(IEquipeRepo equipeRepo, IValidator<CreateUpdateEquipeDto> validator)
     {
         _equipeRepo = equipeRepo;
         _validator = validator;
     }
 
-    public async Task<CreateEquipeDto> Execute(CreateEquipeDto createEquipeDto, int userId)
+    public async Task<CreateUpdateEquipeDto> Execute(CreateUpdateEquipeDto createEquipeDto, int userId)
     {
         // Valider les données d'entrée
         ValidationResult validationResult = await _validator.ValidateAsync(createEquipeDto);

@@ -9,7 +9,7 @@ public interface IEquipeService
     Task<List<EquipeDto>> GetByUserId(int userId);
     Task<List<EquipeDto>> GetByCapitaineId(int capitaineId);
     Task<List<EquipeDto>> GetByTournoiId(int tournoiId);
-    Task<CreateEquipeDto> Create(CreateEquipeDto createEquipeDto, int userId);
+    Task<CreateUpdateEquipeDto> Create(CreateUpdateEquipeDto createEquipeDto, int userId);
     Task<EquipeDto> Update(EquipeDto equipeDto);
     Task Delete(int id);
 }

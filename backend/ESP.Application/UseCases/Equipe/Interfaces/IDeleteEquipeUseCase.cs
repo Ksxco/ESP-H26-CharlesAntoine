@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace ESP.Application.UseCases.Interfaces;
 
-public interface IRegisterTournamentUseCase
+public interface IDeleteEquipeUseCase
 {
-    public Task Execute(int tournoiId, int userId, int equipeId);
+    public Task Execute(int equipeId);
 }

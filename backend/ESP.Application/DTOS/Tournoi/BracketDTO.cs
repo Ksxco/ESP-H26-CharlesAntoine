@@ -74,12 +74,12 @@ public class BracketDto
         }
     }
 
-    public void Winner(int matchId, int gagnant)
+    public void Winner(int matchId, int scoreEquipe1, int scoreEquipe2)
     {
         var match = Rounds.SelectMany(r => r.Matches).First(m => m.Id == matchId);
         if (match != null)
         {
-            match.WinnerTeam(gagnant);
+            match.WinnerTeam(scoreEquipe1, scoreEquipe2);
         }
     }
 

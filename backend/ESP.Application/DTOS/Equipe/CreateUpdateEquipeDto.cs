@@ -1,6 +1,6 @@
 ﻿namespace ESP.Application.DTOS;
 
-public class CreateEquipeDto
+public class CreateUpdateEquipeDto
 {
     public int Id { get; set; }
     public string NomEquipe { get; set; }
@@ -9,5 +9,5 @@ public class CreateEquipeDto
     public int CapitaineId { get; set; }
     public int DomaineId { get; set; }
 
-    public CreateEquipeDto() { }
+    public CreateUpdateEquipeDto() { }
 }

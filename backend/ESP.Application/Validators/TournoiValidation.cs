@@ -3,7 +3,7 @@ using FluentValidation;
 
 namespace ESP.Application.Validators;
 
-public class TournoiValidator : AbstractValidator<CreateTournoiDto>
+public class TournoiValidator : AbstractValidator<CreateUpdateTournoiDto>
 {
     public TournoiValidator()
     {
