@@ -151,9 +151,7 @@ export function InfoTournament() {
                                     </Button>
                                     <p className={styles.info}>L'arbre du tournoi sera généré une fois que les inscriptions seront finies.</p>
                                 </>
-                            ) : (
-                                <p className={styles.info}>L'arbre du tournoi a été généré.</p>
-                            )}
+                            ) : null}
                             {tournament?.isBracketGenerated && tournament.bracket ? (
                                 <BracketView bracket={tournament.bracket} />
                             ) : (
