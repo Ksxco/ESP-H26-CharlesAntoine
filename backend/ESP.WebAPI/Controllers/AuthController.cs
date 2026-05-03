@@ -19,8 +19,8 @@ public class AuthController : ControllerBase
     {
         try
         {
-            var user = await _authLoginUseCase.Execute(authDto.Courriel, authDto.MotDePasse);
-            return Ok(user);
+            var token = await _authLoginUseCase.Execute(authDto.Courriel, authDto.MotDePasse);
+            return Ok(token);
         }
         catch (InvalidDataException ex)
         {

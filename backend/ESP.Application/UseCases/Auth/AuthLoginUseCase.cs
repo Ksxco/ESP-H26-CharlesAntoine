@@ -25,7 +25,7 @@ public class AuthLoginUseCase : IAuthLoginUseCase
         _tokenProvider = tokenProvider;
     }
 
-    public async Task<JsonObject> Execute(string email, string motDePasse)
+    public async Task<string> Execute(string email, string motDePasse)
     {
         // Valider les données d'entrée
         ValidationResult validationResult = await _validator.ValidateAsync(new AuthDto { Courriel = email, MotDePasse = motDePasse });
@@ -50,15 +50,6 @@ public class AuthLoginUseCase : IAuthLoginUseCase
 
         string token = _tokenProvider.CreateToken(existingUser);
 
-        return new JsonObject
-        {
-            ["token"] = token,
-            ["user"] = new JsonObject
-            {
-                ["id"] = existingUser.Id,
-                ["username"] = existingUser.NomUtilisateur,
-                ["isAdmin"] = existingUser.EstAdmin
-            }
-        };
+        return token;
     }
 }
