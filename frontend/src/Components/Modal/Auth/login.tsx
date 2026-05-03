@@ -1,24 +1,19 @@
 import type { Login } from "../../../Models/Login";
 import { Button } from "@mui/material";
-import { Link, useNavigate } from 'react-router-dom';
+import { Link } from 'react-router-dom';
 import { useAppDispatch } from '../../../redux/hooks';
-import { login, setToken, setUsername, setAdmin, setUserId } from '../../../redux/reducers';
+import { login } from '../../../redux/reducers';
 import { loginUser } from '../../apiCalls/auth';
 import styles from '../../../Components/css/auth.module.css';
 
-export function LoginForm({ openRegister } : { openRegister: () => void }) {
+export function LoginForm({ openRegister, onClose } : { openRegister: () => void; onClose: () => void }) {
     const dispatch = useAppDispatch();
-    const navigate = useNavigate();
 
     const handleLogin = async (credentials: Login) => {
         loginUser(credentials).then((result) => {
             if (result) {
-                dispatch(setUserId(result.user.id));
-                dispatch(setToken(result.token));
-                dispatch(setUsername(result.user.username));
-                dispatch(setAdmin(result.user.isAdmin));
-                dispatch(login());
-                navigate("/");
+                dispatch(login(result));
+                onClose();
             } else {
                 alert("Échec de la connexion. Veuillez vérifier vos identifiants.");
             }

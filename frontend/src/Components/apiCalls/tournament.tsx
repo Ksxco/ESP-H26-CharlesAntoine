@@ -1,4 +1,5 @@
 import type { Tournament } from "../../Models/Tournament";
+import cookie from 'react-cookies';
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -44,7 +45,7 @@ async function createTournament(tournamentData: Tournament) {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                "Authorization": `Bearer ${localStorage.getItem("token")}`,
+                "Authorization": `Bearer ${cookie.load('token')}`,
             },
             body: JSON.stringify(tournamentData),
         });
@@ -63,7 +64,7 @@ async function registerTournament(tournamentId: number, userId: number, teamId: 
         const response = await fetch(`${API_URL}/Tournoi/registerTournament?tournoiId=${tournamentId}&userId=${userId}&equipeId=${teamId}`, {
             method: "POST",
             headers: {
-                "Authorization": `Bearer ${localStorage.getItem("token")}`,
+                "Authorization": `Bearer ${cookie.load('token')}`,
             },
         });
 
@@ -85,7 +86,7 @@ async function generateBracket(tournamentId: number, tournamentType: string) {
         const response = await fetch(`${API_URL}/Tournoi/generateBracket?tournoiId=${tournamentId}&typeBracket=${tournamentType}`, {
             method: "POST",
             headers: {
-                "Authorization": `Bearer ${localStorage.getItem("token")}`,
+                "Authorization": `Bearer ${cookie.load('token')}`,
             },
         });
         const responseText = await response.text();

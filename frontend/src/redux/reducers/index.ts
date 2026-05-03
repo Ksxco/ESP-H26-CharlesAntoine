@@ -1,52 +1,36 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { type AuthentificationState } from "../../Components/interface";
+import { type AuthentificationState } from "../authentificationState";
+import cookie from 'react-cookies';
+import { jwtDecode } from "jwt-decode";
 
 const initialState: AuthentificationState = {
-    authentifier: localStorage.getItem('authentifier')?.toString() === 'true' ? true : false,
-    userId: localStorage.getItem('userId') ? parseInt(localStorage.getItem('userId')!) : 0,
-    token: localStorage.getItem('token')?.toString() || '',
-    username: localStorage.getItem('username')?.toString() || '',
-    isAdmin: localStorage.getItem('isAdmin')?.toString() === 'true' ? true : false
+    authentifier: cookie.load('authentifier') === 1 ? true : false,
+    token: cookie.load('token') || '',
+    user: null
 };
 
 const authentificationSlice = createSlice({
     name: 'authentification',
     initialState,
     reducers: {
-      login: (state) => {
+      login: (state, action) => {
         state.authentifier = true;
-        localStorage.setItem('authentifier', state.authentifier.toString());
-        localStorage.setItem('userId', state.userId.toString());
-        localStorage.setItem('token', state.token);
-        localStorage.setItem('username', state.username);
-        localStorage.setItem('isAdmin', state.isAdmin.toString());
+        state.token = action.payload;
+        cookie.save('authentifier', 1, { path: '/', secure: true, sameSite: 'strict' });
+        cookie.save('token', action.payload, { path: '/', secure: true, sameSite: 'strict', maxAge: 60 * 60 * 24 });
+        console.log(action.payload);
+        const decodedToken: any = jwtDecode(action.payload);
+        state.user = decodedToken;
       },
       logout: (state) => {
         state.authentifier = false;
-        localStorage.removeItem('authentifier');
-        localStorage.removeItem('userId');
-        localStorage.removeItem('token');
-        localStorage.removeItem('username');
-        localStorage.removeItem('isAdmin');
+        state.token = '';
+        state.user = null;
+        cookie.remove('authentifier', { path: '/', secure: true, sameSite: 'strict' });
+        cookie.remove('token', { path: '/', secure: true, sameSite: 'strict' });
       },
-      setUserId: (state, action) => {
-        state.userId = action.payload;
-        localStorage.setItem('userId', state.userId.toString());
-      },
-      setToken: (state, action) => {
-        state.token = action.payload;
-        localStorage.setItem('token', state.token);
-      },
-      setUsername: (state, action) => {
-        state.username = action.payload;
-        localStorage.setItem('username', state.username);
-      },
-      setAdmin: (state, action) => {
-        state.isAdmin = action.payload;
-        localStorage.setItem('isAdmin', state.isAdmin.toString());
-      }
     },
 });
 
-export const { login, logout, setUserId, setToken, setUsername, setAdmin } = authentificationSlice.actions;
+export const { login, logout } = authentificationSlice.actions;
 export default authentificationSlice.reducer;

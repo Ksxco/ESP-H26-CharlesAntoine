@@ -1,6 +1,7 @@
 import { TextField, Button, RadioGroup, FormControlLabel, Radio } from "@mui/material";
 import styles from "../../../Components/css/create.module.css";
 import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import { fetchAllDomaines } from "../../apiCalls/domaine";
 import type { Domaine } from "../../../Models/Domaine";
 import type { Team } from "../../../Models/Team";
@@ -25,11 +26,11 @@ export function AddTeamForm() {
                 e.preventDefault();
                 const formData = new FormData(e.currentTarget);
                 const teamData = {
-                    id: 0, // L'ID sera généré par le backend
+                    id: 0,
                     nomEquipe: formData.get("teamName") as string,
                     description: formData.get("description") as string,
-                    logo: "", // À gérer plus tard
-                    capitaineId: localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")!) : 0,
+                    logo: "",
+                    capitaineId: useSelector((state: any) => state.user.id),
                     domaineId: formData.get("domaine") ? parseInt(formData.get("domaine") as string) : 0
                 };
                 createTeam(teamData as Team).then((result) => {
