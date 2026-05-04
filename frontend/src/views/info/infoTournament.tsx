@@ -29,6 +29,7 @@ export function InfoTournament() {
     const [etat, setEtat] = useState<string>("");
     const [format, setFormat] = useState<string>("");
     const [listRegistration, setListRegistration] = useState<string[]>([]);
+    const user = useSelector((state: any) => state.user);
 
     const [modalContent, setModalContent] = useState<React.ReactNode>(null);
     const [open, setOpen] = useState(false);
@@ -115,16 +116,16 @@ export function InfoTournament() {
                                 <p><strong>Date de début :</strong> {new Date(tournament.dateDebutTournoi).toLocaleDateString()}</p>
                                 <p><strong>Date de fin :</strong> {new Date(tournament.dateFinTournoi).toLocaleDateString()}</p>
                                 {isVisible ?
-                                    <Button variant="contained" color="primary" onClick={handleOpenRegister} disabled={useSelector((state: any) => !state.user.id || state.user.role === "admin")}>
+                                    <Button variant="contained" color="primary" onClick={handleOpenRegister} disabled={!user.id || user.role === "admin"}>
                                         S'inscrire au tournoi
                                     </Button> 
                                     :
-                                    useSelector((state: any) => state.user.role) === "admin" ?
+                                    user.role === "admin" ?
                                         <p className={styles.error}>Compte administrateur détecté. Veuillez créer un compte utilisateur pour vous inscrire à ce tournoi.</p> 
                                         : 
                                         <p className={styles.error}>Les inscriptions ne sont pas encore ouvertes pour ce tournoi.</p>
                                 }
-                                {!useSelector((state: any) => state.user.id) && <p className={styles.error}>Veuillez vous connecter pour vous inscrire à ce tournoi.</p>}
+                                {(!user.id) && <p className={styles.error}>Veuillez vous connecter pour vous inscrire à ce tournoi.</p>}
                             </div>
                             <div className={styles.listRegistration}>
                                 <h2 className={styles.subtitle}>Inscriptions</h2>
