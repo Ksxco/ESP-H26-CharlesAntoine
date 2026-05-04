@@ -19,6 +19,10 @@ public partial class Utilisateur
     public string? Telephone { get; set; }
 
     public bool EstAdmin { get; set; } = false;
+    
+    public string? RefreshToken { get; set; }
+
+    public DateTime? RefreshTokenExpiration { get; set; }
 
     public string Courriel { get; set; } = null!;
 
