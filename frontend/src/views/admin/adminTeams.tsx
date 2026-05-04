@@ -9,6 +9,7 @@ import { AddTeamForm } from "../../Components/Modal/Team/addTeam";
 import type { Team } from "../../Models/Team";
 import { MoreVert } from "@mui/icons-material";
 import { useNavigate } from "react-router";
+import { useSelector } from "react-redux";
 
 export function AdminTeams() {
     const [loading, setLoading] = useState(true);
@@ -37,7 +38,7 @@ export function AdminTeams() {
         <Layout>
             <div className={styles.container}>
                 <div className={styles.header}>
-                    {!localStorage.getItem("userId") ? (<h1 className={styles.title}>TOUTES LES ÉQUIPES</h1>) : (<h1 className={styles.title}>MES ÉQUIPES</h1>)}
+                    {!useSelector((state: any) => state.user.id) ? (<h1 className={styles.title}>TOUTES LES ÉQUIPES</h1>) : (<h1 className={styles.title}>MES ÉQUIPES</h1>)}
                     <Button variant="contained" color="primary" className={styles.createBtn} onClick={handleOpen}>
                         Créer une équipe
                     </Button>

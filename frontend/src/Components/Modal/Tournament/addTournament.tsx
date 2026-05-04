@@ -7,6 +7,7 @@ import {
 } from "@mui/material";
 import styles from "../../../Components/css/create.module.css";
 import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import { fetchAllDisciplines } from "../../apiCalls/discipline";
 import { fetchAllFormats } from "../../apiCalls/format";
 import { fetchAllDomaines } from "../../apiCalls/domaine";
@@ -74,15 +75,15 @@ export function CreateTournamentForm() {
                     cashPrize: formData.get("cashPrize") ? parseFloat(formData.get("cashPrize") as string) : 0,
                     dateCreation: new Date().toISOString(),
                     datePublication: null,
-                    responsableId: localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")!) : 0,
-                    etatId: 1, // ID par défaut pour "En attente de validation"
+                    responsableId: useSelector((state: any) => state.user.id),
+                    etatId: 1,
                     domaineId: selectedDomaine ? selectedDomaine : 0,
                     disciplineId: formData.get("discipline") ? parseInt(formData.get("discipline") as string) : 0,
                     formatId: formData.get("format") ? parseInt(formData.get("format") as string) : 0,
                     description: formData.get("description") as string,
                     bracket: null,
                     isBracketGenerated: false,
-                    listeEquipes: [] // Initialement vide, les équipes s'inscriront plus tard
+                    listeEquipes: []
                 };
                 createTournament(tournamentData).then((result) => {
                     if (result) {

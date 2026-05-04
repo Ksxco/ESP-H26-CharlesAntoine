@@ -172,6 +172,10 @@ namespace ESP.Infrastructure.Migrations.MySql
                         .HasColumnName("archive")
                         .HasDefaultValueSql("'0'");
 
+                    b.Property<string>("Bracket")
+                        .HasColumnType("longtext")
+                        .HasColumnName("bracket");
+
                     b.Property<decimal?>("Cashprize")
                         .HasPrecision(10, 2)
                         .HasColumnType("decimal(10,2)")
@@ -223,6 +227,9 @@ namespace ESP.Infrastructure.Migrations.MySql
                     b.Property<int>("FormatId")
                         .HasColumnType("int")
                         .HasColumnName("format_id");
+
+                    b.Property<bool>("IsBracketGenerated")
+                        .HasColumnType("tinyint(1)");
 
                     b.Property<string>("Nom")
                         .IsRequired()

@@ -12,9 +12,9 @@ async function loginUser(credentials: Login) {
             },
             body: JSON.stringify(credentials),
         });
-        const result = await response.json();
+        const result = (await response.text()).toString();
         if (!response.ok) {
-            throw new Error(result.message || "Erreur de connexion. Veuillez réessayer.");
+            throw new Error("Erreur de connexion. Veuillez réessayer.");
         }
         return result;
     } catch (error) {

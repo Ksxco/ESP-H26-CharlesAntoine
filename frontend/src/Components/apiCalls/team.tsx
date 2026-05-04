@@ -1,6 +1,9 @@
+import { useSelector } from "react-redux";
 import type { Team } from "../../Models/Team";
+import cookie from 'react-cookies';
 
 const API_URL = import.meta.env.VITE_API_URL;
+const userId = useSelector((state: any) => state.user.id);
 
 async function fetchAllTeams() {
     try {
@@ -26,7 +29,7 @@ async function fetchTeamsByUserId(userId: number) {
             method: "GET",
             headers: {
                 "Content-Type": "application/json",
-                "Authorization": `Bearer ${localStorage.getItem("token")}`,
+                "Authorization": `Bearer ${cookie.load('token')}`
             },
         });
         const result = await response.json();
@@ -77,11 +80,11 @@ async function fetchTeamsByTournamentId(tournamentId: number) {
 
 async function createTeam(teamData: Team) {
     try {
-        const response = await fetch(`${API_URL}/Equipe/create?userId=${localStorage.getItem("userId")}`, {
+        const response = await fetch(`${API_URL}/Equipe/create?userId=${userId}`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                "Authorization": `Bearer ${localStorage.getItem("token")}`,
+                "Authorization": `Bearer ${cookie.load('token')}`,
             },
             body: JSON.stringify(teamData),
         });

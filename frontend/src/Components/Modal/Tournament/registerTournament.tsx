@@ -5,14 +5,16 @@ import styles from "../../../Components/css/registerTournament.module.css";
 import type { Tournament } from "../../../Models/Tournament";
 import type { Team } from "../../../Models/Team";
 import { Button } from "@mui/material";
+import { useSelector } from "react-redux";
 
 export function RegisterTournament({tournament}: {tournament: Tournament}) {
     const [team, setTeam] = useState<Team[]>([]);
     const [listRegistration, setListRegistration] = useState<string[]>([]);
     const [selectedTeam, setSelectedTeam] = useState<number | null>(null);
+    const userId = useSelector((state: any) => state.user.id);
 
     const handleInscription = () => {
-        registerTournament(tournament ? tournament.id : 0, localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")!) : 0, team ? (selectedTeam ? selectedTeam : 0) : 0)
+        registerTournament(tournament ? tournament.id : 0, userId, team ? (selectedTeam ? selectedTeam : 0) : 0)
         .then((result) => {
             if (result) {
                 window.location.reload();
@@ -24,7 +26,7 @@ export function RegisterTournament({tournament}: {tournament: Tournament}) {
     }
 
     useEffect(() => {
-        fetchTeamsByUserId(localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")!) : 0).then((data: Team[]) => {
+        fetchTeamsByUserId(userId).then((data: Team[]) => {
             if (data.length > 0) {
                 setTeam(data);
             }

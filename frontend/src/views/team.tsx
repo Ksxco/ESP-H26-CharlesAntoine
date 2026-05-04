@@ -9,6 +9,7 @@ import { AddTeamForm } from "../Components/Modal/Team/addTeam";
 import type { Team } from "../Models/Team";
 import { MoreVert } from "@mui/icons-material";
 import { useNavigate } from "react-router";
+import { useSelector } from "react-redux";
 
 export function Teams() {
     const [loading, setLoading] = useState(true);
@@ -16,6 +17,7 @@ export function Teams() {
     const [open, setOpen] = useState(false);
     const navigate = useNavigate();
     const [modalContent, setModalContent] = useState<React.ReactNode>(null);
+    const userId = useSelector((state: any) => state.user.id);
 
     const handleOpen = () => {
         setModalContent(<AddTeamForm />);
@@ -23,7 +25,7 @@ export function Teams() {
     }
 
     useEffect(() => {
-        if (!localStorage.getItem("userId")) {
+        if (!userId) {
             fetchAllTeams()
                 .then((data: Team[]) => {
                     setTeams(data);
@@ -34,7 +36,7 @@ export function Teams() {
                 });
         }
         else {
-            fetchTeamsByUserId(localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")!) : 0)
+            fetchTeamsByUserId(userId)
             .then((data: Team[]) => {
                 setTeams(data);
                 setLoading(false);
@@ -49,7 +51,7 @@ export function Teams() {
         <Layout>
             <div className={styles.container}>
                 <div className={styles.header}>
-                    {!localStorage.getItem("userId") ? (<h1 className={styles.title}>TOUTES LES ÉQUIPES</h1>) : (<h1 className={styles.title}>MES ÉQUIPES</h1>)}
+                    {!userId ? (<h1 className={styles.title}>TOUTES LES ÉQUIPES</h1>) : (<h1 className={styles.title}>MES ÉQUIPES</h1>)}
                     <Button variant="contained" color="primary" className={styles.createBtn} onClick={handleOpen}>
                         Créer une équipe
                     </Button>
@@ -64,7 +66,7 @@ export function Teams() {
                             <Card key={team.id} className={styles.teamCard}>
                                 <h2 className={styles.teamName}>{team.nomEquipe}</h2>
                                 <div>
-                                    {team.capitaineId === (localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")!) : 0) && (
+                                    {team.capitaineId === userId && (
                                         <IconButton className={styles.editBtn} onClick={() => alert("Page de modification de l'équipe à venir !")}>
                                             <EditIcon />
                                         </IconButton>

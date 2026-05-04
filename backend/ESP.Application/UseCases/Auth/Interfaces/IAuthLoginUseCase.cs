@@ -4,5 +4,5 @@ namespace ESP.Application.UseCases.Interfaces;
 
 public interface IAuthLoginUseCase
 {
-    public Task<JsonObject> Execute(string email, string motDePasse);
+    public Task<string> Execute(string email, string motDePasse);
 }
