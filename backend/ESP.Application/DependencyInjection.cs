@@ -16,6 +16,8 @@ public static class DependencyInjection
 
         // cette ligne ajoute les use cases
         services.AddScoped<IAuthLoginUseCase, AuthLoginUseCase>();
+        services.AddScoped<IAuthLogoutUseCase, AuthLogoutUseCase>();
+        services.AddScoped<IAuthRefreshUseCase, AuthRefreshUseCase>();
 
         services.AddScoped<ICreateEquipeUseCase, CreateEquipeUseCase>();
         services.AddScoped<ICreateTournoiUseCase, CreateTournoiUseCase>();

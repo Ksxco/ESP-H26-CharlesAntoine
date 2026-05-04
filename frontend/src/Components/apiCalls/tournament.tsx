@@ -1,5 +1,5 @@
+import { useSelector } from "react-redux";
 import type { Tournament } from "../../Models/Tournament";
-import cookie from 'react-cookies';
 
 const API_URL = import.meta.env.VITE_API_URL;
 
@@ -45,7 +45,7 @@ async function createTournament(tournamentData: Tournament) {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                "Authorization": `Bearer ${cookie.load('token')}`,
+                "Authorization": `Bearer ${useSelector((state: any) => state.auth.accessToken)}`,
             },
             body: JSON.stringify(tournamentData),
         });
@@ -64,7 +64,7 @@ async function registerTournament(tournamentId: number, userId: number, teamId: 
         const response = await fetch(`${API_URL}/Tournoi/registerTournament?tournoiId=${tournamentId}&userId=${userId}&equipeId=${teamId}`, {
             method: "POST",
             headers: {
-                "Authorization": `Bearer ${cookie.load('token')}`,
+                "Authorization": `Bearer ${useSelector((state: any) => state.auth.accessToken)}`,
             },
         });
 
@@ -86,7 +86,7 @@ async function generateBracket(tournamentId: number, tournamentType: string) {
         const response = await fetch(`${API_URL}/Tournoi/generateBracket?tournoiId=${tournamentId}&typeBracket=${tournamentType}`, {
             method: "POST",
             headers: {
-                "Authorization": `Bearer ${cookie.load('token')}`,
+                "Authorization": `Bearer ${useSelector((state: any) => state.auth.accessToken)}`,
             },
         });
         const responseText = await response.text();

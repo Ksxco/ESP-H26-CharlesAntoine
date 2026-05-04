@@ -55,7 +55,8 @@ public class Program
             {
                 policy.WithOrigins("http://localhost:5173", "https://dev.challenger.espcafortier.com", "https://challenger.espcafortier.com")
                       .AllowAnyHeader()
-                      .AllowAnyMethod();
+                      .AllowAnyMethod()
+                      .AllowCredentials();
             });
         });
 

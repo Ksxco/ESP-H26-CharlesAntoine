@@ -34,7 +34,8 @@ public static class DependencyInjection
         services.AddScoped<IFormatRepo, FormatRepo>();
 
         // cette ligne ajoute les providers et definit les configurations pour le token
-        services.AddScoped<ITokenProvider, TokenProvider>();
+        services.AddScoped<IAccessTokenProvider, AccessTokenProvider>();
+        services.AddScoped<IRefreshTokenProvider, RefreshTokenProvider>();
         services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             .AddJwtBearer(options =>
             {

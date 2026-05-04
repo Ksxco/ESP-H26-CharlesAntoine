@@ -1,6 +1,5 @@
 export interface AuthentificationState {
-    authentifier: boolean;
-    token: string;
-    user: any;
-    isAdmin: boolean;
+    accessToken: string | null;
+    user: any | null;
+    isAuth: boolean;
 }

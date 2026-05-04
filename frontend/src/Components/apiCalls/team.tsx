@@ -1,9 +1,7 @@
 import { useSelector } from "react-redux";
 import type { Team } from "../../Models/Team";
-import cookie from 'react-cookies';
 
 const API_URL = import.meta.env.VITE_API_URL;
-const userId = useSelector((state: any) => state.user.id);
 
 async function fetchAllTeams() {
     try {
@@ -29,7 +27,7 @@ async function fetchTeamsByUserId(userId: number) {
             method: "GET",
             headers: {
                 "Content-Type": "application/json",
-                "Authorization": `Bearer ${cookie.load('token')}`
+                "Authorization": `Bearer ${useSelector((state: any) => state.auth.accessToken)}`
             },
         });
         const result = await response.json();
@@ -80,11 +78,11 @@ async function fetchTeamsByTournamentId(tournamentId: number) {
 
 async function createTeam(teamData: Team) {
     try {
-        const response = await fetch(`${API_URL}/Equipe/create?userId=${userId}`, {
+        const response = await fetch(`${API_URL}/Equipe/create?userId=${useSelector((state: any) => state.auth.user.id)}`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                "Authorization": `Bearer ${cookie.load('token')}`,
+                "Authorization": `Bearer ${useSelector((state: any) => state.auth.accessToken)}`,
             },
             body: JSON.stringify(teamData),
         });
