@@ -13,6 +13,7 @@ namespace ESP.Infrastructure.Migrations.MySql
             migrationBuilder.Sql(@"
                 ALTER TABLE utilisateurs
                 ADD COLUMN refresh_token VARCHAR(255) NULL;
+                ADD COLUMN refresh_token_expiration DATETIME NULL;
                 CREATE INDEX idx_refresh_token ON utilisateurs (refresh_token);
             ");
         }
@@ -23,6 +24,7 @@ namespace ESP.Infrastructure.Migrations.MySql
             migrationBuilder.Sql(@"
                 ALTER TABLE utilisateurs
                 DROP COLUMN refresh_token;
+                DROP COLUMN refresh_token_expiration;
                 DROP INDEX idx_refresh_token ON utilisateurs;
             ");
         }

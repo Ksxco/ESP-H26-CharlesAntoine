@@ -304,6 +304,12 @@ public partial class AppDbContext : DbContext
                 .HasConversion<bool>()
                 .HasDefaultValue(false)
                 .HasColumnName("est_admin");
+            entity.Property(e => e.RefreshToken)
+                .HasMaxLength(255)
+                .HasColumnName("refresh_token");
+            entity.Property(e => e.RefreshTokenExpiration)
+                .HasColumnType("datetime")
+                .HasColumnName("refresh_token_expiration");
         });
 
         OnModelCreatingPartial(modelBuilder);

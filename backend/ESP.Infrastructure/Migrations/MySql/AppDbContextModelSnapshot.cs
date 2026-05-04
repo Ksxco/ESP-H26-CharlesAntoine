@@ -322,6 +322,15 @@ namespace ESP.Infrastructure.Migrations.MySql
                         .HasColumnType("varchar(255)")
                         .HasColumnName("ville");
 
+                    b.Property<string?>("RefreshToken")
+                        .HasMaxLength(255)
+                        .HasColumnType("varchar(255)")
+                        .HasColumnName("refresh_token");
+
+                    b.Property<DateTime?>("RefreshTokenExpiration")
+                        .HasColumnType("datetime")
+                        .HasColumnName("refresh_token_expiration");
+
                     b.HasKey("Id")
                         .HasName("PRIMARY");
 
