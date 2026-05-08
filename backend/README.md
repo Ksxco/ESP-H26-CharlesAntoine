@@ -1,18 +1,18 @@
-# Backend - ESP-H26 CharlesAntoine
+# Backend - ESP-H26-CharlesAntoine
 
-Backend ASP.NET Core de l'application Challenger. Il expose une API REST pour l'authentification, la gestion des utilisateurs, des equipes, des tournois et la generation de brackets.
+Backend ASP.NET Core de l'application Challenger. Il expose une API REST pour l'authentification, la gestion des utilisateurs, des équipes, des tournois et la génération de brackets.
 
-## Fonctionnalites
+## Fonctionnalités
 
 - Authentification avec JWT et refresh token.
 - Gestion des utilisateurs.
-- Gestion des tournois : creation, modification, suppression, inscription et generation de bracket.
+- Gestion des tournois : création, modification, suppression, inscription et génération de bracket.
 - Gestion des equipes.
-- Consultation des donnees de reference : domaines, disciplines, formats et etats.
+- Consultation des données de référence : domaines, disciplines, formats et états.
 - Validation applicative avec FluentValidation.
-- Acces aux donnees avec Entity Framework Core et MySQL.
-- Documentation Swagger en environnement de developpement.
-- Limitation de requetes sur la connexion.
+- Accès aux données avec Entity Framework Core et MySQL.
+- Documentation Swagger en environnement de développement.
+- Limitation de requêtes sur la connexion.
 
 ## Technologies
 
@@ -43,17 +43,17 @@ backend/
 |   +-- Validators/         # validations
 |   +-- Mappings/           # conversion entites / DTOs
 +-- ESP.Domain/
-|   +-- Entities/           # entites du domaine
+|   +-- Entities/           # entités du domaine
 |   +-- Interfaces/         # contrats de repositories
 +-- ESP.Infrastructure/
 |   +-- Data/               # AppDbContext et configurations EF
-|   +-- Repositories/       # acces aux donnees
+|   +-- Repositories/       # accès aux données
 |   +-- Migrations/         # migrations MySQL
-|   +-- Provider/           # generation de tokens
-+-- ApplicationTests/       # tests automatises
+|   +-- Provider/           # génération de tokens
++-- ApplicationTests/       # tests automatisés
 ```
 
-## Prerequis
+## Prérequis
 
 - .NET SDK 8
 - MySQL 8 ou compatible
@@ -66,9 +66,9 @@ L'API charge la configuration depuis :
 - `ESP.WebAPI/appsettings.json`
 - `ESP.WebAPI/appsettings.{Environment}.json`
 - les variables d'environnement
-- un fichier `.env` charge par DotNetEnv
+- un fichier `.env` chargé par DotNetEnv
 
-Pour une configuration locale, creer un fichier `.env` dans `backend/ESP.WebAPI` :
+Pour une configuration locale, créer un fichier `.env` dans `backend/ESP.WebAPI` :
 
 ```env
 DB_SERVER=localhost
@@ -78,7 +78,7 @@ DB_USER=root
 DB_PASSWORD=mot_de_passe
 ```
 
-Adapter ces valeurs a votre base locale. Ne pas commiter de mot de passe ou de chaine de connexion sensible.
+Adapter ces valeurs a votre base locale.
 
 ## Installation
 
@@ -94,7 +94,7 @@ dotnet build Challenger.sln
 dotnet run --project ESP.WebAPI/ESP.API.csproj --launch-profile https
 ```
 
-URLs locales par defaut :
+URLs locales par défaut :
 
 - HTTPS : `https://localhost:7227`
 - HTTP : `http://localhost:7227`
@@ -111,7 +111,7 @@ dotnet test Challenger.sln
 
 ## Routes API principales
 
-Les routes sont exposees sous le prefixe `/api`.
+Les routes sont exposées sous le préfixe `/api`.
 
 ### Authentification
 
@@ -133,7 +133,7 @@ Les routes sont exposees sous le prefixe `/api`.
 - `POST /api/Tournoi/registerTournoi`
 - `POST /api/Tournoi/generateBracket`
 
-### Equipes
+### Équipes
 
 - `GET /api/Equipe/getAllEquipes`
 - `GET /api/Equipe/getEquipeById/{id}`
@@ -143,7 +143,7 @@ Les routes sont exposees sous le prefixe `/api`.
 - `PUT /api/Equipe/update`
 - `DELETE /api/Equipe/delete/{equipeId}`
 
-### Donnees de reference
+### Données de référence
 
 - `GET /api/Format/getAllFormats`
 - `GET /api/Format/getFormatById/{id}`
