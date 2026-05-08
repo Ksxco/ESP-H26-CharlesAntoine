@@ -1,15 +1,15 @@
-# ESP-H26 CharlesAntoine
+# ESP-H26-CharlesAntoine
 
-Application web full-stack de gestion de tournois. Le projet permet de consulter, creer et administrer des tournois, des equipes et des brackets, avec une authentification utilisateur et une API ASP.NET Core.
+Application web full-stack de gestion de tournois. Le projet permet de consulter, créer et administrer des tournois, des équipes et des brackets, avec une authentification utilisateur et une API ASP.NET Core.
 
 ## Fonctionnalites
 
 - Authentification avec jetons JWT et refresh token.
-- Gestion des utilisateurs, equipes, tournois, domaines, disciplines, formats et etats.
-- Creation, modification, suppression et inscription aux tournois.
-- Generation et affichage de brackets.
-- Interface administrateur pour gerer les donnees principales.
-- API documentee avec Swagger en environnement de developpement.
+- Gestion des utilisateurs,équipes, tournois, domaines, disciplines, formats et états.
+- Création, modification, suppression et inscription aux tournois.
+- Génération et affichage de brackets.
+- Interface administrateur pour gérer les données principales.
+- API documentée avec Swagger en environnement de développement.
 
 ## Technologies
 
@@ -42,7 +42,7 @@ ESP-H26-CharlesAntoine/
 |   +-- Challenger.sln
 |   +-- ESP.WebAPI/          # API ASP.NET Core, controllers, configuration
 |   +-- ESP.Application/     # services, use cases, DTOs, validations, mappings
-|   +-- ESP.Domain/          # entites et interfaces de repositories
+|   +-- ESP.Domain/          # entités et interfaces de repositories
 |   +-- ESP.Infrastructure/  # EF Core, repositories, migrations, providers
 |   +-- ApplicationTests/    # tests automatises
 +-- frontend/
@@ -59,7 +59,7 @@ ESP-H26-CharlesAntoine/
 
 ## Prerequis
 
-- Node.js 18 ou plus recent
+- Node.js 18 ou plus récent
 - npm
 - .NET SDK 8
 - MySQL 8 ou une base compatible
@@ -69,7 +69,7 @@ ESP-H26-CharlesAntoine/
 
 ### Backend
 
-L'API lit sa configuration depuis les fichiers `appsettings*.json`, les variables d'environnement et un fichier `.env` charge avec DotNetEnv.
+L'API lit sa configuration depuis les fichiers `appsettings*.json`, les variables d'environnement et un fichier `.env` chargé avec DotNetEnv.
 
 Pour une configuration locale, creer un fichier `.env` dans le dossier `backend/ESP.WebAPI` ou lancer l'API avec les variables suivantes disponibles dans l'environnement :
 
@@ -81,11 +81,11 @@ DB_USER=root
 DB_PASSWORD=mot_de_passe
 ```
 
-Adapter les valeurs selon la base de donnees locale. Eviter de commiter les mots de passe ou chaines de connexion contenant des informations sensibles.
+Adapter les valeurs selon la base de données locale.
 
 ### Frontend
 
-Creer un fichier `.env` dans le dossier `frontend` :
+Créer un fichier `.env` dans le dossier `frontend` :
 
 ```env
 VITE_API_URL=https://localhost:7227/api
@@ -138,7 +138,7 @@ cd frontend
 npm run dev
 ```
 
-L'application Vite est accessible par defaut sur :
+L'application Vite est accessible par défaut sur :
 
 ```txt
 https://localhost:5173
@@ -146,7 +146,7 @@ https://localhost:5173
 
 Le plugin `vite-plugin-mkcert` est utilise hors CI pour faciliter le HTTPS local.
 
-## Tests et qualite
+## Tests et qualité
 
 ### Backend
 
