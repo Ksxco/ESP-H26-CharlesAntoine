@@ -44,7 +44,7 @@ ESP-H26-CharlesAntoine/
 |   +-- ESP.Application/     # services, use cases, DTOs, validations, mappings
 |   +-- ESP.Domain/          # entités et interfaces de repositories
 |   +-- ESP.Infrastructure/  # EF Core, repositories, migrations, providers
-|   +-- ApplicationTests/    # tests automatises
+|   +-- ApplicationTests/    # tests automatisés
 +-- frontend/
 |   +-- src/
 |   |   +-- Components/      # modals, appels API, CSS, mappers
