@@ -14,6 +14,7 @@ const loginUser = createAsyncThunk(
                 headers: {
                     "Content-Type": "application/json",
                 },
+                credentials: "include",
                 body: JSON.stringify(credentials),
             });
             const result = await response.json();
@@ -54,12 +55,13 @@ async function logoutUser() {
             headers: {
                 "Content-Type": "application/json",
             },
+            credentials: "include",
         });
         const result = await response.json();
         if (!response.ok) {
             throw new Error(result.message ||   "Erreur de déconnexion. Veuillez réessayer.");
         }
-        return true;
+        return result;
     } catch (error) {
         throw new Error(error instanceof Error ? error.message : "Erreur de déconnexion. Veuillez réessayer.");
     }

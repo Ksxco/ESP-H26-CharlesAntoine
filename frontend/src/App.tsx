@@ -23,8 +23,6 @@ const App: React.FC = () => {
 
   useEffect(() => {
     refreshToken().then((data) => {
-      console.log(data);
-      
       if (!data.accessToken) {
         throw new Error("No data received");
       }
