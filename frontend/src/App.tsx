@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Navigate, Route, Routes } from 'react-router';
-import { useAppSelector } from './redux/hooks';
+import { useAppDispatch, useAppSelector } from './redux/hooks';
 
 import {Home} from './views/home';
 import {Tournaments} from './views/tournament';
@@ -12,11 +12,26 @@ import {AdminDashboard} from './views/admin/adminDashboard';
 import {AdminTournaments} from './views/admin/adminTournaments';
 import {AdminTeams} from './views/admin/adminTeams';
 import {AdminUsers} from './views/admin/adminUsers';
+import { login, logout } from './redux/reducers';
+import { refreshToken } from './Components/apiCalls/auth';
 
 
 const App: React.FC = () => {
-  const authentifier = useAppSelector((state) => state.authentifier.authentifier);
-  const isAdmin = useAppSelector((state) => state.authentifier.isAdmin);
+  const authentifier = useAppSelector((state) => state.auth.accessToken) !== null;
+  const isAdmin = useAppSelector((state) => state.auth.user)?.role === 'Admin';
+  const dispatch = useAppDispatch();
+
+  useEffect(() => {
+    refreshToken().then((data) => {
+      if (!data.accessToken) {
+        throw new Error("No data received");
+      }
+
+      dispatch(login({ accessToken: data.accessToken }));
+    }).catch(() => {
+      dispatch(logout());
+    });
+  }, [dispatch]);
 
   return (
     <Routes>

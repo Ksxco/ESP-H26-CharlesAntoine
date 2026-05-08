@@ -1,13 +1,11 @@
 import { createSlice } from "@reduxjs/toolkit";
 import { type AuthentificationState } from "../authentificationState";
-import cookie from 'react-cookies';
 import { jwtDecode } from "jwt-decode";
 
 const initialState: AuthentificationState = {
-    authentifier: cookie.load('authentifier') === 1 ? true : false,
-    token: cookie.load('token') || '',
+    accessToken: null,
     user: null,
-    isAdmin: false,
+    isAuth: false
 };
 
 const authentificationSlice = createSlice({
@@ -15,22 +13,20 @@ const authentificationSlice = createSlice({
     initialState,
     reducers: {
       login: (state, action) => {
-        state.authentifier = true;
-        state.token = action.payload;
-        cookie.save('authentifier', 1, { path: '/', secure: true, sameSite: 'strict' });
-        cookie.save('token', action.payload, { path: '/', secure: true, sameSite: 'strict', maxAge: 60 * 60 * 24 });
-        console.log(action.payload);
-        const decodedToken: any = jwtDecode(action.payload);
-        state.user = decodedToken;
-        state.isAdmin = decodedToken.isAdmin || false;
+        const token = action.payload.accessToken;
+        const decoded: any = jwtDecode(token);
+        state.accessToken = token;
+        state.user = {
+          id: decoded.id,
+          username: decoded.username,
+          role: decoded.role
+        }
+        state.isAuth = true;
       },
       logout: (state) => {
-        state.authentifier = false;
-        state.token = '';
+        state.accessToken = null;
         state.user = null;
-        state.isAdmin = false;
-        cookie.remove('authentifier', { path: '/', secure: true, sameSite: 'strict' });
-        cookie.remove('token', { path: '/', secure: true, sameSite: 'strict' });
+        state.isAuth = false;
       },
     },
 });

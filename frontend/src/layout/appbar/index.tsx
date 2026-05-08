@@ -10,15 +10,15 @@ import { AdminAppBar } from './admin';
 export default function AppBarCustom() {
   const [open, setOpen] = useState(false);
   const [modalContent, setModalContent] = useState<React.ReactNode>(null);
-  const isAdmin = useSelector((state: any) => state.user.isAdmin);
+  const isAdmin = useSelector((state: any) => state.auth.user?.role === 'Admin');
 
   const openLogin = () => {
-    setModalContent(<LoginForm openRegister={openRegister} onClose={() => setOpen(false)} />);
+    setModalContent(<LoginForm openRegister={openRegister} />);
     setOpen(true);
   };
 
   const openRegister = () => {
-    setModalContent(<RegisterForm openLogin={openLogin} onClose={() => setOpen(false)} />);
+    setModalContent(<RegisterForm openLogin={openLogin} />);
     setOpen(true);
   };
 

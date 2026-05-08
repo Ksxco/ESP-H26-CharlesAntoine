@@ -1,8 +1,9 @@
-﻿using System.Text.Json.Nodes;
+﻿using ESP.Application.Entities;
+using System.Text.Json.Nodes;
 
 namespace ESP.Application.UseCases.Interfaces;
 
 public interface IAuthLoginUseCase
 {
-    public Task<string> Execute(string email, string motDePasse);
+    public Task<AuthRefresh> Execute(string email, string motDePasse);
 }

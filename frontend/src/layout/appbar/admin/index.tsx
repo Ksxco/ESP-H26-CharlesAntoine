@@ -5,11 +5,11 @@ import { ModalComponent } from "../../../Components/Modal";
 import styles from "../../../Components/css/appbar.module.css";
 import { useAppDispatch } from "../../../redux/hooks";
 import { logout } from "../../../redux/reducers";
-import cookie from 'react-cookies';
 import { useSelector } from "react-redux";
 
 export function AdminAppBar({open, setOpen, modalContent, openLogin}: {open: boolean, setOpen: (open: boolean) => void, modalContent: React.ReactNode, openLogin: () => void}) {
-    const username = useSelector((state: any) => state.user.username);
+    const username = useSelector((state: any) => state.auth.user?.username);
+    const isAuthenticated = useSelector((state: any) => state.auth.isAuth);
     const dispatch = useAppDispatch();
 
     return (
@@ -32,7 +32,7 @@ export function AdminAppBar({open, setOpen, modalContent, openLogin}: {open: boo
                 {username ? `${username}` : ""}
                 </Text>
 
-                {cookie.load('token') ? (
+                {isAuthenticated ? (
                 <div className={styles.navGroup}>
                     <Button
                     color="inherit"

@@ -4,7 +4,7 @@ import authentificationReducer from './reducers'
 //Le store reçoit les reducers de l'application
 export const store = configureStore({
     reducer: {
-        authentifier: authentificationReducer,
+        auth: authentificationReducer,
     },
 });
 

@@ -4,15 +4,16 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.IdentityModel.JsonWebTokens;
 using Microsoft.IdentityModel.Tokens;
 using System.Security.Claims;
+using System.Security.Cryptography;
 using System.Text;
 
 namespace ESP.Infrastructure.Provider;
 
 // Ce service de TokenProvider a été réalisé avec l'aide de la vidéo suivante : https://www.youtube.com/watch?v=6DWJIyipxzw
-public sealed class TokenProvider : ITokenProvider
+public sealed class AccessTokenProvider : IAccessTokenProvider
 {
     private readonly IConfiguration configuration;
-    public TokenProvider(IConfiguration configuration)
+    public AccessTokenProvider(IConfiguration configuration)
     {
         this.configuration = configuration;
     }
@@ -29,10 +30,10 @@ public sealed class TokenProvider : ITokenProvider
         {
             Subject = new ClaimsIdentity(new[]
             {
-                new Claim(ClaimTypes.NameIdentifier, utilisateur.Id.ToString()),
-                new Claim(ClaimTypes.Name, utilisateur.NomUtilisateur),
-                new Claim(ClaimTypes.Email, utilisateur.Courriel),
-                new Claim(ClaimTypes.Role, utilisateur.EstAdmin ? "Admin" : "User")
+                new Claim("id", utilisateur.Id.ToString()),
+                new Claim("username", utilisateur.NomUtilisateur),
+                new Claim("role", utilisateur.EstAdmin ? "Admin" : "User"),
+                new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()) // Ajout d'un identifiant unique pour le token
             }),
             Expires = DateTime.UtcNow.AddMinutes(configuration.GetValue<int>("Jwt:ExpirationMinutes")),
             SigningCredentials = credentials,

@@ -4,14 +4,13 @@ import { Link } from 'react-router';
 import { registerUser } from '../../apiCalls/auth';
 import styles from '../../../Components/css/auth.module.css';
 
-export function RegisterForm({ openLogin, onClose } : { openLogin: () => void; onClose: () => void }) {
+export function RegisterForm({ openLogin } : { openLogin: () => void }) {
     const handleRegister = (data: User) => {
         registerUser(data)
             .then(result => {
                 if (result) {
                     alert("Inscription réussie ! Vous pouvez maintenant vous connecter.");
                     openLogin();
-                    onClose();
                 }
             });
     };
