@@ -1,15 +1,22 @@
 import type { Login } from "../../../Models/Login";
 import { Button } from "@mui/material";
+import { Alert } from "@mui/material";
 import { Link } from 'react-router-dom';
 import { useAppDispatch } from '../../../redux/hooks';
 import { loginUser } from '../../apiCalls/auth';
 import styles from '../../../Components/css/auth.module.css';
 
-export function LoginForm({ openRegister } : { openRegister: () => void}) {
+export function LoginForm({ openRegister, onClose } : { openRegister: () => void, onClose: () => void }) {
     const dispatch = useAppDispatch();
 
     const handleLogin = async (credentials: Login) => {
         dispatch(loginUser(credentials))
+        .then(() => {
+            onClose();
+        })
+        .catch((error) => {
+            <Alert severity="error">{error.message}</Alert>
+        });
     };
 
     return (

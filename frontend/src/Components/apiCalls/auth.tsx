@@ -18,6 +18,7 @@ const loginUser = createAsyncThunk(
                 body: JSON.stringify(credentials),
             });
             const result = await response.json();
+            console.log("Login response:", result);
             if (!response.ok) {
                 throw new Error(result.message || "Erreur de connexion. Veuillez vérifier vos identifiants.");
             }

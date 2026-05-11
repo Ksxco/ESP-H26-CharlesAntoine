@@ -38,9 +38,9 @@ public class AuthController : ControllerBase
             });
             return Ok(new { accessToken = result.AccessToken });
         }
-        catch (UnauthorizedAccessException ex)
+        catch (Exception ex)
         {
-            return Unauthorized(ex.Message);
+            return BadRequest(ex.Message);
         }
     }
 

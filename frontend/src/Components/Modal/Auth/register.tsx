@@ -3,15 +3,17 @@ import type { User } from "../../../Models/User";
 import { Link } from 'react-router';
 import { registerUser } from '../../apiCalls/auth';
 import styles from '../../../Components/css/auth.module.css';
+import { Alert } from '@mui/material';
 
 export function RegisterForm({ openLogin } : { openLogin: () => void }) {
     const handleRegister = (data: User) => {
         registerUser(data)
-            .then(result => {
-                if (result) {
-                    alert("Inscription réussie ! Vous pouvez maintenant vous connecter.");
-                    openLogin();
-                }
+            .then(() => {
+                <Alert severity="success">Inscription réussie ! Vous pouvez maintenant vous connecter.</Alert>
+                openLogin();
+            })
+            .catch(error => {
+                <Alert severity="error">{error.message}</Alert>
             });
     };
 
