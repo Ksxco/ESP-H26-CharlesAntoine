@@ -1,4 +1,5 @@
 ﻿using ESP.Application.Entities;
+using ESP.Application.Exceptions.Type;
 using ESP.Application.Interfaces;
 using ESP.Application.UseCases.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
@@ -24,11 +25,11 @@ public class AuthRefreshUseCase : IAuthRefreshUseCase
         var user = await _authRepo.FindByRefreshToken(refreshToken);
         if (user == null)
         {
-            throw new UnauthorizedAccessException("L'utilisateur n'existe pas.");
+            throw new UnauthorizedException("L'utilisateur n'existe pas.");
         }
         if (user.RefreshToken != refreshToken || user.RefreshTokenExpiration <= DateTime.UtcNow)
         {
-            throw new UnauthorizedAccessException("Le refresh token est invalide ou expiré.");
+            throw new UnauthorizedException("Le refresh token est invalide ou expiré.");
         }
         var newAccessToken = _accessTokenProvider.CreateToken(user);
         var newRefreshToken = _refreshTokenProvider.Generate();

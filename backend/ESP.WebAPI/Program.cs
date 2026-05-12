@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.RateLimiting;
 using System.Threading.RateLimiting;
 using System.Text.Json;
 
+
 public class Program
 {
     public static void Main(string[] args)
@@ -82,6 +83,7 @@ public class Program
         app.UseRateLimiter();
         app.UseHttpsRedirection();
         app.UseCors();
+        app.UseMiddleware<ExceptionMiddleware>();
 
         app.UseAuthentication();
         app.UseAuthorization();

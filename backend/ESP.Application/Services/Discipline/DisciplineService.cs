@@ -1,4 +1,5 @@
 ﻿using ESP.Application.DTOS;
+using ESP.Application.Exceptions.Type;
 using ESP.Domain.Interfaces.Repositories;
 
 namespace ESP.Application.Services.Discipline;
@@ -33,7 +34,7 @@ public class DisciplineService : IDisciplineService
             var d = task.Result;
             if (d == null)
             {
-                throw new Exception($"Discipline with id {id} not found.");
+                throw new NotFoundException($"La discipline avec l'ID {id} n'a pas été trouvée.");
             }
             return new DisciplineDto
             {

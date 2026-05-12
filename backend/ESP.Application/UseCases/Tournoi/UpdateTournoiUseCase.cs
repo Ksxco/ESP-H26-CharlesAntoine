@@ -1,4 +1,5 @@
 ﻿using ESP.Application.DTOS;
+using ESP.Application.Exceptions.Type;
 using ESP.Application.UseCases.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
 using FluentValidation;
@@ -25,7 +26,7 @@ public class UpdateTournoiUseCase : IUpdateTournoiUseCase
         var tournoi = await _tournoiRepo.GetById(updateTournoiDto.Id);
         if (tournoi == null)
         {
-            throw new Exception("Aucun tournoi trouvé avec l'ID spécifié.");
+            throw new NotFoundException("Aucun tournoi trouvé avec l'ID spécifié.");
         }
         var updatedTournoi = TournoiMapping.ToEntityUpdate(updateTournoiDto);
         await _tournoiRepo.Update(updatedTournoi);

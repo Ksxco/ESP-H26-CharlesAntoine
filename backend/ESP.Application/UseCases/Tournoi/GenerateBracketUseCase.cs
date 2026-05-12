@@ -1,7 +1,7 @@
 ﻿using ESP.Application.DTOS;
+using ESP.Application.Exceptions.Type;
 using ESP.Application.UseCases.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
-using System.Text.Json;
 
 namespace ESP.Application.UseCases;
 
@@ -21,7 +21,7 @@ public class GenerateBracketUseCase : IGenerateBracketUseCase
         var equipes = await _equipeRepo.GetByTournoiId(tournoiId);
         if (tournoi == null)
         {
-            throw new InvalidDataException("Le tournoi n'existe pas.");
+            throw new NotFoundException("Le tournoi n'existe pas.");
         }
         if (equipes == null || equipes.Count == 0)
         {

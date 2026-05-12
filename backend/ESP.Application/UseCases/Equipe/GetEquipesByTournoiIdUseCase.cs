@@ -1,4 +1,5 @@
 ﻿using ESP.Application.DTOS;
+using ESP.Application.Exceptions.Type;
 using ESP.Application.UseCases.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
 
@@ -16,7 +17,7 @@ public class GetEquipesByTournoiIdUseCase : IGetEquipesByTournoiIdUseCase
         var equipes = await _equipeRepo.GetByTournoiId(tournoiId);
         if (equipes == null || equipes.Count == 0)
         {
-            throw new Exception("Aucune équipe trouvée pour ce tournoi.");
+            throw new NotFoundException("Aucune équipe trouvée pour ce tournoi.");
         }
         return equipes.Select(equipe => new EquipeDto
         {

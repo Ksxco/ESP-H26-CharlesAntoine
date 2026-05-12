@@ -1,4 +1,5 @@
 ﻿using ESP.Application.DTOS;
+using ESP.Application.Exceptions.Type;
 using ESP.Application.UseCases.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
 
@@ -16,7 +17,7 @@ public class GetDomaineByIdUseCase : IGetDomaineByIdUseCase
         var domaine = await _domaineRepo.GetDomaineById(id);
         if (domaine == null)
         {
-            throw new InvalidDataException("Domaine non trouvé");
+            throw new NotFoundException("Domaine non trouvé");
         }
         return new DomaineDto
         {

@@ -1,4 +1,5 @@
 ﻿using ESP.Application.DTOS;
+using ESP.Application.Exceptions.Type;
 using ESP.Domain.Interfaces.Repositories;
 
 namespace ESP.Application.Services.Etat;
@@ -32,7 +33,7 @@ public class EtatService : IEtatService
             var e = task.Result;
             if (e == null)
             {
-                throw new Exception($"Etat with id {id} not found");
+                throw new NotFoundException($"État avec l'ID {id} non trouvé");
             }
             return new EtatDto
             {

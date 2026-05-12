@@ -1,4 +1,5 @@
 ﻿using ESP.Application.DTOS;
+using ESP.Application.Exceptions.Type;
 using ESP.Domain.Interfaces.Repositories;
 
 namespace ESP.Application.Services.Tournoi;
@@ -18,7 +19,7 @@ public class TournoiService : ITournoiService
             var tournois = task.Result;
             if (tournois == null)
             {
-                throw new Exception("Aucun tournoi trouvé");
+                throw new NotFoundException("Aucun tournoi trouvé");
             }
             return tournois.Select(t => new TournoiDto
             {
@@ -51,7 +52,7 @@ public class TournoiService : ITournoiService
             var tournoisResult = task.Result;
             if (tournoisResult == null)
             {
-                throw new Exception("Aucun tournoi trouvé pour ce capitaine");
+                throw new NotFoundException("Aucun tournoi trouvé pour ce capitaine");
             }
             return tournoisResult.Select(t => new TournoiDto
             {
@@ -84,7 +85,7 @@ public class TournoiService : ITournoiService
             var tournoisResult = task.Result;
             if (tournoisResult == null)
             {
-                throw new Exception("Aucun tournoi trouvé pour ce domaine");
+                throw new NotFoundException("Aucun tournoi trouvé pour ce domaine");
             }
             return tournoisResult.Select(t => new TournoiDto
             {
@@ -117,7 +118,7 @@ public class TournoiService : ITournoiService
             var tournoisResult = task.Result;
             if (tournoisResult == null)
             {
-                throw new Exception("Aucun tournoi trouvé pour cette équipe");
+                throw new NotFoundException("Aucun tournoi trouvé pour cette équipe");
             }
             return tournoisResult.Select(t => new TournoiDto
             {
@@ -150,7 +151,7 @@ public class TournoiService : ITournoiService
             var tournoisResult = task.Result;
             if (tournoisResult == null)
             {
-                throw new Exception("Aucun tournoi trouvé pour cet utilisateur");
+                throw new NotFoundException("Aucun tournoi trouvé pour cet utilisateur");
             }
             return tournoisResult.Select(t => new TournoiDto
             {
@@ -183,7 +184,7 @@ public class TournoiService : ITournoiService
             var tournoi = task.Result;
             if (tournoi == null)
             {
-                throw new Exception("Aucun tournoi trouvé pour cet id");
+                throw new NotFoundException("Aucun tournoi trouvé pour cet id");
             }
             return new TournoiDto
             {
@@ -216,7 +217,7 @@ public class TournoiService : ITournoiService
             var tournoiCreated = task.Result;
             if (tournoiCreated == null)
             {
-                throw new Exception("Erreur lors de la création du tournoi");
+                throw new ConflictException("Erreur lors de la création du tournoi");
             }
             return TournoiMapping.ToDtoCreate(tournoiCreated);
         });
@@ -229,7 +230,7 @@ public class TournoiService : ITournoiService
             var tournoiUpdated = task.Result;
             if (tournoiUpdated == null)
             {
-                throw new Exception("Erreur lors de la mise à jour du tournoi");
+                throw new ConflictException("Erreur lors de la mise à jour du tournoi");
             }
             return TournoiMapping.ToDto(tournoiUpdated);
         });
@@ -242,7 +243,7 @@ public class TournoiService : ITournoiService
             var tournoi = task.Result;
             if (tournoi == null)
             {
-                throw new Exception("Aucun tournoi trouvé pour cet id");
+                throw new NotFoundException("Aucun tournoi trouvé pour cet id");
             }
             _tournoiRepo.Delete(id);
         });
@@ -252,11 +253,11 @@ public class TournoiService : ITournoiService
         var tournoiToRegister = _tournoiRepo.GetById(tournoiId);
         if (tournoiToRegister == null)
         {
-            throw new Exception("Aucun tournoi trouvé pour cet id");
+            throw new NotFoundException("Aucun tournoi trouvé pour cet id");
         }
         if (userId == 0)
         {
-            throw new Exception("L'utilisateur doit être connecté pour s'inscrire à un tournoi");
+            throw new ConflictException("L'utilisateur doit être connecté pour s'inscrire à un tournoi");
         }
         if (equipeId == 0)
         {
@@ -275,11 +276,11 @@ public class TournoiService : ITournoiService
             var tournoi = task.Result;
             if (tournoi == null)
             {
-                throw new Exception("Aucun tournoi trouvé pour cet id");
+                throw new NotFoundException("Aucun tournoi trouvé pour cet id");
             }
             if (typeBracket != "simple" && typeBracket != "double")
             {
-                throw new Exception("Le type de bracket doit être simple ou double");
+                throw new ConflictException("Le type de bracket doit être défini.");
             }
             var bracketDto = new BracketDto { Type = typeBracket };
             _tournoiRepo.GenerateUpdateBracket(tournoiId, TournoiMapping.ToBracketEntity(bracketDto));

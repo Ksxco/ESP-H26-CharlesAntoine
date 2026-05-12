@@ -35,102 +35,53 @@ public class EquipeController : ControllerBase
     [HttpGet("getAllEquipes")]
     public async Task<ActionResult<List<EquipeDto>>> GetAllEquipes()
     {
-        try
-        {
-            var equipes = await _getAllEquipeUseCase.Execute();
-            return Ok(equipes);
-        }
-        catch (Exception ex)
-        {
-            return BadRequest(ex.Message);
-        }
+        var equipes = await _getAllEquipeUseCase.Execute();
+        return Ok(equipes);
     }
 
     [HttpGet("getEquipeById/{id}")]
     public async Task<ActionResult<EquipeDto>> GetEquipeById(int id)
     {
-        try
-        {
-            var equipe = await _getEquipeByIdUseCase.Execute(id);
-            return Ok(equipe);
-        }
-        catch (Exception ex)
-        {
-            return BadRequest(ex.Message);
-        }
+        var equipe = await _getEquipeByIdUseCase.Execute(id);
+        return Ok(equipe);
     }
 
     [HttpGet("getEquipesByTournoiId/{tournoiId}")]
     public async Task<ActionResult<EquipeDto>> GetEquipesByTournoiId(int tournoiId)
     {
-        try
-        {
-            var equipes = await _getEquipesByTournoiIdUseCase.Execute(tournoiId);
-            return Ok(equipes);
-        }
-        catch (InvalidDataException ex)
-        {
-            return BadRequest(ex.Message);
-        }
+        var equipes = await _getEquipesByTournoiIdUseCase.Execute(tournoiId);
+        return Ok(equipes);
     }
 
     [Authorize]
     [HttpGet("getEquipesByUserId/{userId}")]
     public async Task<ActionResult<EquipeDto>> GetEquipesByUserId(int userId)
     {
-        try
-        {
-            var equipes = await _getEquipesByUserIdUseCase.Execute(userId);
-            return Ok(equipes);
-        }
-        catch (InvalidDataException ex)
-        {
-            return BadRequest(ex.Message);
-        }
+        var equipes = await _getEquipesByUserIdUseCase.Execute(userId);
+        return Ok(equipes);
     }
 
     [Authorize]
     [HttpPost("create")]
     public async Task<ActionResult<CreateUpdateEquipeDto>> Create([FromBody] CreateUpdateEquipeDto createEquipeDto, [FromQuery] int userId)
     {
-        try
-        {
-            var equipe = await _createEquipeUseCase.Execute(createEquipeDto, userId);
-            return CreatedAtAction(nameof(Create), new { id = equipe.Id }, equipe);
-        }
-        catch (InvalidDataException ex)
-        {
-            return BadRequest(ex.Message);
-        }
+        var equipe = await _createEquipeUseCase.Execute(createEquipeDto, userId);
+        return CreatedAtAction(nameof(Create), new { id = equipe.Id }, equipe);
     }
 
     [Authorize]
     [HttpPut("update")]
     public async Task<ActionResult<CreateUpdateEquipeDto>> Update([FromBody] CreateUpdateEquipeDto updateEquipeDto)
     {
-        try
-        {
-            await _updateEquipeUseCase.Execute(updateEquipeDto);
-            return Ok();
-        }
-        catch (InvalidDataException ex)
-        {
-            return BadRequest(ex.Message);
-        }
+        await _updateEquipeUseCase.Execute(updateEquipeDto);
+        return Ok();
     }
 
     [Authorize]
     [HttpDelete("delete/{equipeId}")]
     public async Task<ActionResult> Delete(int equipeId)
     {
-        try
-        {
-            await _deleteEquipeUseCase.Execute(equipeId);
-            return Ok();
-        }
-        catch (InvalidDataException ex)
-        {
-            return BadRequest(ex.Message);
-        }
+        await _deleteEquipeUseCase.Execute(equipeId);
+        return Ok();
     }
 }

@@ -1,4 +1,5 @@
-﻿using ESP.Application.UseCases.Interfaces;
+﻿using ESP.Application.Exceptions.Type;
+using ESP.Application.UseCases.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
 using System;
 using System.Collections.Generic;
@@ -20,7 +21,7 @@ public class DeleteEquipeUseCase : IDeleteEquipeUseCase
         var equipe = await _equipeRepo.GetById(equipeId);
         if (equipe == null)
         {
-            throw new Exception("Aucune équipe trouvée avec l'ID spécifié.");
+            throw new NotFoundException("Aucune équipe trouvée avec l'ID spécifié.");
         }
         await _equipeRepo.Delete(equipeId);
     }

@@ -1,5 +1,6 @@
 ﻿using ESP.Application.DTOS;
 using ESP.Application.Entities;
+using ESP.Application.Exceptions.Type;
 using ESP.Application.Interfaces;
 using ESP.Application.UseCases.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
@@ -45,14 +46,14 @@ public class AuthLoginUseCase : IAuthLoginUseCase
         var existingUser = await _loginRepository.FindByEmail(email);
         if (existingUser == null)
         {
-            throw new UnauthorizedAccessException("L'utilisateur avec le courriel spécifié n'existe pas.");
+            throw new UnauthorizedException("L'utilisateur avec le courriel spécifié n'existe pas.");
         }
 
         // Vérifier le mot de passe
         var verifiedAuth = _passwordHasher.VerifyHashedPassword(existingUser, existingUser.MotDePasse, motDePasse);
         if (verifiedAuth == PasswordVerificationResult.Failed)
         {
-            throw new UnauthorizedAccessException("Email ou mot de passe incorrect.");
+            throw new UnauthorizedException("Email ou mot de passe incorrect.");
         }
 
         string accessToken = _accessTokenProvider.CreateToken(existingUser);

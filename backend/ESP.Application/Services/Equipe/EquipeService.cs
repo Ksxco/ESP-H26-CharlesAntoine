@@ -1,4 +1,5 @@
 ﻿using ESP.Application.DTOS;
+using ESP.Application.Exceptions.Type;
 using ESP.Domain.Interfaces.Repositories;
 
 namespace ESP.Application.Services.Equipe;
@@ -18,7 +19,7 @@ public class EquipeService : IEquipeService
             var equipe = task.Result;
             if (equipe == null)
             {
-                throw new Exception("Aucune équipe trouvée avec l'ID spécifié.");
+                throw new NotFoundException("Aucune équipe trouvée avec l'ID spécifié.");
             }
             return new EquipeDto
             {
@@ -39,7 +40,7 @@ public class EquipeService : IEquipeService
             var equipeList = task.Result;
             if (equipeList == null)
             {
-                throw new Exception("Aucune équipe trouvée.");
+                throw new NotFoundException("Aucune équipe trouvée.");
             }
             return equipeList.Select(equipe => new EquipeDto
             {
@@ -60,7 +61,7 @@ public class EquipeService : IEquipeService
             var equipeList = task.Result;
             if (equipeList == null)
             {
-                throw new Exception("Aucune équipe trouvée pour l'utilisateur spécifié.");
+                throw new NotFoundException("Aucune équipe trouvée pour l'utilisateur spécifié.");
             }
             return equipeList.Select(equipe => new EquipeDto
             {
@@ -81,7 +82,7 @@ public class EquipeService : IEquipeService
             var equipeList = task.Result;
             if (equipeList == null)
             {
-                throw new Exception("Aucune équipe trouvée pour le capitaine spécifié.");
+                throw new NotFoundException("Aucune équipe trouvée pour le capitaine spécifié.");
             }
             return equipeList.Select(equipe => new EquipeDto
             {
@@ -102,7 +103,7 @@ public class EquipeService : IEquipeService
             var equipeList = task.Result;
             if (equipeList == null)
             {
-                throw new Exception("Aucune équipe trouvée pour le tournoi spécifié.");
+                throw new NotFoundException("Aucune équipe trouvée pour le tournoi spécifié.");
             }
             return equipeList.Select(equipe => new EquipeDto
             {
@@ -123,7 +124,7 @@ public class EquipeService : IEquipeService
             var equipeCreated = task.Result;
             if (equipeCreated == null)
             {
-                throw new Exception("La création de l'équipe a échoué.");
+                throw new ConflictException("La création de l'équipe a échoué.");
             }
             return EquipeMapping.ToDtoCreate(equipeCreated);
         });
@@ -136,7 +137,7 @@ public class EquipeService : IEquipeService
             var equipeUpdated = task.Result;
             if (equipeUpdated == null)
             {
-                throw new Exception("La mise à jour de l'équipe a échoué.");
+                throw new ConflictException("La mise à jour de l'équipe a échoué.");
             }
             return EquipeMapping.ToDto(equipeUpdated);
         });
@@ -149,7 +150,7 @@ public class EquipeService : IEquipeService
             var equipe = task.Result;
             if (equipe == null)
             {
-                throw new Exception("Aucune équipe trouvée avec l'ID spécifié.");
+                throw new NotFoundException("Aucune équipe trouvée avec l'ID spécifié.");
             }
             _equipeRepo.Delete(id);
         });
