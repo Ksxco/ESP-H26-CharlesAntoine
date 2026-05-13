@@ -21,7 +21,7 @@ public class UpdateTournoiUseCase : IUpdateTournoiUseCase
         ValidationResult validationResult = await _validator.ValidateAsync(updateTournoiDto);
         if (!validationResult.IsValid)
         {
-            throw new ValidationException(validationResult.Errors);
+            throw new Exceptions.Type.ValidationException(validationResult.Errors.Select(e => e.ErrorMessage).ToList());
         }
         var tournoi = await _tournoiRepo.GetById(updateTournoiDto.Id);
         if (tournoi == null)

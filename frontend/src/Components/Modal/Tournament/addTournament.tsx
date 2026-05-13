@@ -8,16 +8,19 @@ import {
 import styles from "../../../Components/css/create.module.css";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { fetchAllDisciplines } from "../../apiCalls/discipline";
-import { fetchAllFormats } from "../../apiCalls/format";
-import { fetchAllDomaines } from "../../apiCalls/domaine";
+import { fetchAllDisciplines } from "../../api/discipline";
+import { fetchAllFormats } from "../../api/format";
+import { fetchAllDomaines } from "../../api/domaine";
 import type { Discipline } from "../../../Models/Discipline";
 import type { Format } from "../../../Models/Format";
 import type { Domaine } from "../../../Models/Domaine";
-import { createTournament } from "../../apiCalls/tournament";
+import { createTournament } from "../../api/tournament";
 import type { Tournament } from "../../../Models/Tournament";
+import { useNotification } from "../../context/NotificationContext";
 
-export function CreateTournamentForm() {
+export function CreateTournamentForm({ onClose } : { onClose: () => void }) {
+    const { show } = useNotification();
+
     const [disciplines, setDisciplines] = useState<Discipline[]>([]);
     const [domaines, setDomaines] = useState<Domaine[]>([]);
     const [formats, setFormats] = useState<Format[]>([]);
@@ -87,9 +90,11 @@ export function CreateTournamentForm() {
                 };
                 createTournament(tournamentData).then((result) => {
                     if (result) {
-                        window.location.reload();
+                        onClose();
                     }
-                });
+                }).catch((error) => {
+                    show(error.message, "error");
+                })
             }}>
                 {/* Titre */}
                 <div className={styles.inputGroup}>

@@ -2,14 +2,17 @@ import { TextField, Button, RadioGroup, FormControlLabel, Radio } from "@mui/mat
 import styles from "../../../Components/css/create.module.css";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { fetchAllDomaines } from "../../apiCalls/domaine";
+import { fetchAllDomaines } from "../../api/domaine";
 import type { Domaine } from "../../../Models/Domaine";
 import type { Team } from "../../../Models/Team";
-import { createTeam } from "../../apiCalls/team";
+import { createTeam } from "../../api/team";
+import { useNotification } from "../../context/NotificationContext";
 
-export function AddTeamForm() {
+export function AddTeamForm({ onClose } : { onClose: () => void }) {
     const [domaine, setDomaine] = useState("");
     const [domaines, setDomaines] = useState<Domaine[]>([]);
+
+    const { show } = useNotification();
 
     const handleDomaineChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         setDomaine((event.target as HTMLInputElement).value);
@@ -35,10 +38,10 @@ export function AddTeamForm() {
                 };
                 createTeam(teamData as Team).then((result) => {
                     if (result) {
-                        window.location.reload();
+                        onClose();
                     }
                 }).catch((error) => {
-                    throw error;
+                    show(error.message, "error");
                 });
             }}>
                 {/* Titre */}

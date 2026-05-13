@@ -39,7 +39,7 @@ public class AuthLoginUseCase : IAuthLoginUseCase
         ValidationResult validationResult = await _validator.ValidateAsync(new AuthDto { Courriel = email, MotDePasse = motDePasse });
         if (!validationResult.IsValid)
         {
-            throw new ValidationException(validationResult.Errors);
+            throw new Exceptions.Type.ValidationException(validationResult.Errors.Select(e => e.ErrorMessage).ToList());
         }
 
         // Authentifier l'utilisateur

@@ -3,14 +3,25 @@ import Text from '@mui/material/Typography';
 import { Link } from "react-router-dom";
 import { ModalComponent } from "../../../Components/Modal";
 import styles from "../../../Components/css/appbar.module.css";
-import { logout } from "../../../redux/reducers";
 import { useAppDispatch } from "../../../redux/hooks";
 import { useSelector } from "react-redux";
+import { logoutUser } from "../../../Components/api/auth";
+import { useNotification } from "../../../Components/context/NotificationContext";
 
 export function UserAppBar({open, setOpen, modalContent, openLogin}: {open: boolean, setOpen: (open: boolean) => void, modalContent: React.ReactNode, openLogin: () => void}) {
     const username = useSelector((state: any) => state.auth.user?.username);
     const isAuthenticated = useSelector((state: any) => state.auth.isAuth);
     const dispatch = useAppDispatch();
+    const { show } = useNotification();
+
+    const handleLogout = async () => {
+        try {
+            await dispatch(logoutUser());
+            show("Déconnexion effectuée", "error");
+        } catch (error: any) {
+            show(error.message, "error");
+        }
+    };
 
     return (
         <Toolbar className={styles.toolbar}>
@@ -37,7 +48,7 @@ export function UserAppBar({open, setOpen, modalContent, openLogin}: {open: bool
                     <Button
                     color="inherit"
                     onClick={() => {
-                        dispatch(logout());
+                        handleLogout();
                     }}
                     >
                         Se déconnecter

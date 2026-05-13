@@ -3,7 +3,7 @@ import { Button, Card, IconButton } from "@mui/material";
 import EditIcon from '@mui/icons-material/Edit';
 import { Layout } from "../layout";
 import styles from "../Components/css/team.module.css";
-import { fetchAllTeams, fetchTeamsByUserId } from "../Components/apiCalls/team";
+import { fetchAllTeams, fetchTeamsByUserId } from "../Components/api/team";
 import { ModalComponent } from "../Components/Modal";
 import { AddTeamForm } from "../Components/Modal/Team/addTeam";
 import type { Team } from "../Models/Team";
@@ -20,20 +20,20 @@ export function Teams() {
     const userId = useSelector((state: any) => state.user.id);
 
     const handleOpen = () => {
-        setModalContent(<AddTeamForm />);
+        setModalContent(<AddTeamForm onClose={() => setOpen(false)} />);
         setOpen(true);
     }
 
     useEffect(() => {
         if (!userId) {
             fetchAllTeams()
-                .then((data: Team[]) => {
-                    setTeams(data);
-                    setLoading(false);
-                })
-                .catch(() => {
-                    setLoading(false);
-                });
+            .then((data: Team[]) => {
+                setTeams(data);
+                setLoading(false);
+            })
+            .catch(() => {
+                setLoading(false);
+            });
         }
         else {
             fetchTeamsByUserId(userId)

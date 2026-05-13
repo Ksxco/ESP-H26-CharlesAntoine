@@ -3,7 +3,7 @@ import { Button, Card, IconButton } from "@mui/material";
 import EditIcon from '@mui/icons-material/Edit';
 import { Layout } from "../../layout";
 import styles from "../../Components/css/team.module.css";
-import { fetchAllTeams } from "../../Components/apiCalls/team";
+import { fetchAllTeams } from "../../Components/api/team";
 import { ModalComponent } from "../../Components/Modal";
 import { AddTeamForm } from "../../Components/Modal/Team/addTeam";
 import type { Team } from "../../Models/Team";
@@ -19,7 +19,7 @@ export function AdminTeams() {
     const [modalContent, setModalContent] = useState<React.ReactNode>(null);
 
     const handleOpen = () => {
-        setModalContent(<AddTeamForm />);
+        setModalContent(<AddTeamForm onClose={() => setOpen(false)} />)
         setOpen(true);
     }
 

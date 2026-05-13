@@ -59,6 +59,12 @@
   font-size: 0.9rem;
 }
 
+/* Message d'erreur */
+.error {
+  color: red;
+  font-size: 0.85rem;
+}
+
 /* Input */
 .input {
   padding: 10px;

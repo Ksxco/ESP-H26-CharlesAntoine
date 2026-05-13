@@ -1,19 +1,20 @@
 import Button from '@mui/material/Button';
 import type { User } from "../../../Models/User";
 import { Link } from 'react-router';
-import { registerUser } from '../../apiCalls/auth';
+import { registerUser } from '../../api/auth';
 import styles from '../../../Components/css/auth.module.css';
-import { Alert } from '@mui/material';
+import { useNotification } from '../../context/NotificationContext';
 
 export function RegisterForm({ openLogin } : { openLogin: () => void }) {
+    const { show } = useNotification();
     const handleRegister = (data: User) => {
         registerUser(data)
             .then(() => {
-                <Alert severity="success">Inscription réussie ! Vous pouvez maintenant vous connecter.</Alert>
+                show("Inscription complété avec succès", "success");
                 openLogin();
             })
             .catch(error => {
-                <Alert severity="error">{error.message}</Alert>
+                show(error.message, "error");
             });
     };
 

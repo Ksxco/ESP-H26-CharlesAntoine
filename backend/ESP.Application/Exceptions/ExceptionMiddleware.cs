@@ -30,7 +30,7 @@ public class ExceptionMiddleware
         }
     }
 
-    private static async Task HandleExceptionAsync(HttpContext context, Exception exception)
+    private async Task HandleExceptionAsync(HttpContext context, Exception exception)
     {
         context.Response.ContentType = "application/json";
 
@@ -41,6 +41,11 @@ public class ExceptionMiddleware
             case BadRequestException badRequestException:
                 context.Response.StatusCode = StatusCodes.Status400BadRequest;
                 response.Message = badRequestException.Message;
+                break;
+            case ValidationException validationException:
+                context.Response.StatusCode = StatusCodes.Status400BadRequest;
+                response.Message = validationException.Message;
+                response.Errors = validationException.Errors;
                 break;
             case UnauthorizedException unauthorizedException:
                 context.Response.StatusCode = StatusCodes.Status401Unauthorized;

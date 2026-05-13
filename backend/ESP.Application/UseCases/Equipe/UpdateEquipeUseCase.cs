@@ -22,7 +22,7 @@ public class UpdateEquipeUseCase : IUpdateEquipeUseCase
         ValidationResult validationResult = await _validator.ValidateAsync(updateEquipeDto);
         if (!validationResult.IsValid)
         {
-            throw new ValidationException(validationResult.Errors);
+            throw new Exceptions.Type.ValidationException(validationResult.Errors.Select(e => e.ErrorMessage).ToList());
         }
         var equipe = await _equipeRepo.GetById(updateEquipeDto.Id);
         if (equipe == null)

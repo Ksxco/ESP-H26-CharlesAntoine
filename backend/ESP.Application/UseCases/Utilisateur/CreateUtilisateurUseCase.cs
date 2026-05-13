@@ -28,7 +28,7 @@ public class CreateUtilisateurUseCase : ICreateUtilisateurUseCase
         ValidationResult validationResult = await _validator.ValidateAsync(utilisateurDto);
         if (!validationResult.IsValid)
         {
-            throw new ValidationException(validationResult.Errors);
+            throw new Exceptions.Type.ValidationException(validationResult.Errors.Select(e => e.ErrorMessage).ToList());
         }
             
         // Vérifier si le courriel existe déjà

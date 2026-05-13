@@ -12,8 +12,10 @@ import {AdminDashboard} from './views/admin/adminDashboard';
 import {AdminTournaments} from './views/admin/adminTournaments';
 import {AdminTeams} from './views/admin/adminTeams';
 import {AdminUsers} from './views/admin/adminUsers';
+
 import { login, logout } from './redux/reducers';
-import { refreshToken } from './Components/apiCalls/auth';
+import { refreshToken } from './Components/api/auth';
+import { NotificationProvider } from './Components/context/NotificationContext';
 
 
 const App: React.FC = () => {
@@ -34,30 +36,32 @@ const App: React.FC = () => {
   }, [dispatch]);
 
   return (
-    <Routes>
-      <Route path="/" element={<Home />} />
-      <Route path="tournaments">
-        <Route index element={<Tournaments />} />
-        <Route path=":id" element={<InfoTournament />} />
-      </Route>
-      <Route path="teams">
-        <Route index element={<Teams />} />
-        <Route path=":id" element={<InfoTeam />} />
-      </Route>
+    <NotificationProvider>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="tournaments">
+            <Route index element={<Tournaments />} />
+            <Route path=":id" element={<InfoTournament />} />
+        </Route>
+        <Route path="teams">
+          <Route index element={<Teams />} />
+          <Route path=":id" element={<InfoTeam />} />
+        </Route>
 
-      <Route path="user/profile">
-        <Route index element={authentifier ? <UserProfile /> : <Navigate to="/" />} />
-      </Route>
+        <Route path="user/profile">
+          <Route index element={authentifier ? <UserProfile /> : <Navigate to="/" />} />
+        </Route>
 
-      <Route path="admin">
-        <Route index element={authentifier && isAdmin ? <AdminDashboard /> : <Navigate to="/" />} />
-        <Route path="tournaments" element={authentifier && isAdmin ? <AdminTournaments /> : <Navigate to="/" />} />
-        <Route path="teams" element={authentifier && isAdmin ? <AdminTeams /> : <Navigate to="/" />} />
-        <Route path="users" element={authentifier && isAdmin ? <AdminUsers /> : <Navigate to="/" />} />
-      </Route>
+        <Route path="admin">
+          <Route index element={authentifier && isAdmin ? <AdminDashboard /> : <Navigate to="/" />} />
+          <Route path="tournaments" element={authentifier && isAdmin ? <AdminTournaments /> : <Navigate to="/" />} />
+          <Route path="teams" element={authentifier && isAdmin ? <AdminTeams /> : <Navigate to="/" />} />
+          <Route path="users" element={authentifier && isAdmin ? <AdminUsers /> : <Navigate to="/" />} />
+        </Route>
 
-      <Route path="*" element={<>404</>} />
-    </Routes>
+        <Route path="*" element={<>404</>} />
+      </Routes>
+    </NotificationProvider>
   );
 }
 
