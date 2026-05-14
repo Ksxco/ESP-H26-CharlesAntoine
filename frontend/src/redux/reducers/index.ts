@@ -17,7 +17,7 @@ const authentificationSlice = createSlice({
         const decoded: any = jwtDecode(token);
         state.accessToken = token;
         state.user = {
-          id: decoded.id,
+          id: Number(decoded.id),
           username: decoded.username,
           role: decoded.role
         }

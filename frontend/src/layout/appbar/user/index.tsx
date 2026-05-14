@@ -16,8 +16,8 @@ export function UserAppBar({open, setOpen, modalContent, openLogin}: {open: bool
 
     const handleLogout = async () => {
         try {
-            await dispatch(logoutUser());
-            show("Déconnexion effectuée", "error");
+            await dispatch(logoutUser());~
+            show("Déconnexion effectuée avec succès", "success");
         } catch (error: any) {
             show(error.message, "error");
         }

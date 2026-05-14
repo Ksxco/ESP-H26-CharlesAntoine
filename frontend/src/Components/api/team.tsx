@@ -1,4 +1,3 @@
-import { useSelector } from "react-redux";
 import type { Team } from "../../Models/Team";
 import type { ApiError } from "../../Models/ApiError";
 
@@ -18,12 +17,12 @@ async function fetchAllTeams() {
     return result;
 }
 
-async function fetchTeamsByUserId(userId: number) {
+async function fetchTeamsByUserId(userId: number, token: string) {
     const response = await fetch(`${API_URL}/Equipe/getEquipesByUserId/${userId}`, {
         method: "GET",
         headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${useSelector((state: any) => state.auth.accessToken)}`
+            "Authorization": `Bearer ${token}`
         },
     });
     const result = await response.json();
@@ -48,7 +47,7 @@ async function fetchTeamById(teamId: number) {
 }
 
 async function fetchTeamsByTournamentId(tournamentId: number) {
-    const response = await fetch(`${API_URL}/Equipe/getEquipesByTournamentId/${tournamentId}`, {
+    const response = await fetch(`${API_URL}/Equipe/getEquipesByTournoiId/${tournamentId}`, {
         method: "GET",
         headers: {
             "Content-Type": "application/json"
@@ -61,12 +60,12 @@ async function fetchTeamsByTournamentId(tournamentId: number) {
     return result;
 }
 
-async function createTeam(teamData: Team) {
-    const response = await fetch(`${API_URL}/Equipe/create?userId=${useSelector((state: any) => state.auth.user.id)}`, {
+async function createTeam(teamData: Team, userId: number, token: string) {
+    const response = await fetch(`${API_URL}/Equipe/create?userId=${userId}`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${useSelector((state: any) => state.auth.accessToken)}`,
+            "Authorization": `Bearer ${token}`,
         },
         body: JSON.stringify(teamData),
     });
@@ -77,12 +76,12 @@ async function createTeam(teamData: Team) {
     return result;
 }
 
-async function updateTeam(teamId: number, teamData: Team) {
-    const response = await fetch(`${API_URL}/Equipe/update/${teamId}?userId=${useSelector((state: any) => state.auth.user.id)}`, {
+async function updateTeam(teamId: number, teamData: Team, userId: number, token: string) {
+    const response = await fetch(`${API_URL}/Equipe/update/${teamId}?userId=${userId}`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${useSelector((state: any) => state.auth.accessToken)}`,
+            "Authorization": `Bearer ${token}`,
         },
         body: JSON.stringify(teamData),
     });
@@ -93,12 +92,12 @@ async function updateTeam(teamId: number, teamData: Team) {
     return result;
 }
 
-async function deleteTeam(teamId: number) {
-    const response = await fetch(`${API_URL}/Equipe/delete/${teamId}?userId=${useSelector((state: any) => state.auth.user.id)}`, {
+async function deleteTeam(teamId: number, userId: number, token: string) {
+    const response = await fetch(`${API_URL}/Equipe/delete/${teamId}?userId=${userId}`, {
         method: "DELETE",
         headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${useSelector((state: any) => state.auth.accessToken)}`,
+            "Authorization": `Bearer ${token}`,
         },
     });
     const result = await response.json();

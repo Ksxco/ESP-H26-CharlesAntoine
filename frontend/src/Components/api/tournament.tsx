@@ -1,4 +1,3 @@
-import { useSelector } from "react-redux";
 import type { Tournament } from "../../Models/Tournament";
 import type { ApiError } from "../../Models/ApiError";
 
@@ -32,12 +31,12 @@ async function fetchTournamentById(id: number) {
     return result;
 }
 
-async function createTournament(tournamentData: Tournament) {
+async function createTournament(tournamentData: Tournament, token: string) {
     const response = await fetch(`${API_URL}/Tournoi/add`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${useSelector((state: any) => state.auth.accessToken)}`,
+            "Authorization": `Bearer ${token}`,
         },
         body: JSON.stringify(tournamentData),
     });
@@ -48,12 +47,12 @@ async function createTournament(tournamentData: Tournament) {
     return result;
 }
 
-async function updateTournament(tournamentId: number, tournamentData: Tournament) {
+async function updateTournament(tournamentId: number, tournamentData: Tournament, token: string) {
     const response = await fetch(`${API_URL}/Tournoi/update/${tournamentId}`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${useSelector((state: any) => state.auth.accessToken)}`,
+            "Authorization": `Bearer ${token}`,
         },
         body: JSON.stringify(tournamentData),
     });
@@ -64,12 +63,12 @@ async function updateTournament(tournamentId: number, tournamentData: Tournament
     return result;
 }
 
-async function deleteTournament(tournamentId: number) {
+async function deleteTournament(tournamentId: number, token: string) {
     const response = await fetch(`${API_URL}/Tournoi/delete/${tournamentId}`, {
         method: "DELETE",
         headers: {
             "Content-Type": "application/json",
-            "Authorization": `Bearer ${useSelector((state: any) => state.auth.accessToken)}`,
+            "Authorization": `Bearer ${token}`,
         },
     });
     const result = await response.json();
@@ -79,11 +78,11 @@ async function deleteTournament(tournamentId: number) {
     return result;
 }
 
-async function registerTournament(tournamentId: number, userId: number, teamId: number) {
+async function registerTournament(tournamentId: number, userId: number, teamId: number, token: string) {
     const response = await fetch(`${API_URL}/Tournoi/registerTournament?tournoiId=${tournamentId}&userId=${userId}&equipeId=${teamId}`, {
         method: "POST",
         headers: {
-            "Authorization": `Bearer ${useSelector((state: any) => state.auth.accessToken)}`,
+            "Authorization": `Bearer ${token}`,
         },
     });
     const responseText = await response.text();
@@ -94,11 +93,11 @@ async function registerTournament(tournamentId: number, userId: number, teamId: 
     return result;
 }
 
-async function generateBracket(tournamentId: number, tournamentType: string) {
+async function generateBracket(tournamentId: number, tournamentType: string, token: string) {
     const response = await fetch(`${API_URL}/Tournoi/generateBracket?tournoiId=${tournamentId}&typeBracket=${tournamentType}`, {
         method: "POST",
         headers: {
-            "Authorization": `Bearer ${useSelector((state: any) => state.auth.accessToken)}`,
+            "Authorization": `Bearer ${token}`,
         },
     });
     const responseText = await response.text();
