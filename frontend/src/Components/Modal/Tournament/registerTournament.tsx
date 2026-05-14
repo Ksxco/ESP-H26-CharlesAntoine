@@ -9,14 +9,15 @@ import { useSelector } from "react-redux";
 import { useNotification } from "../../context/NotificationContext";
 
 export function RegisterTournament({tournament}: {tournament: Tournament}) {
+    const token = useSelector((state: any) => state.auth.accessToken);
+    const userId = useSelector((state: any) => state.auth.user?.id);
     const { show } = useNotification();
     const [team, setTeam] = useState<Team[]>([]);
     const [listRegistration, setListRegistration] = useState<string[]>([]);
     const [selectedTeam, setSelectedTeam] = useState<number | null>(null);
-    const userId = useSelector((state: any) => state.user.id);
 
     const handleInscription = () => {
-        registerTournament(tournament ? tournament.id : 0, userId, team ? (selectedTeam ? selectedTeam : 0) : 0)
+        registerTournament(tournament ? tournament.id : 0, userId, team ? (selectedTeam ? selectedTeam : 0) : 0, token)
         .then((result) => {
             if (result) {
                 window.location.reload();
@@ -28,7 +29,7 @@ export function RegisterTournament({tournament}: {tournament: Tournament}) {
     }
 
     useEffect(() => { 
-        fetchTeamsByUserId(userId).then((data: Team[]) => {
+        fetchTeamsByUserId(userId, token).then((data: Team[]) => {
             if (data.length > 0) {
                 setTeam(data);
             }

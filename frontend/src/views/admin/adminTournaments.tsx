@@ -21,7 +21,7 @@ export function AdminTournaments() {
 
 
     const handleOpen = () => {
-        setModalContent(<CreateTournamentForm />);
+        setModalContent(<CreateTournamentForm onClose={() => setOpen(false)} />);
         setOpen(true);
     }
 

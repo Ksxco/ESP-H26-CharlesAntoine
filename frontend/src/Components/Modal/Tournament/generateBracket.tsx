@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import { useParams } from "react-router";
 import { Button } from "@mui/material";
 import styles from "../../../Components/css/bracket.module.css";
@@ -9,6 +10,7 @@ import { useNotification } from "../../context/NotificationContext";
 
 export function GenerateBracket({ setOpen }: { setOpen: (open: boolean) => void }) {
     const id = useParams();
+    const token = useSelector((state: any) => state.auth.accessToken);
     const { show } = useNotification();
     const [tournament, setTournament] = useState<Tournament | null>(null);
     const [selectedType, setSelectedType] = useState<string>("");
@@ -29,7 +31,7 @@ export function GenerateBracket({ setOpen }: { setOpen: (open: boolean) => void 
     }, [id]);
 
     const handleGenerate = async () => {
-        const bracket = await generateBracket(parseInt(id.id!), selectedType);
+        const bracket = await generateBracket(parseInt(id.id!), selectedType, token);
         const updatedTournament = await fetchTournamentById(parseInt(id.id!));
         setTournament({...updatedTournament, bracket: bracket});
         setOpen(false);
