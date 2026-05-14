@@ -19,6 +19,7 @@ import type { Tournament } from "../../../Models/Tournament";
 import { useNotification } from "../../context/NotificationContext";
 
 export function CreateTournamentForm({ onClose } : { onClose: () => void }) {
+    const token = useSelector((state: any) => state.auth.accessToken);
     const { show } = useNotification();
 
     const [disciplines, setDisciplines] = useState<Discipline[]>([]);
@@ -88,7 +89,7 @@ export function CreateTournamentForm({ onClose } : { onClose: () => void }) {
                     isBracketGenerated: false,
                     listeEquipes: []
                 };
-                createTournament(tournamentData).then((result) => {
+                createTournament(tournamentData, token).then((result) => {
                     if (result) {
                         onClose();
                     }

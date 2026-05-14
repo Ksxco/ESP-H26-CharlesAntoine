@@ -12,6 +12,8 @@ export function AddTeamForm({ onClose } : { onClose: () => void }) {
     const [domaine, setDomaine] = useState("");
     const [domaines, setDomaines] = useState<Domaine[]>([]);
 
+    const token = useSelector((state: any) => state.auth.accessToken);
+    const userId = useSelector((state: any) => state.auth.user?.id);
     const { show } = useNotification();
 
     const handleDomaineChange = (event: React.ChangeEvent<HTMLInputElement>) => {
@@ -36,7 +38,7 @@ export function AddTeamForm({ onClose } : { onClose: () => void }) {
                     capitaineId: useSelector((state: any) => state.user.id),
                     domaineId: formData.get("domaine") ? parseInt(formData.get("domaine") as string) : 0
                 };
-                createTeam(teamData as Team).then((result) => {
+                createTeam(teamData as Team, userId, token).then((result) => {
                     if (result) {
                         onClose();
                     }
