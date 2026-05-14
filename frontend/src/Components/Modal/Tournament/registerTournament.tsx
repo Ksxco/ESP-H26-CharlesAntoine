@@ -1,13 +1,15 @@
 import { useEffect, useState } from "react";
-import { fetchTeamsByTournamentId, fetchTeamsByUserId } from "../../apiCalls/team";
-import { registerTournament } from "../../apiCalls/tournament";
+import { fetchTeamsByTournamentId, fetchTeamsByUserId } from "../../api/team";
+import { registerTournament } from "../../api/tournament";
 import styles from "../../../Components/css/registerTournament.module.css";
 import type { Tournament } from "../../../Models/Tournament";
 import type { Team } from "../../../Models/Team";
 import { Button } from "@mui/material";
 import { useSelector } from "react-redux";
+import { useNotification } from "../../context/NotificationContext";
 
 export function RegisterTournament({tournament}: {tournament: Tournament}) {
+    const { show } = useNotification();
     const [team, setTeam] = useState<Team[]>([]);
     const [listRegistration, setListRegistration] = useState<string[]>([]);
     const [selectedTeam, setSelectedTeam] = useState<number | null>(null);
@@ -21,11 +23,11 @@ export function RegisterTournament({tournament}: {tournament: Tournament}) {
             }
         })
         .catch((error) => {
-            console.error(error instanceof Error ? error.message : "Erreur lors de l'inscription au tournoi. Veuillez réessayer.");
+            show(error.message, "error");
         });
     }
 
-    useEffect(() => {
+    useEffect(() => { 
         fetchTeamsByUserId(userId).then((data: Team[]) => {
             if (data.length > 0) {
                 setTeam(data);

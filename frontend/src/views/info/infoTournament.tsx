@@ -6,16 +6,16 @@ import styles from "../../Components/css/tournament.module.css";
 
 import type { Tournament } from "../../Models/Tournament";
 
-import { fetchDisciplineById } from "../../Components/apiCalls/discipline";
-import { fetchDomaineById } from "../../Components/apiCalls/domaine";
-import { fetchEtatById } from "../../Components/apiCalls/etat";
-import { fetchFormatById } from "../../Components/apiCalls/format";
-import { fetchTournamentById } from "../../Components/apiCalls/tournament";
+import { fetchDisciplineById } from "../../Components/api/discipline";
+import { fetchDomaineById } from "../../Components/api/domaine";
+import { fetchEtatById } from "../../Components/api/etat";
+import { fetchFormatById } from "../../Components/api/format";
+import { fetchTournamentById } from "../../Components/api/tournament";
 
 import { ModalComponent } from "../../Components/Modal";
 import { RegisterTournament } from "../../Components/Modal/Tournament/registerTournament";
 import { Layout } from "../../layout";
-import { fetchTeamsByTournamentId } from "../../Components/apiCalls/team";
+import { fetchTeamsByTournamentId } from "../../Components/api/team";
 import { GenerateBracket } from "../../Components/Modal/Tournament/generateBracket";
 import BracketView from "../bracket";
 import { mapBracket } from "../../Components/mapper/bracketMapper";
@@ -29,7 +29,7 @@ export function InfoTournament() {
     const [etat, setEtat] = useState<string>("");
     const [format, setFormat] = useState<string>("");
     const [listRegistration, setListRegistration] = useState<string[]>([]);
-    const user = useSelector((state: any) => state.user);
+    const user = useSelector((state: any) => state.auth.user);
 
     const [modalContent, setModalContent] = useState<React.ReactNode>(null);
     const [open, setOpen] = useState(false);
@@ -55,36 +55,31 @@ export function InfoTournament() {
                 throw new Error("ID du tournoi manquant dans l'URL.");
             }
 
-            try {
-                const tournamentData = await fetchTournamentById(parseInt(id.id));
-                const [
-                    disciplineData,
-                    domaineData,
-                    etatData,
-                    formatData,
-                    teamsData
-                ] = await Promise.all([
-                    fetchDisciplineById(tournamentData.disciplineId),
-                    fetchDomaineById(tournamentData.domaineId),
-                    fetchEtatById(tournamentData.etatId),
-                    fetchFormatById(tournamentData.formatId),
-                    fetchTeamsByTournamentId(tournamentData.id)
-                ]);
+            const tournamentData = await fetchTournamentById(parseInt(id.id));
+            const [
+                disciplineData,
+                domaineData,
+                etatData,
+                formatData,
+                teamsData
+            ] = await Promise.all([
+                fetchDisciplineById(tournamentData.disciplineId),
+                fetchDomaineById(tournamentData.domaineId),
+                fetchEtatById(tournamentData.etatId),
+                fetchFormatById(tournamentData.formatId),
+                fetchTeamsByTournamentId(tournamentData.id)
+            ]);
 
-                const mappedBracket = tournamentData.bracket ? mapBracket(tournamentData.bracket) : null;
+            const mappedBracket = tournamentData.bracket ? mapBracket(tournamentData.bracket) : null;
 
-                setTournament({ ...tournamentData, bracket: mappedBracket });
-                setDiscipline(disciplineData?.discipline ?? "Discipline inconnue");
-                setDomaine(domaineData?.domaine ?? "Domaine inconnu");
-                setEtat(etatData?.etat ?? "État inconnu");
-                setFormat(formatData?.format ?? "Format inconnu");
+            setTournament({ ...tournamentData, bracket: mappedBracket });
+            setDiscipline(disciplineData?.discipline ?? "Discipline inconnue");
+            setDomaine(domaineData?.domaine ?? "Domaine inconnu");
+            setEtat(etatData?.etat ?? "État inconnu");
+            setFormat(formatData?.format ?? "Format inconnu");
 
-                if (teamsData?.length > 0) {
-                    setListRegistration(teamsData.map((t: { nomEquipe: any; }) => t.nomEquipe));
-                }
-
-            } catch (error) {
-                console.error("Erreur :", error);
+            if (teamsData?.length > 0) {
+                setListRegistration(teamsData.map((t: { nomEquipe: any; }) => t.nomEquipe));
             }
         };
 
@@ -120,12 +115,12 @@ export function InfoTournament() {
                                         S'inscrire au tournoi
                                     </Button> 
                                     :
-                                    user.role === "admin" ?
+                                    user?.role === "admin" ?
                                         <p className={styles.error}>Compte administrateur détecté. Veuillez créer un compte utilisateur pour vous inscrire à ce tournoi.</p> 
                                         : 
                                         <p className={styles.error}>Les inscriptions ne sont pas encore ouvertes pour ce tournoi.</p>
                                 }
-                                {(!user.id) && <p className={styles.error}>Veuillez vous connecter pour vous inscrire à ce tournoi.</p>}
+                                {(!user?.id) && <p className={styles.error}>Veuillez vous connecter pour vous inscrire à ce tournoi.</p>}
                             </div>
                             <div className={styles.listRegistration}>
                                 <h2 className={styles.subtitle}>Inscriptions</h2>

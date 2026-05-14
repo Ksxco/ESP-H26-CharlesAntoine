@@ -18,29 +18,14 @@ public class DomaineController : ControllerBase
     [HttpGet("getAllDomaines")]
     public async Task<ActionResult> GetAllDomaines()
     {
-        try
-        {
-            var domaines = await _getAllDomainesUseCase.Execute();
-            return Ok(domaines);
-        }
-        catch (InvalidDataException ex)
-        {
-            return BadRequest(ex.Message);
-        }
+        var domaines = await _getAllDomainesUseCase.Execute();
+        return Ok(domaines);
     }
 
     [HttpGet("getDomaineById/{id}")]
     public async Task<ActionResult> GetDomaineById(int id)
     {
-        try
-        {
-            var domaine = await _getDomaineByIdUseCase.Execute(id);
-            return Ok(domaine);
-
-        }
-        catch (InvalidDataException ex)
-        {
-            return BadRequest(ex.Message);
-        }
+        var domaine = await _getDomaineByIdUseCase.Execute(id);
+        return Ok(domaine);
     }
 }

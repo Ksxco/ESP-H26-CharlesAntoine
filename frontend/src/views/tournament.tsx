@@ -4,7 +4,7 @@ import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import { Layout } from "../layout";
 import styles from "../Components/css/tournament.module.css";
 import { CreateTournamentForm } from "../Components/Modal/Tournament/addTournament";
-import { fetchAllTournaments } from "../Components/apiCalls/tournament";
+import { fetchAllTournaments } from "../Components/api/tournament";
 import { ModalComponent } from "../Components/Modal";
 import type { Tournament } from "../Models/Tournament";
 import { MoreVert } from "@mui/icons-material";
@@ -21,7 +21,7 @@ export function Tournaments() {
 
 
     const handleOpen = () => {
-        setModalContent(<CreateTournamentForm />);
+        setModalContent(<CreateTournamentForm onClose={() => setOpen(false)} />);
         setOpen(true);
     }
 

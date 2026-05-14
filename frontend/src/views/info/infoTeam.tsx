@@ -1,9 +1,10 @@
 import { useParams } from "react-router"
 import { useEffect, useState } from "react";
 import styles from "../../Components/css/team.module.css";
-import { fetchTeamById } from "../../Components/apiCalls/team";
+import { fetchTeamById } from "../../Components/api/team";
 import type { Team } from "../../Models/Team";
 import { Layout } from "../../layout";
+import { Alert } from "@mui/material";
 
 export function InfoTeam() {
     const id = useParams();
@@ -16,7 +17,7 @@ export function InfoTeam() {
                     setTeam(data);
                 })
                 .catch((error) => {
-                    console.error("Erreur lors de la récupération de l'équipe :", error);
+                    <Alert severity="error">{error.message}</Alert>
                 });
         }
         else {

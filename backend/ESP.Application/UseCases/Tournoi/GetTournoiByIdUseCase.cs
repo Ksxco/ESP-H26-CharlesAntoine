@@ -1,4 +1,5 @@
 ﻿using ESP.Application.DTOS;
+using ESP.Application.Exceptions.Type;
 using ESP.Application.UseCases.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
 
@@ -18,7 +19,7 @@ public class GetTournoiByIdUseCase : IGetTournoiByIdUseCase
         var tournoi = await _tournoiRepo.GetById(id);
         if (tournoi == null)
         {
-            throw new Exception("Tournoi non trouvé");
+            throw new NotFoundException("Tournoi non trouvé");
         }
         return new TournoiDto
         {

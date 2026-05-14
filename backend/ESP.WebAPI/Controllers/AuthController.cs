@@ -1,8 +1,8 @@
 ﻿using ESP.Application.DTOS;
+using ESP.Application.Exceptions.Type;
 using ESP.Application.UseCases.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.RateLimiting;
-using System.Threading.Tasks;
 
 [ApiController]
 [Route("api/[controller]")]
@@ -25,23 +25,16 @@ public class AuthController : ControllerBase
     [EnableRateLimiting("loginLimiter")]
     public async Task<ActionResult<AuthDto>> Login([FromBody] AuthDto authDto)
     {
-        try
+        var result = await _authLoginUseCase.Execute(authDto.Courriel, authDto.MotDePasse);
+        Response.Cookies.Append("refreshToken", result.RefreshToken, new CookieOptions
         {
-            var result = await _authLoginUseCase.Execute(authDto.Courriel, authDto.MotDePasse);
-            Response.Cookies.Append("refreshToken", result.RefreshToken, new CookieOptions
-            {
-                HttpOnly = true,
-                Secure = true,
-                SameSite = SameSiteMode.Strict,
-                Expires = DateTimeOffset.UtcNow.AddDays(1),
-                IsEssential = true
-            });
-            return Ok(new { accessToken = result.AccessToken });
-        }
-        catch (UnauthorizedAccessException ex)
-        {
-            return Unauthorized(ex.Message);
-        }
+            HttpOnly = true,
+            Secure = true,
+            SameSite = SameSiteMode.Strict,
+            Expires = DateTimeOffset.UtcNow.AddDays(1),
+            IsEssential = true
+        });
+        return Ok(new { accessToken = result.AccessToken });
     }
 
     [HttpPost("refresh")]
@@ -50,26 +43,19 @@ public class AuthController : ControllerBase
         var refreshToken = Request.Cookies["refreshToken"];
         if (string.IsNullOrEmpty(refreshToken))
         {
-            return BadRequest("Le refreshToken est manquant.");
+            throw new NotFoundException("Le refresh token est manquant.");
         }
 
-        try
+        var result = await _authRefreshUseCase.Execute(refreshToken);
+        Response.Cookies.Append("refreshToken", result.RefreshToken, new CookieOptions
         {
-            var result = await _authRefreshUseCase.Execute(refreshToken);
-            Response.Cookies.Append("refreshToken", result.RefreshToken, new CookieOptions
-            {
-                HttpOnly = true,
-                Secure = true,
-                SameSite = SameSiteMode.Strict,
-                Expires = DateTimeOffset.UtcNow.AddDays(1),
-                IsEssential = true
-            });
-            return Ok(new { accessToken = result.AccessToken });
-        }
-        catch (UnauthorizedAccessException ex)
-        {
-            return Unauthorized(ex.Message);
-        }
+            HttpOnly = true,
+            Secure = true,
+            SameSite = SameSiteMode.Strict,
+            Expires = DateTimeOffset.UtcNow.AddDays(1),
+            IsEssential = true
+        });
+        return Ok(new { accessToken = result.AccessToken });
     }
 
     [HttpPost("logout")]
@@ -78,25 +64,18 @@ public class AuthController : ControllerBase
         var refreshToken = Request.Cookies["refreshToken"];
         if (string.IsNullOrEmpty(refreshToken))
         {
-            return BadRequest("Le refreshToken est manquant.");
+            throw new NotFoundException("Le refresh token est manquant.");
         }
 
-        try
+        await _authLogoutUseCase.Execute(refreshToken);
+        Response.Cookies.Delete("refreshToken", new CookieOptions
         {
-            await _authLogoutUseCase.Execute(refreshToken);
-            Response.Cookies.Delete("refreshToken", new CookieOptions
-            {
-                HttpOnly = true,
-                Secure = true,
-                SameSite = SameSiteMode.Strict,
-                Expires = DateTimeOffset.UtcNow.AddDays(-1),
-                IsEssential = true
-            });
-            return Ok();
-        }
-        catch (Exception ex)
-        {
-            return BadRequest(ex.Message);
-        }
+            HttpOnly = true,
+            Secure = true,
+            SameSite = SameSiteMode.Strict,
+            Expires = DateTimeOffset.UtcNow.AddDays(-1),
+            IsEssential = true
+        });
+        return Ok();
     }
 }

@@ -1,4 +1,5 @@
 ﻿using ESP.Application.DTOS;
+using ESP.Application.Exceptions.Type;
 using ESP.Application.UseCases.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
 
@@ -16,7 +17,7 @@ public class GetEquipeByIdUseCase : IGetEquipeByIdUseCase
         var equipe = await _equipeRepo.GetById(id);
         if (equipe == null)
         {
-            throw new Exception("Equipe non trouvée");
+            throw new NotFoundException("Equipe non trouvée");
         }
         return new EquipeDto
         {

@@ -15,14 +15,7 @@ public class UtilisateurController : ControllerBase
     [HttpPost("add")]
     public async Task<ActionResult<CreateUtilisateurDto>> Add([FromBody] CreateUtilisateurDto utilisateurDto)
     {
-        try
-        {
-            var createdUser = await _addUseCase.Execute(utilisateurDto);
-            return CreatedAtAction(nameof(Add), new { courriel = createdUser.Courriel }, createdUser);
-        }
-        catch (TaskCanceledException ex)
-        {
-            return Conflict(ex.Message);
-        }
+        var createdUser = await _addUseCase.Execute(utilisateurDto);
+        return CreatedAtAction(nameof(Add), new { courriel = createdUser.Courriel }, createdUser);
     }
 }

@@ -13,7 +13,7 @@ export default function AppBarCustom() {
   const isAdmin = useSelector((state: any) => state.auth.user?.role === 'Admin');
 
   const openLogin = () => {
-    setModalContent(<LoginForm openRegister={openRegister} />);
+    setModalContent(<LoginForm openRegister={openRegister} onClose={() => setOpen(false)} />);
     setOpen(true);
   };
 

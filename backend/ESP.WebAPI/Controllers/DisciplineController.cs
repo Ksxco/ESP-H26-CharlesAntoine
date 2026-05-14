@@ -18,28 +18,14 @@ public class DisciplineController : ControllerBase
     [HttpGet("getAllDisciplines")]
     public async Task<ActionResult> GetAllDisciplines()
     {
-        try
-        {
-            var disciplines = await _getAllDisciplinesUseCase.Execute();
-            return Ok(disciplines);
-        }
-        catch (InvalidDataException ex)
-        {
-            return BadRequest(ex.Message);
-        }
+        var disciplines = await _getAllDisciplinesUseCase.Execute();
+        return Ok(disciplines);
     }
 
     [HttpGet("getDisciplineById/{id}")]
     public async Task<ActionResult> GetDisciplineById(int id)
     {
-        try
-        {
-            var discipline = await _getDisciplineByIdUseCase.Execute(id);
-            return Ok(discipline);
-        }
-        catch (InvalidDataException ex)
-        {
-            return BadRequest(ex.Message);
-        }
+        var discipline = await _getDisciplineByIdUseCase.Execute(id);
+        return Ok(discipline);
     }
 }

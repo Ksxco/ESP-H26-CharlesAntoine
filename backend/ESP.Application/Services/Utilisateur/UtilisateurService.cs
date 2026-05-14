@@ -1,6 +1,6 @@
 ﻿using ESP.Application.DTOS;
+using ESP.Application.Exceptions.Type;
 using ESP.Domain.Interfaces.Repositories;
-using System.Security.Authentication;
 
 namespace ESP.Application.Services.Utilisateur;
 
@@ -18,7 +18,7 @@ public class UtilisateurService : IUtilisateurService
         {
             return UtilisateurMapping.ToDto(user);
         }
-        throw new AuthenticationException("Utilisateur non trouvé.");
+        throw new NotFoundException("Utilisateur non trouvé.");
     }
 
     public async Task<UtilisateurDto> Add(UtilisateurDto utilisateurDto)
@@ -26,7 +26,7 @@ public class UtilisateurService : IUtilisateurService
         var existingUser = await _utilisateurRepo.FindByEmail(utilisateurDto.Courriel);
         if (existingUser != null)
         {
-            throw new TaskCanceledException("Un utilisateur avec cet email existe déjà.");
+            throw new ConflictException("Un utilisateur avec cet email existe déjà.");
         }
         var newUser = UtilisateurMapping.ToEntity(utilisateurDto);
         var createdUser = await _utilisateurRepo.Add(newUser);
