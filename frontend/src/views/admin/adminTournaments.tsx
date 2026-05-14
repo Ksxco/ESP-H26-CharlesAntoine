@@ -4,24 +4,30 @@ import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import { Layout } from "../../layout";
 import styles from "../../Components/css/tournament.module.css";
 import { CreateTournamentForm } from "../../Components/Modal/Tournament/addTournament";
-import { fetchAllTournaments } from "../../Components/api/tournament";
+import { UpdateTournamentForm } from "../../Components/Modal/Tournament/editTournament";
+import { fetchAllTournaments, fetchTournamentById } from "../../Components/api/tournament";
 import { ModalComponent } from "../../Components/Modal";
 import type { Tournament } from "../../Models/Tournament";
 import { Edit } from "@mui/icons-material";
-import { Outlet, useNavigate } from "react-router";
+import { Outlet } from "react-router";
 
 export function AdminTournaments() {
     const [tab, setTab] = useState(0);
     const [loading, setLoading] = useState(true);
     const [open, setOpen] = useState(false);
-    const navigate = useNavigate();
     const [modalContent, setModalContent] = useState<React.ReactNode>(null);
 
     const [tournaments, setTournaments] = useState<Tournament[]>([]);
 
 
-    const handleOpen = () => {
+    const handleOpenCreate = () => {
         setModalContent(<CreateTournamentForm onClose={() => setOpen(false)} />);
+        setOpen(true);
+    }
+
+    async function handleOpenUpdate(id: number) {
+        const tournamentData = await fetchTournamentById(id);
+        setModalContent(<UpdateTournamentForm tournament={tournamentData} onClose={() => setOpen(false)} />);
         setOpen(true);
     }
 
@@ -41,7 +47,7 @@ export function AdminTournaments() {
             <div className={styles.container}>
                 <div className={styles.header}>
                     <h1 className={styles.title}>GESTION DES TOURNOIS</h1>
-                    <Button variant="contained" color="primary" className={styles.createBtn} onClick={handleOpen}>
+                    <Button variant="contained" color="primary" className={styles.createBtn} onClick={handleOpenCreate}>
                         Créer un tournoi
                     </Button>
                 </div>
@@ -80,7 +86,7 @@ export function AdminTournaments() {
                             {t.nom} - {t.description || "Pas de description"}
                         </span>
                         <div>
-                            <IconButton onClick={() => navigate(`/tournaments/${t.id}`)}>
+                            <IconButton onClick={() => handleOpenUpdate(t.id)}>
                                 <Edit />
                             </IconButton>
                         </div>

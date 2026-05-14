@@ -13,6 +13,7 @@ import { fetchFormatById } from "../../Components/api/format";
 import { fetchTournamentById } from "../../Components/api/tournament";
 
 import { ModalComponent } from "../../Components/Modal";
+import { UpdateTournamentForm } from "../../Components/Modal/Tournament/editTournament";
 import { RegisterTournament } from "../../Components/Modal/Tournament/registerTournament";
 import { Layout } from "../../layout";
 import { fetchTeamsByTournamentId } from "../../Components/api/team";
@@ -34,6 +35,12 @@ export function InfoTournament() {
     const [modalContent, setModalContent] = useState<React.ReactNode>(null);
     const [open, setOpen] = useState(false);
     const [isVisible, setIsVisible] = useState(false);
+
+    async function handleOpenUpdate(id: number) {
+        const tournamentData = await fetchTournamentById(id);
+        setModalContent(<UpdateTournamentForm tournament={tournamentData} onClose={() => setOpen(false)} />);
+        setOpen(true);
+    }
 
     const handleOpenRegister = () => {
         if (tournament) {
