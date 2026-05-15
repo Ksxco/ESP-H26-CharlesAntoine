@@ -20,7 +20,16 @@ import { useNotification } from "../../context/NotificationContext";
 
 export function UpdateTournamentForm({ tournament, onClose } : { tournament: Tournament, onClose: () => void }) {
     const token = useSelector((state: any) => state.auth.accessToken);
+    const userId = useSelector((state: any) => state.auth.user?.id);
     const { show } = useNotification();
+
+    const [formData, setFormData] = useState({
+        nom: tournament.nom,
+        cashPrize: tournament.cashPrize,
+        description: tournament.description ?? "",
+        disciplineId: tournament.disciplineId,
+        formatId: tournament.formatId,
+    });
 
     const [disciplines, setDisciplines] = useState<Discipline[]>([]);
     const [domaines, setDomaines] = useState<Domaine[]>([]);
@@ -56,6 +65,20 @@ export function UpdateTournamentForm({ tournament, onClose } : { tournament: Tou
         setSelectedDomaine(parseInt(event.target.value));
     };
 
+    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+        const { name, value } = e.target;
+
+        setFormData((prev) => ({
+            ...prev,
+            [name]:
+                name === "cashPrize" ||
+                name === "disciplineId" ||
+                name === "formatId"
+                    ? Number(value)
+                    : value,
+        }));
+    };
+
     useEffect(() => {
         fetchAllDisciplines().then((data: Discipline[]) => { setDisciplines(data); });
         fetchAllDomaines().then((data: Domaine[]) => { setDomaines(data); });
@@ -64,43 +87,39 @@ export function UpdateTournamentForm({ tournament, onClose } : { tournament: Tou
 
     return (
         <div className={styles.modalContainer}>
-            <h2 className={styles.title}>Ajout d'un tournoi</h2>
-            <form className={styles.form} onSubmit={(e) => {
-                e.preventDefault();
-                const formData = new FormData(e.currentTarget);
-                const tournamentData: Tournament = {
-                    id: 0, // L'ID sera généré par le backend
-                    nom: formData.get("nom") as string,
-                    dateDebutTournoi: formData.get("dateDebutTournoi") as string,
-                    dateFinTournoi: formData.get("dateFinTournoi") as string,
-                    dateDebutInscription: formData.get("dateDebutInscription") as string,
-                    dateFinInscription: formData.get("dateFinInscription") as string,
-                    archive: false,
-                    cashPrize: formData.get("cashPrize") ? parseFloat(formData.get("cashPrize") as string) : 0,
-                    dateCreation: new Date().toISOString(),
-                    datePublication: null,
-                    responsableId: useSelector((state: any) => state.user.id),
-                    etatId: 1,
-                    domaineId: selectedDomaine ? selectedDomaine : 0,
-                    disciplineId: formData.get("discipline") ? parseInt(formData.get("discipline") as string) : 0,
-                    formatId: formData.get("format") ? parseInt(formData.get("format") as string) : 0,
-                    description: formData.get("description") as string,
-                    bracket: null,
-                    isBracketGenerated: false,
-                    listeEquipes: []
-                };
-                updateTournament(tournament.id, tournamentData, token).then((result) => {
-                    if (result) {
-                        onClose();
+            <h2 className={styles.title}>Modification du tournoi {formData.nom}</h2>
+            <form className={styles.form} onSubmit={async (e) => {
+                    e.preventDefault();
+
+                    const tournamentData: Tournament = {
+                        ...tournament,
+                        nom: formData.nom,
+                        cashPrize: formData.cashPrize,
+                        description: formData.description,
+                        dateDebutTournoi: dates.dateDebutTournoi,
+                        dateFinTournoi: dates.dateFinTournoi,
+                        dateDebutInscription: dates.dateDebutInscription,
+                        dateFinInscription: dates.dateFinInscription,
+                        responsableId: userId,
+                        domaineId: selectedDomaine ?? 0,
+                        disciplineId: formData.disciplineId,
+                        formatId: formData.formatId,
+                    };
+
+                    try {
+                        const result = await updateTournament(tournament.id,tournamentData,token);
+                        if (result) {
+                            show("Tournoi modifié avec succès","success");
+                            onClose();
+                        }
+                    } catch (error: any) {
+                        show(error.message, "error");
                     }
-                }).catch((error) => {
-                    show(error.message, "error");
-                })
-            }}>
+                }}>
                 {/* Titre */}
                 <div className={styles.inputGroup}>
                     <label className={styles.label}>Nom du tournoi</label>
-                    <TextField size="small" fullWidth name="nom" required />
+                    <TextField size="small" fullWidth name="nom" required value={formData.nom} onChange={handleInputChange} />
                 </div>
                 {/* Dates inscription */}
                 <div className={styles.row}>
@@ -149,7 +168,7 @@ export function UpdateTournamentForm({ tournament, onClose } : { tournament: Tou
                 </div>
 
                 {/* Discipline */}
-                <select className={styles.select} name="discipline" required disabled={selectedDomaine === null}>
+                <select className={styles.select} name="discipline" required value={formData.disciplineId} onChange={handleInputChange} disabled={selectedDomaine === null}>
                     {selectedDomaine === null ? <option>Veuillez sélectionner un domaine</option> 
                         : disciplines
                             .filter(d => selectedDomaine ? d.domaineId === selectedDomaine : true)
@@ -159,7 +178,7 @@ export function UpdateTournamentForm({ tournament, onClose } : { tournament: Tou
                 </select>
 
                 {/* Format */}
-                <select className={styles.select} name="format" required>
+                <select className={styles.select} name="format" required value={formData.formatId} onChange={handleInputChange}>
                      <option value="">Sélectionnez un format</option>
                     {formats.map((format) => (
                         <option key={format.id} value={format.id}>{format.format}</option>
@@ -169,18 +188,18 @@ export function UpdateTournamentForm({ tournament, onClose } : { tournament: Tou
                 {/* Prix */}
                 <div className={styles.inputGroup}>
                     <label className={styles.label}>Prix</label>
-                    <TextField size="small" type="number" fullWidth name="cashPrize" InputProps={{ endAdornment: <span>$</span> }} />
+                    <TextField size="small" type="number" fullWidth name="cashPrize" value={formData.cashPrize} onChange={handleInputChange} InputProps={{ endAdornment: <span>$</span> }} />
                 </div>
 
                 {/* Description */}
                 <div className={styles.inputGroup}>
                     <label className={styles.label}>Description</label>
-                    <textarea className={styles.textarea} name="description" rows={4} />
+                    <textarea className={styles.textarea} name="description" value={formData.description} onChange={handleInputChange} rows={4} />
                 </div>
 
                 {/* Bouton */}
                 <Button variant="contained" color="primary" fullWidth type="submit">
-                    Créer le tournoi
+                    Modifier le tournoi
                 </Button>
             </form>
         </div>

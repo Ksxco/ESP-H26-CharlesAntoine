@@ -1,7 +1,7 @@
 import { useParams } from "react-router";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
-import { Button, Card } from "@mui/material";
+import { Button, Card, IconButton } from "@mui/material";
 import styles from "../../Components/css/tournament.module.css";
 
 import type { Tournament } from "../../Models/Tournament";
@@ -20,6 +20,7 @@ import { fetchTeamsByTournamentId } from "../../Components/api/team";
 import { GenerateBracket } from "../../Components/Modal/Tournament/generateBracket";
 import BracketView from "../bracket";
 import { mapBracket } from "../../Components/mapper/bracketMapper";
+import { Edit } from "@mui/icons-material";
 
 
 export function InfoTournament() {
@@ -36,9 +37,8 @@ export function InfoTournament() {
     const [open, setOpen] = useState(false);
     const [isVisible, setIsVisible] = useState(false);
 
-    async function handleOpenUpdate(id: number) {
-        const tournamentData = await fetchTournamentById(id);
-        setModalContent(<UpdateTournamentForm tournament={tournamentData} onClose={() => setOpen(false)} />);
+    async function handleOpenUpdate() {
+        setModalContent(<UpdateTournamentForm tournament={tournament!} onClose={() => setOpen(false)} />)
         setOpen(true);
     }
 
@@ -110,7 +110,7 @@ export function InfoTournament() {
                     <>
                         <div className={styles.infoContainer}>
                             <div>
-                                <h1 className={styles.title}>{tournament.nom}</h1>
+                                <h1 className={styles.title}>{tournament.nom} </h1><IconButton onClick={handleOpenUpdate}><Edit/></IconButton>
                                 <p><strong>Discipline :</strong> {discipline}</p>
                                 <p><strong>Domaine :</strong> {domaine}</p>
                                 <p><strong>État :</strong> {etat}</p>
