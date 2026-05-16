@@ -13,6 +13,8 @@ import { useNavigate } from "react-router";
 import { useSelector } from "react-redux";
 import { useNotification } from "../Components/context/NotificationContext";
 import type { ApiError } from "../Models/ApiError";
+import { UpdateTeamForm } from "../Components/Modal/Team/editTeam";
+import { DeleteTeam } from "../Components/Modal/Team/deleteTeam";
 
 export function Teams() {
     const [loading, setLoading] = useState(true);
@@ -24,8 +26,18 @@ export function Teams() {
     const userId = useSelector((state: any) => state.auth.user?.id);
     const { show } = useNotification();
 
-    const handleOpen = () => {
+    const handleOpenAdd = () => {
         setModalContent(<AddTeamForm onClose={() => setOpen(false)} />);
+        setOpen(true);
+    }
+
+    function handleOpenUpdate(team: Team) {
+        setModalContent(<UpdateTeamForm team={team} onClose={() => setOpen(false)} />)
+        setOpen(true);
+    }
+
+    function handleOpenDelete(team: Team) {
+        setModalContent(<DeleteTeam team={team} onClose={() => setOpen(false)} />)
         setOpen(true);
     }
 
@@ -39,7 +51,6 @@ export function Teams() {
                 setTeams(data);
             } catch (error) {
                 const apiError = error as ApiError;
-                console.log(apiError)
                 show(apiError.message, "error");
             } finally {
                 setLoading(false);
@@ -54,7 +65,7 @@ export function Teams() {
             <div className={styles.container}>
                 <div className={styles.header}>
                     {!userId ? (<h1 className={styles.title}>TOUTES LES ÉQUIPES</h1>) : (<h1 className={styles.title}>MES ÉQUIPES</h1>)}
-                    <Button variant="contained" color="primary" className={styles.createBtn} onClick={handleOpen}>
+                    <Button variant="contained" color="primary" className={styles.createBtn} onClick={handleOpenAdd}>
                         Créer une équipe
                     </Button>
                 </div>
@@ -70,10 +81,10 @@ export function Teams() {
                                 <div>
                                     {team.capitaineId === userId && (
                                         <>
-                                            <IconButton className={styles.editBtn} onClick={() => alert("Page de modification de l'équipe à venir !")}>
+                                            <IconButton className={styles.editBtn} onClick={() => handleOpenUpdate(team)}>
                                                 <EditIcon />
                                             </IconButton>
-                                            <IconButton className={styles.deleteBtn} onClick={() => alert("Page de modification de l'équipe à venir !")}>
+                                            <IconButton className={styles.deleteBtn} onClick={() => handleOpenDelete(team)}>
                                                 <DeleteIcon />
                                             </IconButton>
                                         </>

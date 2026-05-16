@@ -5,14 +5,13 @@ import type { Team } from "../../../Models/Team";
 
 export function DeleteTeam({ team, onClose } : { team: Team, onClose: () => void }){
     const token = useSelector((state: any) => state.auth.accessToken);
-    const userId = useSelector((state: any) => state.auth.user?.id);
 
     async function handleDeleteTeam() {
-        await deleteTeam(team.id, userId, token);
+        await deleteTeam(team.id, token);
     }
 
     return(
-        <Dialog open={false}>
+        <Dialog open={true}>
             <DialogTitle>
                 Supprimer l'équipe
             </DialogTitle>

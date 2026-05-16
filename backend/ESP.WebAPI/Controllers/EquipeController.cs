@@ -73,15 +73,15 @@ public class EquipeController : ControllerBase
     [HttpPut("update")]
     public async Task<ActionResult<CreateUpdateEquipeDto>> Update([FromBody] CreateUpdateEquipeDto updateEquipeDto)
     {
-        await _updateEquipeUseCase.Execute(updateEquipeDto);
-        return Ok();
+        var updatedEquipe = await _updateEquipeUseCase.Execute(updateEquipeDto);
+        return Ok(updatedEquipe);
     }
 
     [Authorize]
-    [HttpDelete("delete/{equipeId}")]
-    public async Task<ActionResult> Delete(int equipeId)
+    [HttpDelete("delete")]
+    public async Task<ActionResult> Delete([FromQuery] int id)
     {
-        await _deleteEquipeUseCase.Execute(equipeId);
+        await _deleteEquipeUseCase.Execute(id);
         return Ok();
     }
 }

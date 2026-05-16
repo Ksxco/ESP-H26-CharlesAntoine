@@ -47,8 +47,8 @@ async function createTournament(tournamentData: Tournament, token: string) {
     return result;
 }
 
-async function updateTournament(tournamentId: number, tournamentData: Tournament, token: string) {
-    const response = await fetch(`${API_URL}/Tournoi/update/${tournamentId}`, {
+async function updateTournament(tournamentData: Tournament, token: string) {
+    const response = await fetch(`${API_URL}/Tournoi/update`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json",
@@ -64,7 +64,7 @@ async function updateTournament(tournamentId: number, tournamentData: Tournament
 }
 
 async function deleteTournament(tournamentId: number, token: string) {
-    const response = await fetch(`${API_URL}/Tournoi/delete/${tournamentId}`, {
+    const response = await fetch(`${API_URL}/Tournoi/delete?id=${tournamentId}`, {
         method: "DELETE",
         headers: {
             "Content-Type": "application/json",

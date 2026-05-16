@@ -16,7 +16,7 @@ public class UpdateTournoiUseCase : IUpdateTournoiUseCase
         _tournoiRepo = tournoiRepo;
         _validator = validator;
     }
-    public async Task Execute(CreateUpdateTournoiDto updateTournoiDto)
+    public async Task<CreateUpdateTournoiDto> Execute(CreateUpdateTournoiDto updateTournoiDto)
     {
         ValidationResult validationResult = await _validator.ValidateAsync(updateTournoiDto);
         if (!validationResult.IsValid)
@@ -29,6 +29,7 @@ public class UpdateTournoiUseCase : IUpdateTournoiUseCase
             throw new NotFoundException("Aucun tournoi trouvé avec l'ID spécifié.");
         }
         var updatedTournoi = TournoiMapping.ToEntityUpdate(updateTournoiDto);
-        await _tournoiRepo.Update(updatedTournoi);
+        var returnedTournoi = await _tournoiRepo.Update(updatedTournoi);
+        return TournoiMapping.ToDtoUpdate(returnedTournoi);
     }
 }

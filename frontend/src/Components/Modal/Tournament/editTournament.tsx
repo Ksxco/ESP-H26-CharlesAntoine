@@ -25,7 +25,7 @@ export function UpdateTournamentForm({ tournament, onClose } : { tournament: Tou
 
     const [formData, setFormData] = useState({
         nom: tournament.nom,
-        cashPrize: tournament.cashPrize,
+        cashPrize: tournament.cashPrize ?? 0,
         description: tournament.description ?? "",
         disciplineId: tournament.disciplineId,
         formatId: tournament.formatId,
@@ -107,7 +107,7 @@ export function UpdateTournamentForm({ tournament, onClose } : { tournament: Tou
                     };
 
                     try {
-                        const result = await updateTournament(tournament.id,tournamentData,token);
+                        const result = await updateTournament(tournamentData, token);
                         if (result) {
                             show("Tournoi modifié avec succès","success");
                             onClose();

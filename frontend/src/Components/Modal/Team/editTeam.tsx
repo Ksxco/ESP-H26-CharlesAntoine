@@ -5,20 +5,37 @@ import { useSelector } from "react-redux";
 import { fetchAllDomaines } from "../../api/domaine";
 import type { Domaine } from "../../../Models/Domaine";
 import type { Team } from "../../../Models/Team";
-import { createTeam } from "../../api/team";
+import { updateTeam } from "../../api/team";
 import { useNotification } from "../../context/NotificationContext";
 
 export function UpdateTeamForm({ team, onClose } : { team: Team, onClose: () => void }) {
-    const [domaine, setDomaine] = useState("");
-    const [domaines, setDomaines] = useState<Domaine[]>([]);
-
     const token = useSelector((state: any) => state.auth.accessToken);
-    const userId = useSelector((state: any) => state.auth.user?.id);
     const { show } = useNotification();
 
+    const [formData, setFormData] = useState({
+        nomEquipe: team.nomEquipe,
+        description: team.description,
+        domaineId: team.domaineId
+    })
+
+    const [selectedDomaine, setSelectedDomaine] = useState<number>(team.domaineId);
+    const [domaines, setDomaines] = useState<Domaine[]>([]);
+
     const handleDomaineChange = (event: React.ChangeEvent<HTMLInputElement>) => {
-        setDomaine((event.target as HTMLInputElement).value);
+        setSelectedDomaine(parseInt(event.target.value));
     };
+
+    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+        const { name, value } = e.target;
+
+        setFormData((prev) => ({
+            ...prev,
+            [name]:
+                name === "domaine"
+                ? Number(value)
+                : value
+        }));
+    }
 
     useEffect(() => {
         fetchAllDomaines().then((data: Domaine[]) => { setDomaines(data); });
@@ -26,30 +43,30 @@ export function UpdateTeamForm({ team, onClose } : { team: Team, onClose: () => 
 
     return (
         <div className={styles.modalContainer}>
-            <h2 className={styles.title}>Ajout d'une équipe</h2>
-            <form className={styles.form} onSubmit={(e) => {
+            <h2 className={styles.title}>Modification d'une équipe</h2>
+            <form className={styles.form} onSubmit={async (e) => {
                 e.preventDefault();
-                const formData = new FormData(e.currentTarget);
-                const teamData = {
-                    id: 0,
-                    nomEquipe: formData.get("teamName") as string,
-                    description: formData.get("description") as string,
-                    logo: "",
-                    capitaineId: useSelector((state: any) => state.user.id),
-                    domaineId: formData.get("domaine") ? parseInt(formData.get("domaine") as string) : 0
+                const teamData: Team ={
+                    ...team,
+                    nomEquipe: formData.nomEquipe,
+                    description: formData.description,
+                    domaineId: selectedDomaine
                 };
-                createTeam(teamData as Team, userId, token).then((result) => {
-                    if (result) {
+                
+                try{
+                    const result = await updateTeam(teamData as Team, token);
+                    if(result) {
+                        show("Équipe modifiée avec succès", `success`);
                         onClose();
                     }
-                }).catch((error) => {
+                } catch (error: any) {
                     show(error.message, "error");
-                });
+                }
             }}>
                 {/* Titre */}
                 <div className={styles.inputGroup}>
                     <label className={styles.label}>Nom de l'équipe</label>
-                    <TextField size="small" fullWidth name="teamName" />
+                    <TextField size="small" fullWidth name="teamName" value={formData.nomEquipe} onChange={handleInputChange} />
                 </div>
 
                 {/* Domaine */}
@@ -59,7 +76,7 @@ export function UpdateTeamForm({ team, onClose } : { team: Team, onClose: () => 
                         row
                         name="domaine"
                         className={styles.radioGroup}
-                        value={domaine}
+                        value={selectedDomaine}
                         onChange={handleDomaineChange}
                     >
                         {domaines.map((d) => (
@@ -79,12 +96,12 @@ export function UpdateTeamForm({ team, onClose } : { team: Team, onClose: () => 
                 {/* Description */}
                 <div className={styles.inputGroup}>
                     <label className={styles.label}>Description</label>
-                    <textarea className={styles.textarea} name="description" />
+                    <textarea className={styles.textarea} name="description" value={formData.description} onChange={handleInputChange} />
                 </div>
 
                 {/* Bouton */}
                 <Button variant="contained" color="primary" fullWidth type="submit">
-                    Créer l'équipe
+                    Modifier l'équipe
                 </Button>
             </form>
         </div>

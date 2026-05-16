@@ -19,7 +19,6 @@ const loginUser = createAsyncThunk(
                 body: JSON.stringify(credentials),
             });
             const result = await response.json();
-            console.log(result);
             if(!response.ok) {
                 return rejectWithValue(result as ApiError);
             }

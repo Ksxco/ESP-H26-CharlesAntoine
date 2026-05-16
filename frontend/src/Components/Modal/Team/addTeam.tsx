@@ -35,11 +35,12 @@ export function AddTeamForm({ onClose } : { onClose: () => void }) {
                     nomEquipe: formData.get("teamName") as string,
                     description: formData.get("description") as string,
                     logo: "",
-                    capitaineId: useSelector((state: any) => state.user.id),
+                    capitaineId: userId,
                     domaineId: formData.get("domaine") ? parseInt(formData.get("domaine") as string) : 0
                 };
                 createTeam(teamData as Team, userId, token).then((result) => {
                     if (result) {
+                        show("L'équipe a été créée avec succès", `success`);
                         onClose();
                     }
                 }).catch((error) => {
