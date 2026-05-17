@@ -25,6 +25,7 @@ async function fetchTournamentById(id: number) {
         },
     });
     const result = await response.json();
+    console.log(result);
     if (!response.ok) {
         throw result as ApiError;
     }
@@ -32,7 +33,7 @@ async function fetchTournamentById(id: number) {
 }
 
 async function createTournament(tournamentData: Tournament, token: string) {
-    const response = await fetch(`${API_URL}/Tournoi/add`, {
+    const response = await fetch(`${API_URL}/Tournoi/create`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",
@@ -71,11 +72,9 @@ async function deleteTournament(tournamentId: number, token: string) {
             "Authorization": `Bearer ${token}`,
         },
     });
-    const result = await response.json();
-    if (!response.ok) {
-        throw result as ApiError;
+    if(response.status !== 200){
+        throw response.text;
     }
-    return result;
 }
 
 async function registerTournament(tournamentId: number, userId: number, teamId: number, token: string) {

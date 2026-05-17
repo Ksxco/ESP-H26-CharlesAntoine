@@ -3,8 +3,19 @@ import {
   FormControlLabel,
   Button,
   RadioGroup,
-  Radio
+  Radio,
+  InputAdornment,
+  FormControl,
+  InputLabel,
+  OutlinedInput,
+  Select,
+  MenuItem,
+  type SelectChangeEvent
 } from "@mui/material";
+import { LocalizationProvider } from "@mui/x-date-pickers";
+import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
+import { DatePicker } from "@mui/x-date-pickers";
+import dayjs, { Dayjs } from "dayjs";
 import styles from "../../../Components/css/create.module.css";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
@@ -18,16 +29,21 @@ import { updateTournament } from "../../api/tournament";
 import type { Tournament } from "../../../Models/Tournament";
 import { useNotification } from "../../context/NotificationContext";
 
-export function UpdateTournamentForm({ tournament, onClose } : { tournament: Tournament, onClose: () => void }) {
+export function UpdateTournamentForm({ tournament, onClose, onTournamentUpdated } : { tournament: Tournament, onClose: () => void, onTournamentUpdated: (tournament: Tournament) => void }) {
     const token = useSelector((state: any) => state.auth.accessToken);
     const userId = useSelector((state: any) => state.auth.user?.id);
     const { show } = useNotification();
 
     const [formData, setFormData] = useState({
         nom: tournament.nom,
-        cashPrize: tournament.cashPrize ?? 0,
+        cashprize:
+            tournament.cashprize !== null &&
+            tournament.cashprize !== undefined
+                ? String(tournament.cashprize)
+                : "",
         description: tournament.description ?? "",
         disciplineId: tournament.disciplineId,
+        domaineId: tournament.domaineId,
         formatId: tournament.formatId,
     });
 
@@ -38,44 +54,67 @@ export function UpdateTournamentForm({ tournament, onClose } : { tournament: Tou
     const [selectedDomaine, setSelectedDomaine] = useState<number | null>(tournament.domaineId);
 
     const [dates, setDates] = useState({
-        dateDebutTournoi: tournament.dateDebutTournoi,
-        dateFinTournoi: tournament.dateFinTournoi,
-        dateDebutInscription: tournament.dateDebutInscription,
-        dateFinInscription: tournament.dateFinInscription
+        dateDebutTournoi: dayjs(tournament.dateDebutTournoi.split("T")[0]),
+        dateFinTournoi: dayjs(tournament.dateFinTournoi.split("T")[0]),
+        dateDebutInscription: dayjs(tournament.dateDebutInscription.split("T")[0]),
+        dateFinInscription: dayjs(tournament.dateFinInscription.split("T")[0])
     });
 
-    const handleDateChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-        const { name, value } = e.target;
-        setDates((prevDates) => {
-            let updatedDates = { ...prevDates, [name]: value };
+    const handleDateChange = (name: string, value: Dayjs | null) => {
+        if (!value) return;
 
-            // Validation : la date de fin doit être après la date de début
-            if ((name === "dateDebutTournoi" && updatedDates.dateFinTournoi && value > updatedDates.dateFinTournoi) ||
-                (name === "dateFinTournoi" && updatedDates.dateDebutTournoi && value < updatedDates.dateDebutTournoi) ||
-                (name === "dateDebutInscription" && updatedDates.dateFinInscription && value > updatedDates.dateFinInscription) ||
-                (name === "dateFinInscription" && updatedDates.dateDebutInscription && value < updatedDates.dateDebutInscription)) {
-                show("La date de fin doit être après la date de début.", "error");
-                return prevDates;
-            }
-            return updatedDates;
-        });
+        const updatedDates = {
+            ...dates,
+            [name]: value
+        };
+
+        const {
+            dateDebutInscription,
+            dateFinInscription,
+            dateDebutTournoi,
+            dateFinTournoi
+        } = updatedDates;
+
+        if (dateFinInscription && dateFinInscription.isBefore(dateDebutInscription)) {
+            show("La fin des inscriptions doit être après le début des inscriptions.","error");
+            return;
+        }
+
+        if (dateDebutTournoi && dateDebutTournoi.isBefore(dateFinInscription)) {
+            show("Le tournoi doit commencer après la fin des inscriptions.","error");
+            return;
+        }
+
+        if (dateFinTournoi && dateFinTournoi.isBefore(dateDebutTournoi)) {
+            show("La fin du tournoi doit être après le début du tournoi.","error");
+            return;
+        }
+
+        setDates(updatedDates);
     };
 
     const handleDomaineChange = (event: React.ChangeEvent<HTMLInputElement>) => {
         setSelectedDomaine(parseInt(event.target.value));
     };
 
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const handleChange = (
+        e:
+            | React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
+            | SelectChangeEvent<string | number>
+    ) => {
         const { name, value } = e.target;
+
+        const numericFields = [
+            "disciplineId",
+            "formatId",
+            "domaineId"
+        ];
 
         setFormData((prev) => ({
             ...prev,
-            [name]:
-                name === "cashPrize" ||
-                name === "disciplineId" ||
-                name === "formatId"
-                    ? Number(value)
-                    : value,
+            [name]: numericFields.includes(name)
+                ? Number(value)
+                : value,
         }));
     };
 
@@ -87,19 +126,19 @@ export function UpdateTournamentForm({ tournament, onClose } : { tournament: Tou
 
     return (
         <div className={styles.modalContainer}>
-            <h2 className={styles.title}>Modification du tournoi {formData.nom}</h2>
+            <h2 className={styles.title}>Modification du tournoi {tournament.nom}</h2>
             <form className={styles.form} onSubmit={async (e) => {
                     e.preventDefault();
 
                     const tournamentData: Tournament = {
                         ...tournament,
                         nom: formData.nom,
-                        cashPrize: formData.cashPrize,
+                        cashprize: Number(formData.cashprize),
                         description: formData.description,
-                        dateDebutTournoi: dates.dateDebutTournoi,
-                        dateFinTournoi: dates.dateFinTournoi,
-                        dateDebutInscription: dates.dateDebutInscription,
-                        dateFinInscription: dates.dateFinInscription,
+                        dateDebutTournoi: dates.dateDebutTournoi.format("YYYY-MM-DD"),
+                        dateFinTournoi: dates.dateFinTournoi.format("YYYY-MM-DD"),
+                        dateDebutInscription: dates.dateDebutInscription.format("YYYY-MM-DD"),
+                        dateFinInscription: dates.dateFinInscription.format("YYYY-MM-DD"),
                         responsableId: userId,
                         domaineId: selectedDomaine ?? 0,
                         disciplineId: formData.disciplineId,
@@ -109,6 +148,7 @@ export function UpdateTournamentForm({ tournament, onClose } : { tournament: Tou
                     try {
                         const result = await updateTournament(tournamentData, token);
                         if (result) {
+                            onTournamentUpdated(result);
                             show("Tournoi modifié avec succès","success");
                             onClose();
                         }
@@ -118,38 +158,61 @@ export function UpdateTournamentForm({ tournament, onClose } : { tournament: Tou
                 }}>
                 {/* Titre */}
                 <div className={styles.inputGroup}>
-                    <label className={styles.label}>Nom du tournoi</label>
-                    <TextField size="small" fullWidth name="nom" required value={formData.nom} onChange={handleInputChange} />
+                    <TextField fullWidth label="Nom du tournoi" name="nom" required value={formData.nom} onChange={handleChange} />
                 </div>
-                {/* Dates inscription */}
-                <div className={styles.row}>
-                    <TextField label="Début inscription" type="date" size="small" InputLabelProps={{ shrink: true }} fullWidth 
-                    onChange={handleDateChange} 
-                    name="dateDebutInscription" 
-                    value={dates.dateDebutInscription} />
-                    <TextField label="Fin inscription" type="date" size="small" InputLabelProps={{ shrink: true }} fullWidth 
-                    onChange={handleDateChange} 
-                    name="dateFinInscription" 
-                    value={dates.dateFinInscription}
-                    disabled={!dates.dateDebutInscription}
-                    />
-                </div>
-                
-                {/* Dates tournoi */}
-                <div className={styles.row}>
-                    <TextField label="Date début tournoi" type="date" size="small" InputLabelProps={{ shrink: true }} fullWidth
-                    onChange={handleDateChange}
-                    name="dateDebutTournoi"
-                    value={dates.dateDebutTournoi}
-                    disabled={!dates.dateFinInscription}
-                    />
-                    <TextField label="Date fin tournoi" type="date" size="small" InputLabelProps={{ shrink: true }} fullWidth
-                    onChange={handleDateChange}
-                    name="dateFinTournoi"
-                    value={dates.dateFinTournoi}
-                    disabled={!dates.dateDebutTournoi}
-                    />
-                </div>
+                <LocalizationProvider dateAdapter={AdapterDayjs}>
+                    {/* Dates inscription */}
+                    <div className={styles.row}>
+                        <DatePicker
+                            label="Début des inscriptions"
+                            value={dates.dateDebutInscription}
+                            onChange={(value) =>
+                                handleDateChange(
+                                    "dateDebutInscription",
+                                    value
+                                )
+                            }
+                        />
+                        <DatePicker
+                            label="Fin des inscriptions"
+                            value={dates.dateFinInscription}
+                            onChange={(value) =>
+                                handleDateChange(
+                                    "dateFinInscription",
+                                    value
+                                )
+                            }
+                            minDate={dates.dateDebutInscription}
+                        />
+
+                    </div>
+
+                    {/* Dates tournoi */}
+                    <div className={styles.row}>
+                        <DatePicker
+                            label="Début du tournoi"
+                            value={dates.dateDebutTournoi}
+                            onChange={(value) =>
+                                handleDateChange(
+                                    "dateDebutTournoi",
+                                    value
+                                )
+                            }
+                            minDate={dates.dateFinInscription}
+                        />
+                        <DatePicker
+                            label="Fin du tournoi"
+                            value={dates.dateFinTournoi}
+                            onChange={(value) =>
+                                handleDateChange(
+                                    "dateFinTournoi",
+                                    value
+                                )
+                            }
+                            minDate={dates.dateDebutTournoi}
+                        />
+                    </div>
+                </LocalizationProvider>
 
                 {/* Domaine */}
                 <div className={styles.inputGroup}>
@@ -168,33 +231,88 @@ export function UpdateTournamentForm({ tournament, onClose } : { tournament: Tou
                 </div>
 
                 {/* Discipline */}
-                <select className={styles.select} name="discipline" required value={formData.disciplineId} onChange={handleInputChange} disabled={selectedDomaine === null}>
-                    {selectedDomaine === null ? <option>Veuillez sélectionner un domaine</option> 
-                        : disciplines
-                            .filter(d => selectedDomaine ? d.domaineId === selectedDomaine : true)
+                <FormControl fullWidth>
+                    <InputLabel>Discipline</InputLabel>
+                    <Select
+                        value={formData.disciplineId}
+                        name="disciplineId"
+                        required
+                        onChange={handleChange}
+                        label="Discipline"
+                    >
+                        {disciplines
+                            .filter(d =>
+                                selectedDomaine
+                                    ? d.domaineId === selectedDomaine
+                                    : true
+                            )
                             .map((discipline) => (
-                                <option key={discipline.id} value={discipline.id}>{discipline.discipline}</option>
-                    ))}
-                </select>
+                                <MenuItem
+                                    key={discipline.id}
+                                    value={discipline.id}
+                                >
+                                    {discipline.discipline}
+                                </MenuItem>
+                            ))}
+                    </Select>
+                </FormControl>
 
                 {/* Format */}
-                <select className={styles.select} name="format" required value={formData.formatId} onChange={handleInputChange}>
-                     <option value="">Sélectionnez un format</option>
-                    {formats.map((format) => (
-                        <option key={format.id} value={format.id}>{format.format}</option>
-                    ))}
-                </select>
+                <FormControl fullWidth>
+                    <InputLabel>Format</InputLabel>
+                    <Select
+                        name="formatId"
+                        required
+                        value={formData.formatId.toString()}
+                        onChange={handleChange}
+                        label="Format"
+                    >
+                        <MenuItem value="">
+                            Sélectionnez un format
+                        </MenuItem>
+
+                        {formats.map((format) => (
+                            <MenuItem
+                                key={format.id}
+                                value={format.id}
+                            >
+                                {format.format}
+                            </MenuItem>
+                        ))}
+                    </Select>
+                </FormControl>
 
                 {/* Prix */}
                 <div className={styles.inputGroup}>
-                    <label className={styles.label}>Prix</label>
-                    <TextField size="small" type="number" fullWidth name="cashPrize" value={formData.cashPrize} onChange={handleInputChange} InputProps={{ endAdornment: <span>$</span> }} />
+                    <FormControl fullWidth>
+                        <InputLabel htmlFor="cashPrize">
+                            Prix
+                        </InputLabel>
+
+                        <OutlinedInput
+                            id="cashPrize"
+                            name="cashPrize"
+                            required
+                            value={formData.cashprize ?? ""}
+                            onChange={handleChange}
+                            label="Prix"
+                            type="number"
+                            startAdornment={
+                                <InputAdornment position="start">
+                                    $
+                                </InputAdornment>
+                            }
+                            inputProps={{
+                                step: "0.01",
+                                min: 0
+                            }}
+                        />
+                    </FormControl>
                 </div>
 
                 {/* Description */}
                 <div className={styles.inputGroup}>
-                    <label className={styles.label}>Description</label>
-                    <textarea className={styles.textarea} name="description" value={formData.description} onChange={handleInputChange} rows={4} />
+                    <TextField label="Description" name="description" multiline value={formData.description} onChange={handleChange} rows={4} />
                 </div>
 
                 {/* Bouton */}

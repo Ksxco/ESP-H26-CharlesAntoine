@@ -9,7 +9,7 @@ export interface Tournament {
     dateFinTournoi: string;
     description: string | null;
     archive: boolean | null;
-    cashPrize: number | null;
+    cashprize: number | null;
     dateCreation: string | null;
     datePublication: string | null;
     responsableId: number;

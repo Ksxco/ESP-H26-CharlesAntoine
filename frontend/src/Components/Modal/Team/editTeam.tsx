@@ -8,7 +8,7 @@ import type { Team } from "../../../Models/Team";
 import { updateTeam } from "../../api/team";
 import { useNotification } from "../../context/NotificationContext";
 
-export function UpdateTeamForm({ team, onClose } : { team: Team, onClose: () => void }) {
+export function UpdateTeamForm({ team, onClose, onTeamUpdated } : { team: Team, onClose: () => void, onTeamUpdated: (team: Team) => void }) {
     const token = useSelector((state: any) => state.auth.accessToken);
     const { show } = useNotification();
 
@@ -54,8 +54,9 @@ export function UpdateTeamForm({ team, onClose } : { team: Team, onClose: () => 
                 };
                 
                 try{
-                    const result = await updateTeam(teamData as Team, token);
+                    const result = await updateTeam(teamData, token);
                     if(result) {
+                        onTeamUpdated(result);
                         show("Équipe modifiée avec succès", `success`);
                         onClose();
                     }
@@ -65,8 +66,7 @@ export function UpdateTeamForm({ team, onClose } : { team: Team, onClose: () => 
             }}>
                 {/* Titre */}
                 <div className={styles.inputGroup}>
-                    <label className={styles.label}>Nom de l'équipe</label>
-                    <TextField size="small" fullWidth name="teamName" value={formData.nomEquipe} onChange={handleInputChange} />
+                    <TextField fullWidth label="Nom de l'équipe" name="teamName" value={formData.nomEquipe} onChange={handleInputChange} />
                 </div>
 
                 {/* Domaine */}
@@ -96,7 +96,7 @@ export function UpdateTeamForm({ team, onClose } : { team: Team, onClose: () => 
                 {/* Description */}
                 <div className={styles.inputGroup}>
                     <label className={styles.label}>Description</label>
-                    <textarea className={styles.textarea} name="description" value={formData.description} onChange={handleInputChange} />
+                    <TextField label="Description" name="description" multiline value={formData.description} onChange={handleInputChange} rows={4} />
                 </div>
 
                 {/* Bouton */}

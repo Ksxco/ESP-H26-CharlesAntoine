@@ -2,16 +2,27 @@ import { Button, Dialog, DialogActions, DialogContent, DialogTitle, Typography }
 import { useSelector } from "react-redux";
 import { deleteTournament } from "../../api/tournament";
 import type { Tournament } from "../../../Models/Tournament";
+import { useNotification } from "../../context/NotificationContext";
+import type { ApiError } from "../../../Models/ApiError";
 
-export function DeleteTournament({ tournament, onClose } : { tournament: Tournament, onClose: () => void }){
+export function DeleteTournament({ tournament, onClose, onTournamentDeleted } : { tournament: Tournament, onClose: () => void, onTournamentDeleted: () => void }){
     const token = useSelector((state: any) => state.auth.accessToken);
+    const { show } = useNotification();
 
     async function handleDeleteTournament() {
-        await deleteTournament(tournament.id, token);
+        try{
+            await deleteTournament(tournament.id, token);
+            onTournamentDeleted();
+            show("Le tournoi a été supprimé avec succès", `success`);
+            onClose()
+        } catch(error) {
+            const apiError = error as ApiError;
+            show(apiError.message, "error");
+        }
     }
 
     return(
-        <Dialog open={false}>
+        <Dialog open={true}>
             <DialogTitle>
                 Supprimer le tournoi
             </DialogTitle>
@@ -19,7 +30,7 @@ export function DeleteTournament({ tournament, onClose } : { tournament: Tournam
             <DialogContent>
                 <Typography>
                     Êtes-vous certain de vouloir supprimer le tournoi{" "}
-                    <strong>{tournament?.nom}</strong> ?
+                    <strong>{tournament.nom}</strong> ?
                 </Typography>
 
                 <Typography sx={{ mt: 2, color: 'error.main' }}>

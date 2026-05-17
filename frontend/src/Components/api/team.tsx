@@ -54,6 +54,7 @@ async function fetchTeamsByTournamentId(tournamentId: number) {
         },
     });
     const result = await response.json();
+    console.log(result);
     if (!response.ok) {
         throw result as ApiError;
     }
@@ -100,11 +101,9 @@ async function deleteTeam(teamId: number, token: string) {
             "Authorization": `Bearer ${token}`,
         },
     });
-    const result = await response.json();
-    if (!response.ok) {
-        throw result as ApiError;
+    if(response.status !== 200){
+        throw response.text;
     }
-    return result;
 }
 
 export { 

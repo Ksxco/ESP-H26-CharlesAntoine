@@ -27,17 +27,34 @@ export function Teams() {
     const { show } = useNotification();
 
     const handleOpenAdd = () => {
-        setModalContent(<AddTeamForm onClose={() => setOpen(false)} />);
+        setModalContent(<AddTeamForm 
+            onClose={() => setOpen(false)}
+            onTeamCreated={(createdTeam) => {
+                setTeams(prev => [...prev, createdTeam])
+            }}
+        />);
         setOpen(true);
     }
 
     function handleOpenUpdate(team: Team) {
-        setModalContent(<UpdateTeamForm team={team} onClose={() => setOpen(false)} />)
+        setModalContent(<UpdateTeamForm 
+                team={team}
+                onClose={() => setOpen(false)}
+                onTeamUpdated={(updatedTeam) => {
+                    setTeams(prev => prev.map(t => t.id === updatedTeam.id ? updatedTeam : t))
+                }} 
+            />)
         setOpen(true);
     }
 
     function handleOpenDelete(team: Team) {
-        setModalContent(<DeleteTeam team={team} onClose={() => setOpen(false)} />)
+        setModalContent(<DeleteTeam
+            team={team}
+            onClose={() => setOpen(false)}
+            onTeamDeleted={(teamId) => {
+                setTeams(prev => prev.filter(t => t.id !== teamId))
+            }} 
+        />)
         setOpen(true);
     }
 
@@ -65,7 +82,7 @@ export function Teams() {
             <div className={styles.container}>
                 <div className={styles.header}>
                     {!userId ? (<h1 className={styles.title}>TOUTES LES ÉQUIPES</h1>) : (<h1 className={styles.title}>MES ÉQUIPES</h1>)}
-                    <Button variant="contained" color="primary" className={styles.createBtn} onClick={handleOpenAdd}>
+                    <Button variant="contained" color="primary" className={styles.btn} onClick={handleOpenAdd}>
                         Créer une équipe
                     </Button>
                 </div>
