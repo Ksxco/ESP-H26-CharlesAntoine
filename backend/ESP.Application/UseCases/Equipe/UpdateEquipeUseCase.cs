@@ -17,7 +17,7 @@ public class UpdateEquipeUseCase : IUpdateEquipeUseCase
         _validator = validator;
     }
 
-    public async Task Execute(CreateUpdateEquipeDto updateEquipeDto)
+    public async Task<CreateUpdateEquipeDto> Execute(CreateUpdateEquipeDto updateEquipeDto)
     {
         ValidationResult validationResult = await _validator.ValidateAsync(updateEquipeDto);
         if (!validationResult.IsValid)
@@ -30,6 +30,8 @@ public class UpdateEquipeUseCase : IUpdateEquipeUseCase
             throw new NotFoundException("Aucune équipe trouvée avec l'ID spécifié.");
         }
         var updatedEquipe = EquipeMapping.ToEntityUpdate(updateEquipeDto);
-        await _equipeRepo.Update(updatedEquipe);
+        var returnedEquipe = await _equipeRepo.Update(updatedEquipe);
+        return EquipeMapping.ToDtoUpdate(returnedEquipe);
+        
     }
 }

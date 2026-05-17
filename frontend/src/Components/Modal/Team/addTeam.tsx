@@ -8,7 +8,7 @@ import type { Team } from "../../../Models/Team";
 import { createTeam } from "../../api/team";
 import { useNotification } from "../../context/NotificationContext";
 
-export function AddTeamForm({ onClose } : { onClose: () => void }) {
+export function AddTeamForm({ onClose, onTeamCreated } : { onClose: () => void, onTeamCreated: (team: Team) => void }) {
     const [domaine, setDomaine] = useState("");
     const [domaines, setDomaines] = useState<Domaine[]>([]);
 
@@ -30,16 +30,21 @@ export function AddTeamForm({ onClose } : { onClose: () => void }) {
             <form className={styles.form} onSubmit={(e) => {
                 e.preventDefault();
                 const formData = new FormData(e.currentTarget);
-                const teamData = {
+                const teamData: Team = {
                     id: 0,
-                    nomEquipe: formData.get("teamName") as string,
+                    nomEquipe: formData.get("nomEquipe") as string,
                     description: formData.get("description") as string,
                     logo: "",
-                    capitaineId: useSelector((state: any) => state.user.id),
-                    domaineId: formData.get("domaine") ? parseInt(formData.get("domaine") as string) : 0
+                    capitaineId: userId,
+                    domaineId: formData.get("domaine") ? parseInt(formData.get("domaine") as string) : 0,
+                    listeTournois: [],
+                    listeMembres: []
                 };
-                createTeam(teamData as Team, userId, token).then((result) => {
+                createTeam(teamData, userId, token).then((result) => {
+                    console.log(result)
                     if (result) {
+                        onTeamCreated(result);
+                        show("L'équipe a été créée avec succès", `success`);
                         onClose();
                     }
                 }).catch((error) => {
@@ -48,8 +53,7 @@ export function AddTeamForm({ onClose } : { onClose: () => void }) {
             }}>
                 {/* Titre */}
                 <div className={styles.inputGroup}>
-                    <label className={styles.label}>Nom de l'équipe</label>
-                    <TextField size="small" fullWidth name="teamName" />
+                    <TextField label="Nom de l'équipe" required fullWidth name="nomEquipe" />
                 </div>
 
                 {/* Domaine */}
@@ -78,8 +82,7 @@ export function AddTeamForm({ onClose } : { onClose: () => void }) {
 
                 {/* Description */}
                 <div className={styles.inputGroup}>
-                    <label className={styles.label}>Description</label>
-                    <textarea className={styles.textarea} name="description" />
+                    <TextField label="Description" name="description" multiline rows={4} />
                 </div>
 
                 {/* Bouton */}

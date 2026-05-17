@@ -53,9 +53,23 @@ public class TournoiRepo : ITournoiRepo
     }
     public async Task<Tournoi> Update(Tournoi tournoi)
     {
-        _context.Tournois.Update(tournoi);
-        await _context.SaveChangesAsync();
-        return tournoi;
+        var existedTournoi = await _context.Tournois.FirstOrDefaultAsync(t => t.Id == tournoi.Id);
+        if (existedTournoi != null)
+        {
+            existedTournoi.Nom = tournoi.Nom;
+            existedTournoi.DateDebutInscription = tournoi.DateDebutInscription;
+            existedTournoi.DateFinInscription = tournoi.DateFinInscription;
+            existedTournoi.DateDebutTournoi = tournoi.DateDebutTournoi;
+            existedTournoi.DateFinTournoi = tournoi.DateFinTournoi;
+            existedTournoi.Description = tournoi.Description;
+            existedTournoi.Cashprize = tournoi.Cashprize;
+            existedTournoi.DisciplineId = tournoi.DisciplineId;
+            existedTournoi.DomaineId = tournoi.DomaineId;
+
+            await _context.SaveChangesAsync();
+            return tournoi;
+        }
+        return null;
     }
     public async Task Delete(int id)
     {

@@ -39,7 +39,7 @@ export function AdminTeams() {
             <div className={styles.container}>
                 <div className={styles.header}>
                     {!useSelector((state: any) => state.user.id) ? (<h1 className={styles.title}>TOUTES LES ÉQUIPES</h1>) : (<h1 className={styles.title}>MES ÉQUIPES</h1>)}
-                    <Button variant="contained" color="primary" className={styles.createBtn} onClick={handleOpen}>
+                    <Button variant="contained" color="primary" className={styles.btn} onClick={handleOpen}>
                         Créer une équipe
                     </Button>
                 </div>

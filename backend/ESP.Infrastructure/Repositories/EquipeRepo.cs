@@ -48,9 +48,18 @@ public class EquipeRepo : IEquipeRepo
     }
     public async Task<Equipe> Update(Equipe equipe)
     {
-        _context.Equipes.Update(equipe);
-        await _context.SaveChangesAsync();
-        return equipe;
+        var existedEquipe = await _context.Equipes.FirstOrDefaultAsync(e => e.Id == equipe.Id);
+        if (existedEquipe != null)
+        {
+            existedEquipe.NomEquipe = equipe.NomEquipe;
+            existedEquipe.Logo = equipe.Logo;
+            existedEquipe.Description = equipe.Description;
+            existedEquipe.DomaineId = equipe.DomaineId;
+
+            await _context.SaveChangesAsync();
+            return existedEquipe;
+        }
+        return null;
     }
     public async Task Delete(int id)
     {

@@ -54,6 +54,7 @@ async function fetchTeamsByTournamentId(tournamentId: number) {
         },
     });
     const result = await response.json();
+    console.log(result);
     if (!response.ok) {
         throw result as ApiError;
     }
@@ -76,8 +77,8 @@ async function createTeam(teamData: Team, userId: number, token: string) {
     return result;
 }
 
-async function updateTeam(teamId: number, teamData: Team, userId: number, token: string) {
-    const response = await fetch(`${API_URL}/Equipe/update/${teamId}?userId=${userId}`, {
+async function updateTeam(teamData: Team, token: string) {
+    const response = await fetch(`${API_URL}/Equipe/update`, {
         method: "PUT",
         headers: {
             "Content-Type": "application/json",
@@ -92,19 +93,17 @@ async function updateTeam(teamId: number, teamData: Team, userId: number, token:
     return result;
 }
 
-async function deleteTeam(teamId: number, userId: number, token: string) {
-    const response = await fetch(`${API_URL}/Equipe/delete/${teamId}?userId=${userId}`, {
+async function deleteTeam(teamId: number, token: string) {
+    const response = await fetch(`${API_URL}/Equipe/delete?id=${teamId}`, {
         method: "DELETE",
         headers: {
             "Content-Type": "application/json",
             "Authorization": `Bearer ${token}`,
         },
     });
-    const result = await response.json();
-    if (!response.ok) {
-        throw result as ApiError;
+    if(response.status !== 200){
+        throw response.text;
     }
-    return result;
 }
 
 export { 

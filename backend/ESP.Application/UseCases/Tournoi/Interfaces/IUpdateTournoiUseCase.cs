@@ -4,5 +4,5 @@ namespace ESP.Application.UseCases.Interfaces;
 
 public interface IUpdateTournoiUseCase
 {
-    public Task Execute(CreateUpdateTournoiDto updateTournoiDto);
+    public Task<CreateUpdateTournoiDto> Execute(CreateUpdateTournoiDto updateTournoiDto);
 }

@@ -15,9 +15,13 @@ public class GetEquipesByTournoiIdUseCase : IGetEquipesByTournoiIdUseCase
     public async Task<List<EquipeDto>> Execute(int tournoiId)
     {
         var equipes = await _equipeRepo.GetByTournoiId(tournoiId);
-        if (equipes == null || equipes.Count == 0)
+        if (equipes == null)
         {
-            throw new NotFoundException("Aucune équipe trouvée pour ce tournoi.");
+            throw new NotFoundException("Erreur lors de la récupération des équipes pour le tournoi");
+        }
+        if (equipes.Count == 0)
+        {
+            return new List<EquipeDto>();
         }
         return equipes.Select(equipe => new EquipeDto
         {

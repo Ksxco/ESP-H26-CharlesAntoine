@@ -59,8 +59,8 @@ public class TournoiController : ControllerBase
     [HttpPut("update")]
     public async Task<ActionResult> Update([FromBody] CreateUpdateTournoiDto updateTournoiDto)
     {
-        await _updateTournoiUseCase.Execute(updateTournoiDto);
-        return Ok();
+        var updatedTournoi = await _updateTournoiUseCase.Execute(updateTournoiDto);
+        return Ok(updatedTournoi);
     }
 
     [Authorize]

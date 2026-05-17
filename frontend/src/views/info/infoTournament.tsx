@@ -1,4 +1,4 @@
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { useEffect, useState } from "react";
 import { useSelector } from "react-redux";
 import { Button, Card } from "@mui/material";
@@ -13,6 +13,8 @@ import { fetchFormatById } from "../../Components/api/format";
 import { fetchTournamentById } from "../../Components/api/tournament";
 
 import { ModalComponent } from "../../Components/Modal";
+import { UpdateTournamentForm } from "../../Components/Modal/Tournament/editTournament";
+import { DeleteTournament } from "../../Components/Modal/Tournament/deleteTournament";
 import { RegisterTournament } from "../../Components/Modal/Tournament/registerTournament";
 import { Layout } from "../../layout";
 import { fetchTeamsByTournamentId } from "../../Components/api/team";
@@ -30,10 +32,33 @@ export function InfoTournament() {
     const [format, setFormat] = useState<string>("");
     const [listRegistration, setListRegistration] = useState<string[]>([]);
     const user = useSelector((state: any) => state.auth.user);
+    const navigate = useNavigate()
 
     const [modalContent, setModalContent] = useState<React.ReactNode>(null);
     const [open, setOpen] = useState(false);
     const [isVisible, setIsVisible] = useState(false);
+
+    async function handleOpenUpdate() {
+        setModalContent(<UpdateTournamentForm 
+            tournament={tournament!} 
+            onClose={() => setOpen(false)} 
+            onTournamentUpdated={(updatedTournament) => {
+                setTournament(updatedTournament);
+            }} 
+        />)
+        setOpen(true);
+    }
+
+    async function handleOpenDelete() {
+        setModalContent(<DeleteTournament
+            tournament={tournament!}
+            onClose={() => setOpen(false)}
+            onTournamentDeleted={() => {
+                navigate("/tournaments")
+            }}
+        />)
+        setOpen(true);
+    }
 
     const handleOpenRegister = () => {
         if (tournament) {
@@ -69,6 +94,8 @@ export function InfoTournament() {
                 fetchFormatById(tournamentData.formatId),
                 fetchTeamsByTournamentId(tournamentData.id)
             ]);
+
+            console.log(teamsData);
 
             const mappedBracket = tournamentData.bracket ? mapBracket(tournamentData.bracket) : null;
 
@@ -137,6 +164,16 @@ export function InfoTournament() {
                                     <p>Aucune inscription pour le moment.</p>
                                 )}
                             </div>
+                            {user?.id === tournament.responsableId ? (
+                                <div className={styles.btnDiv}>
+                                    <Button variant="outlined" color="secondary" onClick={handleOpenUpdate}>
+                                        Modifier
+                                    </Button>
+                                    <Button variant="outlined" color="secondary" onClick={handleOpenDelete}>
+                                        Supprimer
+                                    </Button>
+                                </div>
+                            ) : ""}
                         </div>
                         <div className={styles.arbreContainer}>
                             <h2 className={styles.subtitle}>Arbre du tournoi</h2>
