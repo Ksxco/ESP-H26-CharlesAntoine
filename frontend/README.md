@@ -1,75 +1,113 @@
-# React + TypeScript + Vite
+# Frontend - ESP-H26-CharlesAntoine
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Frontend React de l'application Challenger. Cette interface permet aux utilisateurs de consulter les tournois, gérer leurs équipes, s'inscrire aux compétitions et visualiser les brackets. Elle inclut aussi des vues d'administration pour gérer les utilisateurs, tournois et équipes.
 
-Currently, two official plugins are available:
+## Fonctionnalités
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Navigation entre les pages accueil, tournois, equipes, profil utilisateur et administration.
+- Authentification utilisateur avec gestion du token coté client.
+- Appels API centralisés vers le backend via `VITE_API_URL`.
+- Gestion des tournois : consultation, création, édition, inscription et génération de bracket.
+- Gestion des équipes : consultation, création et modification.
+- Affichage des brackets avec composants dédiés aux rounds, matchs et équipes.
+- Interface responsive basée sur React, Material UI et CSS modules.
 
-## React Compiler
+## Technologies
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+- React 19
+- TypeScript
+- Vite
+- Material UI
+- Redux Toolkit et React Redux
+- React Router
+- jwt-decode
+- ESLint
+- vite-plugin-mkcert pour le HTTPS local hors CI
 
-Note: This will impact Vite dev & build performances.
+## Structure
 
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```txt
+frontend/
++-- index.html
++-- package.json
++-- vite.config.ts
++-- src/
+|   +-- App.tsx
+|   +-- main.tsx
+|   +-- Components/
+|   |   +-- Modal/          # modales d'authentification, equipes et tournois
+|   |   +-- apiCalls/       # fonctions d'appel au backend
+|   |   +-- css/            # styles globaux et modules CSS
+|   |   +-- mapper/         # mapping de donnees pour le frontend
+|   +-- Models/             # types TypeScript
+|   +-- layout/             # layout principal, theme et appbar
+|   +-- redux/              # store, hooks et reducers
+|   +-- views/              # pages principales et vues admin
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## Prérequis
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+- Node.js 18 ou plus récent
+- npm
+- Backend ASP.NET Core lance localement ou URL d'API disponible
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## Configuration
+
+Créer un fichier `.env` dans le dossier `frontend` :
+
+```env
+VITE_API_URL=https://localhost:7227/api
 ```
+
+Si le backend est lance en HTTP :
+
+```env
+VITE_API_URL=http://localhost:7227/api
+```
+
+La valeur de `VITE_API_URL` est utilisée par les fichiers dans `src/Components/apiCalls`.
+
+## Installation
+
+```bash
+cd frontend
+npm install
+```
+
+## Lancement en developpement
+
+```bash
+npm run dev
+```
+
+L'application est disponible par défaut a l'adresse :
+
+```txt
+https://localhost:5173
+```
+
+Vite peut aussi afficher une autre URL si le port `5173` est deja utilisé.
+
+## Scripts
+
+- `npm run dev` : lance le serveur de developpement Vite.
+- `npm run build` : compile TypeScript puis genere le build de production.
+- `npm run lint` : execute ESLint sur le projet.
+- `npm run preview` : sert localement le build de production.
+
+## Vérification avant remise
+
+```bash
+npm run lint
+npm run build
+```
+
+## Notes
+
+- Le backend autorise l'origine `https://localhost:5173` dans sa configuration CORS.
+- Le plugin `vite-plugin-mkcert` facilite l'utilisation du HTTPS en développement local.
+- Les variables Vite doivent commencer par `VITE_` pour etre accessibles dans le code frontend.
+
+## Auteur
+
+Charles-Antoine

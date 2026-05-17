@@ -1,7 +1,7 @@
 import { createTheme } from "@mui/material/styles";
 
 const theme = createTheme({
-    palette: {
+  palette: {
     mode: "dark",
     primary: {
       main: "#2196f3", // bleu vif pour boutons, onglets, accents

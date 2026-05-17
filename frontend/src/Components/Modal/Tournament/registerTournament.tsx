@@ -1,30 +1,35 @@
 import { useEffect, useState } from "react";
-import { fetchTeamsByTournamentId, fetchTeamsByUserId } from "../../apiCalls/team";
-import { registerTournament } from "../../apiCalls/tournament";
+import { fetchTeamsByTournamentId, fetchTeamsByUserId } from "../../api/team";
+import { registerTournament } from "../../api/tournament";
 import styles from "../../../Components/css/registerTournament.module.css";
 import type { Tournament } from "../../../Models/Tournament";
 import type { Team } from "../../../Models/Team";
 import { Button } from "@mui/material";
+import { useSelector } from "react-redux";
+import { useNotification } from "../../context/NotificationContext";
 
 export function RegisterTournament({tournament}: {tournament: Tournament}) {
+    const token = useSelector((state: any) => state.auth.accessToken);
+    const userId = useSelector((state: any) => state.auth.user?.id);
+    const { show } = useNotification();
     const [team, setTeam] = useState<Team[]>([]);
     const [listRegistration, setListRegistration] = useState<string[]>([]);
     const [selectedTeam, setSelectedTeam] = useState<number | null>(null);
 
     const handleInscription = () => {
-        registerTournament(tournament ? tournament.id : 0, localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")!) : 0, team ? (selectedTeam ? selectedTeam : 0) : 0)
+        registerTournament(tournament ? tournament.id : 0, userId, team ? (selectedTeam ? selectedTeam : 0) : 0, token)
         .then((result) => {
             if (result) {
                 window.location.reload();
             }
         })
         .catch((error) => {
-            console.error(error instanceof Error ? error.message : "Erreur lors de l'inscription au tournoi. Veuillez réessayer.");
+            show(error.message, "error");
         });
     }
 
-    useEffect(() => {
-        fetchTeamsByUserId(localStorage.getItem("userId") ? parseInt(localStorage.getItem("userId")!) : 0).then((data: Team[]) => {
+    useEffect(() => { 
+        fetchTeamsByUserId(userId, token).then((data: Team[]) => {
             if (data.length > 0) {
                 setTeam(data);
             }

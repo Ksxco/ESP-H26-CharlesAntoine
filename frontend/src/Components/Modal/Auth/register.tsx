@@ -1,18 +1,30 @@
 import Button from '@mui/material/Button';
 import type { User } from "../../../Models/User";
 import { Link } from 'react-router';
-import { registerUser } from '../../apiCalls/auth';
+import { registerUser } from '../../api/auth';
 import styles from '../../../Components/css/auth.module.css';
+import { useNotification } from '../../context/NotificationContext';
+import { useState } from 'react';
+import type { ApiError } from '../../../Models/ApiError';
 
 export function RegisterForm({ openLogin } : { openLogin: () => void }) {
+    const { show } = useNotification();
+
+    const [fieldErrors, setFieldErrors] = useState<string[]>([]);
 
     const handleRegister = (data: User) => {
+        setFieldErrors([]);
         registerUser(data)
-            .then(result => {
-                if (result) {
-                    alert("Inscription réussie ! Vous pouvez maintenant vous connecter.");
-                    openLogin();
+            .then(() => {
+                show("Inscription complété avec succès", "success");
+                openLogin();
+            })
+            .catch(error => {
+                const apiError = error as ApiError
+                if(apiError.errors.length > 0) {
+                    setFieldErrors(apiError.errors);
                 }
+                show(apiError.message, "error");
             });
     };
 
@@ -92,6 +104,14 @@ export function RegisterForm({ openLogin } : { openLogin: () => void }) {
                         </div>
                     </div>
                 </div>
+
+                {fieldErrors.map(
+                    (error, index) => (
+                        <p className={styles.error} key={index}>
+                            {error}
+                        </p>
+                    )
+                )}
 
                 <Button type="submit" variant="contained" color="primary" fullWidth>
                     S'inscrire

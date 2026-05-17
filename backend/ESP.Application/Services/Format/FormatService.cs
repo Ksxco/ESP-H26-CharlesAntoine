@@ -1,4 +1,5 @@
 ﻿using ESP.Application.DTOS;
+using ESP.Application.Exceptions.Type;
 using ESP.Domain.Interfaces.Repositories;
 
 namespace ESP.Application.Services.Format;
@@ -24,7 +25,7 @@ public class FormatService : IFormatService
         var format = await _formatRepo.GetFormatById(id);
         if (format == null)
         {
-            throw new InvalidDataException("Format non trouvé");
+            throw new NotFoundException("Format non trouvé");
         }
         return new FormatDto
         {

@@ -1,20 +1,26 @@
 import { playwright } from '@vitest/browser-playwright'
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
+import mkcert from 'vite-plugin-mkcert'
 
 // https://vite.dev/config/
-export default defineConfig({
-  plugins: [
-    react({
+export default defineConfig(() => {
+  const isCI = process.env.CI === 'true'
+
+  return {
+    plugins: [
+      react({
       babel: {
         plugins: [['babel-plugin-react-compiler']],
       },
     }),
-  ],
-  test: {
-    browser: {
-      provider: playwright(),
-      instances: [{ browser: 'chromium' }]
+      ...(!isCI ? [mkcert()] : [])
+    ],
+    test: {
+      browser: {
+        provider: playwright(),
+        instances: [{ browser: 'chromium' }]
+      },
     },
-  },
+  }
 })

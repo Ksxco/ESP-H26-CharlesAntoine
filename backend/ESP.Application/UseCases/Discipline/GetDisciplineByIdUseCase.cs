@@ -1,6 +1,7 @@
 ﻿using ESP.Application.DTOS;
 using ESP.Domain.Interfaces.Repositories;
 using ESP.Application.UseCases.Interfaces;
+using ESP.Application.Exceptions.Type;
 
 namespace ESP.Application.UseCases;
 
@@ -16,7 +17,7 @@ public class GetDisciplineByIdUseCase :  IGetDisciplineByIdUseCase
         var discipline = await _disciplineRepo.GetDisciplineById(id);
         if (discipline == null)
         {
-            throw new InvalidDataException("Discipline non trouvée");
+            throw new NotFoundException("Discipline non trouvée");
         }
         return new DisciplineDto
         {

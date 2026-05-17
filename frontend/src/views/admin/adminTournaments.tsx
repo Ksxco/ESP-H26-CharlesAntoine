@@ -4,26 +4,56 @@ import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import { Layout } from "../../layout";
 import styles from "../../Components/css/tournament.module.css";
 import { CreateTournamentForm } from "../../Components/Modal/Tournament/addTournament";
-import { fetchAllTournaments } from "../../Components/apiCalls/tournament";
+import { UpdateTournamentForm } from "../../Components/Modal/Tournament/editTournament";
+import { fetchAllTournaments, fetchTournamentById } from "../../Components/api/tournament";
 import { ModalComponent } from "../../Components/Modal";
 import type { Tournament } from "../../Models/Tournament";
-import { Edit } from "@mui/icons-material";
+import { Delete, Edit } from "@mui/icons-material";
 import { Outlet, useNavigate } from "react-router";
+import { DeleteTournament } from "../../Components/Modal/Tournament/deleteTournament";
 
 export function AdminTournaments() {
     const [tab, setTab] = useState(0);
     const [loading, setLoading] = useState(true);
     const [open, setOpen] = useState(false);
-    const navigate = useNavigate();
     const [modalContent, setModalContent] = useState<React.ReactNode>(null);
+    const navigate = useNavigate();
 
     const [tournaments, setTournaments] = useState<Tournament[]>([]);
 
 
-    const handleOpen = () => {
-        setModalContent(<CreateTournamentForm />);
+    const handleOpenCreate = () => {
+        setModalContent(<CreateTournamentForm
+            onClose={() => setOpen(false)}
+            onTournamentCreated={(createdTournament) => {
+                setTournaments(prev => prev.map(t => t.id === createdTournament.id ? createdTournament : t))
+            }}
+        />);
         setOpen(true);
     }
+
+    async function handleOpenUpdate(id: number) {
+        const tournamentData = await fetchTournamentById(id);
+        setModalContent(<UpdateTournamentForm
+            tournament={tournamentData}
+            onClose={() => setOpen(false)}
+            onTournamentUpdated={(updatedTournament) => {
+                setTournaments(prev => prev.map(t => t.id === updatedTournament.id ? updatedTournament : t))
+            }} 
+        />);
+        setOpen(true);
+    }
+
+    async function handleOpenDelete(tournament: Tournament) {
+            setModalContent(<DeleteTournament
+                tournament={tournament!}
+                onClose={() => setOpen(false)}
+                onTournamentDeleted={() => {
+                    navigate("/tournaments")
+                }}
+            />)
+            setOpen(true);
+        }
 
     useEffect(() => {
         fetchAllTournaments()
@@ -41,7 +71,7 @@ export function AdminTournaments() {
             <div className={styles.container}>
                 <div className={styles.header}>
                     <h1 className={styles.title}>GESTION DES TOURNOIS</h1>
-                    <Button variant="contained" color="primary" className={styles.createBtn} onClick={handleOpen}>
+                    <Button variant="contained" color="primary" className={styles.btn} onClick={handleOpenCreate}>
                         Créer un tournoi
                     </Button>
                 </div>
@@ -80,8 +110,11 @@ export function AdminTournaments() {
                             {t.nom} - {t.description || "Pas de description"}
                         </span>
                         <div>
-                            <IconButton onClick={() => navigate(`/tournaments/${t.id}`)}>
+                            <IconButton onClick={() => handleOpenUpdate(t.id)}>
                                 <Edit />
+                            </IconButton>
+                            <IconButton onClick={() => handleOpenDelete(t)}>
+                                <Delete />
                             </IconButton>
                         </div>
                     </Card>

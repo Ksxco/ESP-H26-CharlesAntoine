@@ -1,75 +1,213 @@
-# Challenger (ESP-H26-CharlesAntoine)
+# ESP-H26-CharlesAntoine
 
-## Aperçu
-**Challenger** est une application de gestion de tournois de jeux vidéos et de sport pour but de faciliter les utilisateurs à créer leur propre tournoi et à participer à des tournois
+Application web full-stack de gestion de tournois. Le projet permet de consulter, créer et administrer des tournois, des équipes et des brackets, avec une authentification utilisateur et une API ASP.NET Core.
 
-## Objectifs
-- Offrir une interface simple et efficace
-- Réduire les tâches manuelles répétitives
-- Centraliser les données et actions clés
-- Faciliter l’évolution du projet à long terme
+## Fonctionnalites
 
-## Fonctionnalités principales
-- Gestion des éléments métier (création, consultation, mise à jour, suppression)
-- Tableau de bord synthétique pour le suivi
-- Recherche et filtrage des données
-- Validation des entrées utilisateur
-- Gestion des états et retours visuels (succès, erreur, chargement)
+- Authentification avec jetons JWT et refresh token.
+- Gestion des utilisateurs,équipes, tournois, domaines, disciplines, formats et états.
+- Création, modification, suppression et inscription aux tournois.
+- Génération et affichage de brackets.
+- Interface administrateur pour gérer les données principales.
+- API documentée avec Swagger en environnement de développement.
 
-## Architecture (vue d’ensemble)
-L’application est organisée autour de couches séparées pour améliorer la lisibilité et la maintenabilité :
-- **Interface** : composants visuels et interactions utilisateur
-- **Logique applicative** : règles métier et traitements
-- **Accès aux données** : communication avec la source de données/API
+## Technologies
+
+### Frontend
+
+- React 19
+- TypeScript
+- Vite
+- Material UI
+- Redux Toolkit
+- React Router
+- Axios / appels HTTP via `VITE_API_URL`
+
+### Backend
+
+- .NET 8
+- ASP.NET Core Web API
+- Entity Framework Core
+- MySQL avec Pomelo.EntityFrameworkCore.MySql
+- FluentValidation
+- JWT Bearer Authentication
+- Swagger / Swashbuckle
+- Tests avec NUnit, Moq et coverlet
 
 ## Structure du projet
-```text
+
+```txt
 ESP-H26-CharlesAntoine/
-├─ backend/
-│  ├─ ApplicationTests
-│  ├─ ESP.Application
-│  │  ├─ DTOS/ 
-│  │  ├─ Exceptions/ 
-│  │  ├─ Interfaces/ 
-│  │  ├─ Mappings/ 
-│  │  ├─ Services/ 
-│  │  ├─ UseCases/ 
-│  │  └─Validators/ 
-│  ├─ ESP.Domain
-│  │  ├─ Entities/ 
-│  │  └─ Interface/Repositories 
-│  ├─ ESP.Infrastructure
-│  │  ├─ Data/ 
-│  │  ├─ Migrations/MySQL
-│  │  ├─ Provider/  
-│  │  └─ Repositories/ 
-│  ├─ ESP.WebAPI
-│  │  └─ Controllers/ 
-│  └─ README.md/
-├─ frontend/
-│  ├─ .github/workflows
-│  ├─ dist
-│  ├─ src/
-│  │  ├─ components/ 
-│  │  ├─ models/
-│  │  ├─ assets/fonts
-│  │  ├─ layout/
-│  │  └─ views/
-│  └─ README.MD
-└─ README.md
++-- backend/
+|   +-- Challenger.sln
+|   +-- ESP.WebAPI/          # API ASP.NET Core, controllers, configuration
+|   +-- ESP.Application/     # services, use cases, DTOs, validations, mappings
+|   +-- ESP.Domain/          # entités et interfaces de repositories
+|   +-- ESP.Infrastructure/  # EF Core, repositories, migrations, providers
+|   +-- ApplicationTests/    # tests automatisés
++-- frontend/
+|   +-- src/
+|   |   +-- Components/      # modals, appels API, CSS, mappers
+|   |   +-- Models/          # types TypeScript
+|   |   +-- layout/          # layout global et appbar
+|   |   +-- redux/           # store et reducers
+|   |   +-- views/           # pages utilisateur, tournoi, equipe, admin, bracket
+|   +-- package.json
+|   +-- vite.config.ts
++-- README.md
 ```
 
-## Cas d’utilisation
-- Suivre et gérer les entités principales du projet
-- Consulter rapidement les informations utiles
-- Exécuter les actions courantes depuis une interface unique
+## Prerequis
 
-## État du projet
-Projet en développement actif.  
-Les fonctionnalités évoluent de manière itérative selon les priorités.
+- Node.js 18 ou plus récent
+- npm
+- .NET SDK 8
+- MySQL 8 ou une base compatible
+- Visual Studio 2022 ou un editeur compatible .NET, optionnel mais pratique
+
+## Configuration
+
+### Backend
+
+L'API lit sa configuration depuis les fichiers `appsettings*.json`, les variables d'environnement et un fichier `.env` chargé avec DotNetEnv.
+
+Pour une configuration locale, creer un fichier `.env` dans le dossier `backend/ESP.WebAPI` ou lancer l'API avec les variables suivantes disponibles dans l'environnement :
+
+```env
+DB_SERVER=localhost
+DB_PORT=3306
+DB_DATABASE=challenger_dev
+DB_USER=root
+DB_PASSWORD=mot_de_passe
+```
+
+Adapter les valeurs selon la base de données locale.
+
+### Frontend
+
+Créer un fichier `.env` dans le dossier `frontend` :
+
+```env
+VITE_API_URL=https://localhost:7227/api
+```
+
+Si l'API est lancee en HTTP, utiliser plutot :
+
+```env
+VITE_API_URL=http://localhost:7227/api
+```
+
+## Installation
+
+### Backend
+
+```bash
+cd backend
+dotnet restore Challenger.sln
+dotnet build Challenger.sln
+```
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+```
+
+## Lancement en developpement
+
+### 1. Lancer l'API
+
+```bash
+cd backend
+dotnet run --project ESP.WebAPI/ESP.API.csproj --launch-profile https
+```
+
+Endpoints locaux par defaut :
+
+- API HTTPS : `https://localhost:7227`
+- API HTTP : `http://localhost:7227`
+- Swagger : `https://localhost:7227/swagger`
+
+### 2. Lancer le frontend
+
+Dans un second terminal :
+
+```bash
+cd frontend
+npm run dev
+```
+
+L'application Vite est accessible par défaut sur :
+
+```txt
+https://localhost:5173
+```
+
+Le plugin `vite-plugin-mkcert` est utilise hors CI pour faciliter le HTTPS local.
+
+## Tests et qualité
+
+### Backend
+
+```bash
+cd backend
+dotnet test Challenger.sln
+```
+
+### Frontend
+
+```bash
+cd frontend
+npm run lint
+npm run build
+```
+
+## Routes API principales
+
+Les controllers exposent les routes sous le prefixe `/api`.
+
+- `POST /api/Auth/login`
+- `POST /api/Auth/refresh`
+- `POST /api/Auth/logout`
+- `POST /api/Utilisateur/add`
+- `GET /api/Tournoi/getAllTournois`
+- `GET /api/Tournoi/getTournoiById/{id}`
+- `POST /api/Tournoi/create`
+- `PUT /api/Tournoi/update`
+- `DELETE /api/Tournoi/delete`
+- `POST /api/Tournoi/registerTournoi`
+- `POST /api/Tournoi/generateBracket`
+- `GET /api/Equipe/getAllEquipes`
+- `GET /api/Equipe/getEquipeById/{id}`
+- `GET /api/Equipe/getEquipesByTournoiId/{tournoiId}`
+- `GET /api/Equipe/getEquipesByUserId/{userId}`
+- `POST /api/Equipe/create`
+- `PUT /api/Equipe/update`
+- `DELETE /api/Equipe/delete/{equipeId}`
+- `GET /api/Format/getAllFormats`
+- `GET /api/Etat/getAllEtats`
+- `GET /api/Domaine/getAllDomaines`
+- `GET /api/Discipline/getAllDisciplines`
+
+La documentation Swagger est disponible lorsque `ASPNETCORE_ENVIRONMENT=Development`.
+
+## Scripts utiles
+
+### Frontend
+
+- `npm run dev` : lance le serveur de developpement Vite.
+- `npm run build` : compile TypeScript et genere le build de production.
+- `npm run lint` : execute ESLint.
+- `npm run preview` : sert localement le build de production.
+
+### Backend
+
+- `dotnet restore Challenger.sln` : restaure les packages NuGet.
+- `dotnet build Challenger.sln` : compile la solution.
+- `dotnet test Challenger.sln` : lance les tests.
+- `dotnet run --project ESP.WebAPI/ESP.API.csproj --launch-profile https` : lance l'API en local.
 
 ## Auteur
-Charles-Antoine
 
-## Licence
-À définir.
+Charles-Antoine

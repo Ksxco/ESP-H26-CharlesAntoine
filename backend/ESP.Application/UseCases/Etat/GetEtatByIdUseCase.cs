@@ -1,4 +1,5 @@
 ﻿using ESP.Application.DTOS;
+using ESP.Application.Exceptions.Type;
 using ESP.Application.UseCases.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
 
@@ -16,7 +17,7 @@ public class GetEtatByIdUseCase : IGetEtatByIdUseCase
         var etat = await _etatRepo.GetEtatById(id);
         if (etat == null)
         {
-            throw new InvalidDataException("Etat non trouvé");
+            throw new NotFoundException("État non trouvé");
         }
         return new EtatDto
         {

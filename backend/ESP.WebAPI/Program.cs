@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.RateLimiting;
 using System.Threading.RateLimiting;
 using System.Text.Json;
 
+
 public class Program
 {
     public static void Main(string[] args)
@@ -53,9 +54,10 @@ public class Program
         {
             options.AddDefaultPolicy(policy =>
             {
-                policy.WithOrigins("http://localhost:5173", "https://dev.challenger.espcafortier.com", "https://challenger.espcafortier.com")
+                policy.WithOrigins("https://localhost:5173", "https://dev.challenger.espcafortier.com", "https://challenger.espcafortier.com")
                       .AllowAnyHeader()
-                      .AllowAnyMethod();
+                      .AllowAnyMethod()
+                      .AllowCredentials();
             });
         });
 
@@ -81,6 +83,7 @@ public class Program
         app.UseRateLimiter();
         app.UseHttpsRedirection();
         app.UseCors();
+        app.UseMiddleware<ExceptionMiddleware>();
 
         app.UseAuthentication();
         app.UseAuthorization();

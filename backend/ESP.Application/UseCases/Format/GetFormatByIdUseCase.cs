@@ -1,6 +1,7 @@
 ﻿using ESP.Application.DTOS;
 using ESP.Domain.Interfaces.Repositories;
 using ESP.Application.UseCases.Interfaces;
+using ESP.Application.Exceptions.Type;
 
 namespace ESP.Application.UseCases;
 
@@ -16,7 +17,7 @@ public class GetFormatByIdUseCase : IGetFormatByIdUseCase
         var format = await _formatRepo.GetFormatById(id);
         if (format == null)
         {
-            throw new InvalidDataException("Format non trouvé");
+            throw new NotFoundException("Format non trouvé");
         }
         return new FormatDto
         {

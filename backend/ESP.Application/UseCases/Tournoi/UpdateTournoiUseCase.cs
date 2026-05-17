@@ -1,4 +1,5 @@
 ﻿using ESP.Application.DTOS;
+using ESP.Application.Exceptions.Type;
 using ESP.Application.UseCases.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
 using FluentValidation;
@@ -15,19 +16,20 @@ public class UpdateTournoiUseCase : IUpdateTournoiUseCase
         _tournoiRepo = tournoiRepo;
         _validator = validator;
     }
-    public async Task Execute(CreateUpdateTournoiDto updateTournoiDto)
+    public async Task<CreateUpdateTournoiDto> Execute(CreateUpdateTournoiDto updateTournoiDto)
     {
         ValidationResult validationResult = await _validator.ValidateAsync(updateTournoiDto);
         if (!validationResult.IsValid)
         {
-            throw new ValidationException(validationResult.Errors);
+            throw new Exceptions.Type.ValidationException(validationResult.Errors.Select(e => e.ErrorMessage).ToList());
         }
         var tournoi = await _tournoiRepo.GetById(updateTournoiDto.Id);
         if (tournoi == null)
         {
-            throw new Exception("Aucun tournoi trouvé avec l'ID spécifié.");
+            throw new NotFoundException("Aucun tournoi trouvé avec l'ID spécifié.");
         }
         var updatedTournoi = TournoiMapping.ToEntityUpdate(updateTournoiDto);
-        await _tournoiRepo.Update(updatedTournoi);
+        var returnedTournoi = await _tournoiRepo.Update(updatedTournoi);
+        return TournoiMapping.ToDtoUpdate(returnedTournoi);
     }
 }

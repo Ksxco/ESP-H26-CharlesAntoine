@@ -4,7 +4,7 @@ import CalendarTodayIcon from '@mui/icons-material/CalendarToday';
 import { Layout } from "../layout";
 import styles from "../Components/css/tournament.module.css";
 import { CreateTournamentForm } from "../Components/Modal/Tournament/addTournament";
-import { fetchAllTournaments } from "../Components/apiCalls/tournament";
+import { fetchAllTournaments } from "../Components/api/tournament";
 import { ModalComponent } from "../Components/Modal";
 import type { Tournament } from "../Models/Tournament";
 import { MoreVert } from "@mui/icons-material";
@@ -21,7 +21,12 @@ export function Tournaments() {
 
 
     const handleOpen = () => {
-        setModalContent(<CreateTournamentForm />);
+        setModalContent(<CreateTournamentForm
+            onClose={() => setOpen(false)}
+            onTournamentCreated={(createdTournament) => {
+                setTournaments(prev => [...prev, createdTournament])
+            }}
+        />);
         setOpen(true);
     }
 
@@ -41,7 +46,7 @@ export function Tournaments() {
             <div className={styles.container}>
                 <div className={styles.header}>
                     <h1 className={styles.title}>TOURNOIS</h1>
-                    <Button variant="contained" color="primary" className={styles.createBtn} onClick={handleOpen}>
+                    <Button variant="contained" color="primary" className={styles.btn} onClick={handleOpen}>
                         Créer un tournoi
                     </Button>
                 </div>

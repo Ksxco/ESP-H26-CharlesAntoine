@@ -1,23 +1,27 @@
-import { useParams } from "react-router";
+import { useNavigate, useParams } from "react-router";
 import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import { Button, Card } from "@mui/material";
 import styles from "../../Components/css/tournament.module.css";
 
 import type { Tournament } from "../../Models/Tournament";
 
-import { fetchDisciplineById } from "../../Components/apiCalls/discipline";
-import { fetchDomaineById } from "../../Components/apiCalls/domaine";
-import { fetchEtatById } from "../../Components/apiCalls/etat";
-import { fetchFormatById } from "../../Components/apiCalls/format";
-import { fetchTournamentById } from "../../Components/apiCalls/tournament";
+import { fetchDisciplineById } from "../../Components/api/discipline";
+import { fetchDomaineById } from "../../Components/api/domaine";
+import { fetchEtatById } from "../../Components/api/etat";
+import { fetchFormatById } from "../../Components/api/format";
+import { fetchTournamentById } from "../../Components/api/tournament";
 
 import { ModalComponent } from "../../Components/Modal";
+import { UpdateTournamentForm } from "../../Components/Modal/Tournament/editTournament";
+import { DeleteTournament } from "../../Components/Modal/Tournament/deleteTournament";
 import { RegisterTournament } from "../../Components/Modal/Tournament/registerTournament";
 import { Layout } from "../../layout";
-import { fetchTeamsByTournamentId } from "../../Components/apiCalls/team";
+import { fetchTeamsByTournamentId } from "../../Components/api/team";
 import { GenerateBracket } from "../../Components/Modal/Tournament/generateBracket";
 import BracketView from "../bracket";
 import { mapBracket } from "../../Components/mapper/bracketMapper";
+
 
 export function InfoTournament() {
     const id = useParams();
@@ -27,10 +31,34 @@ export function InfoTournament() {
     const [etat, setEtat] = useState<string>("");
     const [format, setFormat] = useState<string>("");
     const [listRegistration, setListRegistration] = useState<string[]>([]);
+    const user = useSelector((state: any) => state.auth.user);
+    const navigate = useNavigate()
 
     const [modalContent, setModalContent] = useState<React.ReactNode>(null);
     const [open, setOpen] = useState(false);
     const [isVisible, setIsVisible] = useState(false);
+
+    async function handleOpenUpdate() {
+        setModalContent(<UpdateTournamentForm 
+            tournament={tournament!} 
+            onClose={() => setOpen(false)} 
+            onTournamentUpdated={(updatedTournament) => {
+                setTournament(updatedTournament);
+            }} 
+        />)
+        setOpen(true);
+    }
+
+    async function handleOpenDelete() {
+        setModalContent(<DeleteTournament
+            tournament={tournament!}
+            onClose={() => setOpen(false)}
+            onTournamentDeleted={() => {
+                navigate("/tournaments")
+            }}
+        />)
+        setOpen(true);
+    }
 
     const handleOpenRegister = () => {
         if (tournament) {
@@ -52,36 +80,33 @@ export function InfoTournament() {
                 throw new Error("ID du tournoi manquant dans l'URL.");
             }
 
-            try {
-                const tournamentData = await fetchTournamentById(parseInt(id.id));
-                const [
-                    disciplineData,
-                    domaineData,
-                    etatData,
-                    formatData,
-                    teamsData
-                ] = await Promise.all([
-                    fetchDisciplineById(tournamentData.disciplineId),
-                    fetchDomaineById(tournamentData.domaineId),
-                    fetchEtatById(tournamentData.etatId),
-                    fetchFormatById(tournamentData.formatId),
-                    fetchTeamsByTournamentId(tournamentData.id)
-                ]);
+            const tournamentData = await fetchTournamentById(parseInt(id.id));
+            const [
+                disciplineData,
+                domaineData,
+                etatData,
+                formatData,
+                teamsData
+            ] = await Promise.all([
+                fetchDisciplineById(tournamentData.disciplineId),
+                fetchDomaineById(tournamentData.domaineId),
+                fetchEtatById(tournamentData.etatId),
+                fetchFormatById(tournamentData.formatId),
+                fetchTeamsByTournamentId(tournamentData.id)
+            ]);
 
-                const mappedBracket = tournamentData.bracket ? mapBracket(tournamentData.bracket) : null;
+            console.log(teamsData);
 
-                setTournament({ ...tournamentData, bracket: mappedBracket });
-                setDiscipline(disciplineData?.discipline ?? "Discipline inconnue");
-                setDomaine(domaineData?.domaine ?? "Domaine inconnu");
-                setEtat(etatData?.etat ?? "État inconnu");
-                setFormat(formatData?.format ?? "Format inconnu");
+            const mappedBracket = tournamentData.bracket ? mapBracket(tournamentData.bracket) : null;
 
-                if (teamsData?.length > 0) {
-                    setListRegistration(teamsData.map((t: { nomEquipe: any; }) => t.nomEquipe));
-                }
+            setTournament({ ...tournamentData, bracket: mappedBracket });
+            setDiscipline(disciplineData?.discipline ?? "Discipline inconnue");
+            setDomaine(domaineData?.domaine ?? "Domaine inconnu");
+            setEtat(etatData?.etat ?? "État inconnu");
+            setFormat(formatData?.format ?? "Format inconnu");
 
-            } catch (error) {
-                console.error("Erreur :", error);
+            if (teamsData?.length > 0) {
+                setListRegistration(teamsData.map((t: { nomEquipe: any; }) => t.nomEquipe));
             }
         };
 
@@ -113,16 +138,16 @@ export function InfoTournament() {
                                 <p><strong>Date de début :</strong> {new Date(tournament.dateDebutTournoi).toLocaleDateString()}</p>
                                 <p><strong>Date de fin :</strong> {new Date(tournament.dateFinTournoi).toLocaleDateString()}</p>
                                 {isVisible ?
-                                    <Button variant="contained" color="primary" onClick={handleOpenRegister} disabled={localStorage.getItem("userId") ? false : true}>
+                                    <Button variant="contained" color="primary" onClick={handleOpenRegister} disabled={!user.id || user.role === "admin"}>
                                         S'inscrire au tournoi
                                     </Button> 
                                     :
-                                    localStorage.getItem("isAdmin") === "true" ? 
+                                    user?.role === "admin" ?
                                         <p className={styles.error}>Compte administrateur détecté. Veuillez créer un compte utilisateur pour vous inscrire à ce tournoi.</p> 
                                         : 
                                         <p className={styles.error}>Les inscriptions ne sont pas encore ouvertes pour ce tournoi.</p>
                                 }
-                                {!localStorage.getItem("userId") && <p className={styles.error}>Veuillez vous connecter pour vous inscrire à ce tournoi.</p>}
+                                {(!user?.id) && <p className={styles.error}>Veuillez vous connecter pour vous inscrire à ce tournoi.</p>}
                             </div>
                             <div className={styles.listRegistration}>
                                 <h2 className={styles.subtitle}>Inscriptions</h2>
@@ -139,6 +164,16 @@ export function InfoTournament() {
                                     <p>Aucune inscription pour le moment.</p>
                                 )}
                             </div>
+                            {user?.id === tournament.responsableId ? (
+                                <div className={styles.btnDiv}>
+                                    <Button variant="outlined" color="secondary" onClick={handleOpenUpdate}>
+                                        Modifier
+                                    </Button>
+                                    <Button variant="outlined" color="secondary" onClick={handleOpenDelete}>
+                                        Supprimer
+                                    </Button>
+                                </div>
+                            ) : ""}
                         </div>
                         <div className={styles.arbreContainer}>
                             <h2 className={styles.subtitle}>Arbre du tournoi</h2>

@@ -17,28 +17,14 @@ public class FormatController : ControllerBase
     [HttpGet("getAllFormats")]
     public async Task<ActionResult<FormatDto>> GetAllFormats()
     {
-        try
-        {
-            var formats = await _getAllFormatsUseCase.Execute();
-            return Ok(formats);
-        }
-        catch (InvalidDataException ex)
-        {
-            return BadRequest(ex.Message);
-        }
+        var formats = await _getAllFormatsUseCase.Execute();
+        return Ok(formats);
     }
 
     [HttpGet("getFormatById/{id}")]
     public async Task<ActionResult<FormatDto>> GetFormatById(int id)
     {
-        try
-        {
-            var format = await _getFormatByIdUseCase.Execute(id);
-            return Ok(format);
-        }
-        catch (InvalidDataException ex)
-        {
-            return BadRequest(ex.Message);
-        }
+        var format = await _getFormatByIdUseCase.Execute(id);
+        return Ok(format);
     }
 }

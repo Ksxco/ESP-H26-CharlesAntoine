@@ -1,13 +1,17 @@
 import { useEffect, useState } from "react";
+import { useSelector } from "react-redux";
 import { useParams } from "react-router";
 import { Button } from "@mui/material";
 import styles from "../../../Components/css/bracket.module.css";
 import type { Tournament } from "../../../Models/Tournament";
 
-import { fetchTournamentById, generateBracket } from "../../apiCalls/tournament";
+import { fetchTournamentById, generateBracket } from "../../api/tournament";
+import { useNotification } from "../../context/NotificationContext";
 
 export function GenerateBracket({ setOpen }: { setOpen: (open: boolean) => void }) {
     const id = useParams();
+    const token = useSelector((state: any) => state.auth.accessToken);
+    const { show } = useNotification();
     const [tournament, setTournament] = useState<Tournament | null>(null);
     const [selectedType, setSelectedType] = useState<string>("");
 
@@ -18,7 +22,7 @@ export function GenerateBracket({ setOpen }: { setOpen: (open: boolean) => void 
                     setTournament(data);
                 })
                 .catch((error) => {
-                    console.error("Erreur lors de la récupération du tournoi :", error);
+                    show(error.message, "error");
                 });
         }
         else {
@@ -27,15 +31,10 @@ export function GenerateBracket({ setOpen }: { setOpen: (open: boolean) => void 
     }, [id]);
 
     const handleGenerate = async () => {
-        try{
-            const bracket = await generateBracket(parseInt(id.id!), selectedType);
-            const updatedTournament = await fetchTournamentById(parseInt(id.id!));
-            setTournament({...updatedTournament, bracket: bracket});
-            setOpen(false);
-        }
-        catch (error) {
-            console.error("Erreur lors de la génération de l'arbre :", error);
-        }
+        const bracket = await generateBracket(parseInt(id.id!), selectedType, token);
+        const updatedTournament = await fetchTournamentById(parseInt(id.id!));
+        setTournament({...updatedTournament, bracket: bracket});
+        setOpen(false);
     }
 
     return (

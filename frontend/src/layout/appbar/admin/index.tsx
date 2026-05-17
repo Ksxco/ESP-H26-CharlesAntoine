@@ -1,15 +1,16 @@
 import { Button, Toolbar } from "@mui/material";
 import Text from '@mui/material/Typography';
-import { Link, useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { ModalComponent } from "../../../Components/Modal";
 import styles from "../../../Components/css/appbar.module.css";
 import { useAppDispatch } from "../../../redux/hooks";
 import { logout } from "../../../redux/reducers";
+import { useSelector } from "react-redux";
 
 export function AdminAppBar({open, setOpen, modalContent, openLogin}: {open: boolean, setOpen: (open: boolean) => void, modalContent: React.ReactNode, openLogin: () => void}) {
-    const username = localStorage.getItem("Username");
+    const username = useSelector((state: any) => state.auth.user?.username);
+    const isAuthenticated = useSelector((state: any) => state.auth.isAuth);
     const dispatch = useAppDispatch();
-    const navigate = useNavigate();
 
     return (
         <Toolbar className={styles.toolbar}>
@@ -31,22 +32,21 @@ export function AdminAppBar({open, setOpen, modalContent, openLogin}: {open: boo
                 {username ? `${username}` : ""}
                 </Text>
 
-                {localStorage.getItem("token") ? (
+                {isAuthenticated ? (
                 <div className={styles.navGroup}>
                     <Button
                     color="inherit"
                     onClick={() => {
                         dispatch(logout());
-                        navigate("/");
                     }}
                     >
-                    Se déconnecter
+                        Se déconnecter
                     </Button>
                 </div>
                 ) : (
                 <div className={styles.navGroup}>
                     <Button color="inherit" onClick={openLogin}>
-                    Se connecter
+                        Se connecter
                     </Button>
                 </div>
                 )}

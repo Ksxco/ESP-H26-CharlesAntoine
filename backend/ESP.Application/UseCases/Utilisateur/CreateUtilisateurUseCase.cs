@@ -1,5 +1,6 @@
 ﻿using ESP.Application.DTOS;
 using ESP.Application.Entities;
+using ESP.Application.Exceptions.Type;
 using ESP.Application.UseCases.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
 using FluentValidation;
@@ -27,22 +28,18 @@ public class CreateUtilisateurUseCase : ICreateUtilisateurUseCase
         ValidationResult validationResult = await _validator.ValidateAsync(utilisateurDto);
         if (!validationResult.IsValid)
         {
-            throw new ValidationException(validationResult.Errors);
+            throw new Exceptions.Type.ValidationException(validationResult.Errors.Select(e => e.ErrorMessage).ToList());
         }
             
         // Vérifier si le courriel existe déjà
         var existingUser = await _utilisateurRepository.FindByEmail(utilisateurDto.Courriel);
         if (existingUser != null)
         {
-            throw new ValidationException($"Un utilisateur avec le courriel '{utilisateurDto.Courriel}' existe déjà.");
+            throw new ConflictException($"Un utilisateur avec le courriel '{utilisateurDto.Courriel}' existe déjà.");
         }
             
         // Hash du mot de passe
         utilisateurDto.MotDePasse = _passwordHasher.HashPassword(null, utilisateurDto.MotDePasse);
-        if (string.IsNullOrEmpty(utilisateurDto.MotDePasse))
-        {
-            throw new ValidationException("Erreur lors du hash du mot de passe.");
-        }
             
         // Convertir le DTO en entité, enregistrer l'utilisateur et retourner le DTO résultant
         var user = UtilisateurMapping.ToEntityCreate(utilisateurDto);

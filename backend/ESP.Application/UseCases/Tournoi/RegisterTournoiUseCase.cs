@@ -1,4 +1,5 @@
-﻿using ESP.Application.UseCases.Interfaces;
+﻿using ESP.Application.Exceptions.Type;
+using ESP.Application.UseCases.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
 
 namespace ESP.Application.UseCases;
@@ -17,7 +18,7 @@ public class RegisterTournoiUseCase : IRegisterTournoiUseCase
         var tournoi = await _tournoiRepo.GetById(tournoiId);
         if (tournoi == null)
         {
-            throw new Exception("Tournoi non trouvé");
+            throw new NotFoundException("Tournoi non trouvé");
         }
         if (equipeId != 0)
         {

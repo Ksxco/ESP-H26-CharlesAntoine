@@ -58,6 +58,7 @@ public static class TournoiMapping
     {
         return new Tournoi
         {
+            Id = dto.Id,
             Nom = dto.Nom,
             DateDebutInscription = dto.DateDebutInscription,
             DateFinInscription = dto.DateFinInscription,
@@ -80,6 +81,7 @@ public static class TournoiMapping
     {
         return new CreateUpdateTournoiDto
         {
+            Id = entity.Id,
             Nom = entity.Nom,
             DateDebutInscription = entity.DateDebutInscription,
             DateFinInscription = entity.DateFinInscription,

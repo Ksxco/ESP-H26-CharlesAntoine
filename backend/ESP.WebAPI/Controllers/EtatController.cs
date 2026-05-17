@@ -17,28 +17,14 @@ public class EtatController : ControllerBase
     [HttpGet("getAllEtats")]
     public async Task<ActionResult<EtatDto>> GetAllEtats()
     {
-        try
-        {
-            var etats = await _getAllEtatsUseCase.Execute();
-            return Ok(etats);
-        }
-        catch (InvalidDataException ex)
-        {
-            return BadRequest(ex.Message);
-        }
+        var etats = await _getAllEtatsUseCase.Execute();
+        return Ok(etats);
     }
 
     [HttpGet("getEtatById/{id}")]
     public async Task<ActionResult<EtatDto>> GetEtatById(int id)
     {
-        try
-        {
-            var etat = await _getEtatByIdUseCase.Execute(id);
-            return Ok(etat);
-        }
-        catch (InvalidDataException ex)
-        {
-            return BadRequest(ex.Message);
-        }
+        var etat = await _getEtatByIdUseCase.Execute(id);
+        return Ok(etat);
     }
 }

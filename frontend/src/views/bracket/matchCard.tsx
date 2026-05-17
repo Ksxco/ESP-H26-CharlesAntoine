@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import styles from "../../Components/css/bracket.module.css";
 import { TeamRow } from "./teamRow";
-import { fetchTeamById } from "../../Components/apiCalls/team";
+import { fetchTeamById } from "../../Components/api/team";
 import type { Team } from "../../Models/Team";
 
 export function MatchCard({ match, innerRef }: { match: any; innerRef: any }) {
