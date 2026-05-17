@@ -25,7 +25,7 @@ export function UpdateTeamForm({ team, onClose, onTeamUpdated } : { team: Team, 
         setSelectedDomaine(parseInt(event.target.value));
     };
 
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
+    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
 
         setFormData((prev) => ({
@@ -66,7 +66,7 @@ export function UpdateTeamForm({ team, onClose, onTeamUpdated } : { team: Team, 
             }}>
                 {/* Titre */}
                 <div className={styles.inputGroup}>
-                    <TextField fullWidth label="Nom de l'équipe" name="teamName" value={formData.nomEquipe} onChange={handleInputChange} />
+                    <TextField fullWidth label="Nom de l'équipe" name="nomEquipe" value={formData.nomEquipe} onChange={handleInputChange} />
                 </div>
 
                 {/* Domaine */}
@@ -95,7 +95,6 @@ export function UpdateTeamForm({ team, onClose, onTeamUpdated } : { team: Team, 
 
                 {/* Description */}
                 <div className={styles.inputGroup}>
-                    <label className={styles.label}>Description</label>
                     <TextField label="Description" name="description" multiline value={formData.description} onChange={handleInputChange} rows={4} />
                 </div>
 

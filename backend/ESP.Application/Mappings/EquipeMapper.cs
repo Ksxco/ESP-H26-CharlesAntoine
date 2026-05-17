@@ -34,6 +34,7 @@ public static class EquipeMapping
     {
         return new Equipe
         {
+            Id = dto.Id,
             NomEquipe = dto.NomEquipe,
             Description = dto.Description != null ? dto.Description : string.Empty,
             Logo = dto.Logo != null ? dto.Logo : string.Empty,
@@ -46,6 +47,7 @@ public static class EquipeMapping
     {
         return new CreateUpdateEquipeDto
         {
+            Id = entity.Id,
             NomEquipe = entity.NomEquipe,
             Description = entity.Description != null ? entity.Description : string.Empty,
             Logo = entity.Logo != null ? entity.Logo : string.Empty,

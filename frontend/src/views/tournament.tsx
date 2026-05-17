@@ -24,7 +24,7 @@ export function Tournaments() {
         setModalContent(<CreateTournamentForm
             onClose={() => setOpen(false)}
             onTournamentCreated={(createdTournament) => {
-                setTournaments(prev => prev.map(t => t.id === createdTournament.id ? createdTournament : t))
+                setTournaments(prev => [...prev, createdTournament])
             }}
         />);
         setOpen(true);

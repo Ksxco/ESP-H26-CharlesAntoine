@@ -32,7 +32,7 @@ export function AddTeamForm({ onClose, onTeamCreated } : { onClose: () => void, 
                 const formData = new FormData(e.currentTarget);
                 const teamData: Team = {
                     id: 0,
-                    nomEquipe: formData.get("teamName") as string,
+                    nomEquipe: formData.get("nomEquipe") as string,
                     description: formData.get("description") as string,
                     logo: "",
                     capitaineId: userId,
@@ -41,6 +41,7 @@ export function AddTeamForm({ onClose, onTeamCreated } : { onClose: () => void, 
                     listeMembres: []
                 };
                 createTeam(teamData, userId, token).then((result) => {
+                    console.log(result)
                     if (result) {
                         onTeamCreated(result);
                         show("L'équipe a été créée avec succès", `success`);
@@ -52,7 +53,7 @@ export function AddTeamForm({ onClose, onTeamCreated } : { onClose: () => void, 
             }}>
                 {/* Titre */}
                 <div className={styles.inputGroup}>
-                    <TextField label="Nom de l'équipe" required fullWidth name="teamName" />
+                    <TextField label="Nom de l'équipe" required fullWidth name="nomEquipe" />
                 </div>
 
                 {/* Domaine */}
