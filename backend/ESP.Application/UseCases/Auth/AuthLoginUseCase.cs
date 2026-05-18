@@ -50,6 +50,7 @@ public class AuthLoginUseCase : IAuthLoginUseCase
         }
 
         // Vérifier le mot de passe
+        
         var verifiedAuth = _passwordHasher.VerifyHashedPassword(existingUser, existingUser.MotDePasse, motDePasse);
         if (verifiedAuth == PasswordVerificationResult.Failed)
         {

@@ -1,4 +1,5 @@
-import { defineConfig } from 'vite'
+import { playwright } from '@vitest/browser-playwright'
+import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import mkcert from 'vite-plugin-mkcert'
 
@@ -15,5 +16,11 @@ export default defineConfig(() => {
     }),
       ...(!isCI ? [mkcert()] : [])
     ],
+    test: {
+      browser: {
+        provider: playwright(),
+        instances: [{ browser: 'chromium' as const }]
+      },
+    },
   }
 })
