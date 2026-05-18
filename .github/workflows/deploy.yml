@@ -59,6 +59,10 @@ jobs:
           else
             echo "VITE_API_URL=${{ secrets.DEV_API_URL }}" >> .env
           fi
+      - name: Run frontend tests
+        run: |
+          cd frontend
+          npm run test
 
       - name: Build frontend
         run: |
