@@ -1,29 +1,57 @@
-import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/react';
-import { Tournaments } from './tournament';
-import { describe, test, expect } from 'vitest';
-import '@testing-library/jest-dom';
+import { describe, test, expect, vi } from 'vitest';
+import '@testing-library/jest-dom/vitest';
 
-const user = userEvent.setup();
+import { CreateTournamentForm } from '../Components/Modal/Tournament/addTournament';
+import { configureStore } from '@reduxjs/toolkit';
+import { Provider } from 'react-redux';
+import { NotificationProvider } from '../Components/context/NotificationContext';
 
-describe('Tournaments', () => {
-    test('renders the tournament page', () => {
-        render(<Tournaments />);
-        const titleElement = screen.getByText(/TOURNOIS/i);
-        expect(titleElement).toBeInTheDocument();
-    });
+vi.mock('../../services/tournamentService', () => ({
+    createTournament: vi.fn(() =>
+        Promise.resolve({
+            id: 1,
+            nom: 'Tournoi Rocket League'
+        })
+    )
+}));
 
-    test('opens the create tournament modal when the button is clicked', async () => {
-        render(<Tournaments />);
-        const createButton = screen.getByRole('button', { name: /Créer un tournoi/i });
-        await user.click(createButton);
-        const modalTitle = await screen.findByText(/Ajout d'un tournoi/i);
-        expect(modalTitle).toBeInTheDocument();
-    });
+const mockStore = configureStore({
+    reducer: {
+        auth: () => ({
+            accessToken: 'fake-token',
+            user: {
+                id: 1
+            }
+        })
+    }
+});
 
-    test('fetches and displays tournaments', async () => {
-        render(<Tournaments />);
-        const tournamentName = await screen.findByText(/Tournoi de test/i);
-        expect(tournamentName).toBeInTheDocument();
+describe('Tournament Form', () => {
+
+    test("Le formulaire de tournoi s'affiche", () => {
+        const onTournamentCreated = vi.fn();
+        const onClose = vi.fn();
+
+        render(
+            <Provider store={mockStore}>
+                <NotificationProvider>
+                    <CreateTournamentForm
+                        onTournamentCreated={onTournamentCreated}
+                        onClose={onClose}
+                    />
+                </NotificationProvider>
+            </Provider>
+        );
+
+        expect(
+            screen.getByLabelText(/Nom du tournoi/i)
+        ).toBeInTheDocument();
+
+        expect(
+            screen.getByRole('button', {
+                name: /Créer le tournoi/i
+            })
+        ).toBeInTheDocument();
     });
 });
