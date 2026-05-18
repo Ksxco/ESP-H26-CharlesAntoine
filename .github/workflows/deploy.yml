@@ -2,7 +2,7 @@ name: Deploy Challenger App
 
 on:
   push:
-    branches: [ "PROD", "dev" ]
+    branches: [ "prod", "dev" ]
 
 jobs:
   deploy:
@@ -22,17 +22,21 @@ jobs:
         uses: actions/setup-dotnet@v3
         with:
           dotnet-version: 8.0.x
-
+      
       - name: Install EF CLI
         run: dotnet tool install --global dotnet-ef --version 8.*
       
       - name: Add tools to PATH
         run: echo "$HOME/.dotnet/tools" >> $GITHUB_PATH
-
+      
+      - name: Restore backend
+        run: dotnet restore ./backend
+      
+      - name: Run tests
+        run: dotnet test ./backend --no-restore --verbosity normal
+      
       - name: Publish backend
-        run: |
-          dotnet restore ./backend
-          dotnet publish ./backend -c Release -o ./publish
+        run: dotnet publish ./backend -c Release -o ./publish
 
       # --------------------
       # FRONTEND BUILD
