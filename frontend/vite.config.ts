@@ -19,7 +19,7 @@ export default defineConfig(() => {
     test: {
       browser: {
         provider: playwright(),
-        instances: [{ browser: 'chromium' }]
+        instances: [{ browser: 'chromium' as const }]
       },
     },
   }
