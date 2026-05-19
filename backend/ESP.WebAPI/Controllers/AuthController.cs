@@ -11,20 +11,24 @@ public class AuthController : ControllerBase
     private IAuthLoginUseCase _authLoginUseCase;
     private IAuthLogoutUseCase _authLogoutUseCase;
     private IAuthRefreshUseCase _authRefreshUseCase;
+    private ILogger<AuthController> _logger;
     public AuthController(
         IAuthLoginUseCase authUseCase,
         IAuthLogoutUseCase logoutUseCase,
-        IAuthRefreshUseCase refreshUseCase)
+        IAuthRefreshUseCase refreshUseCase,
+        ILogger<AuthController> logger)
     {
         _authLoginUseCase = authUseCase;
         _authLogoutUseCase = logoutUseCase;
         _authRefreshUseCase = refreshUseCase;
+        _logger = logger;
     }
 
     [HttpPost("login")]
     [EnableRateLimiting("loginLimiter")]
     public async Task<ActionResult<AuthDto>> Login([FromBody] AuthDto authDto)
     {
+        _logger.LogInformation($"{nameof(Login)}");
         var result = await _authLoginUseCase.Execute(authDto.Courriel, authDto.MotDePasse);
         Response.Cookies.Append("refreshToken", result.RefreshToken, new CookieOptions
         {
@@ -40,9 +44,11 @@ public class AuthController : ControllerBase
     [HttpPost("refresh")]
     public async Task<ActionResult> Refresh()
     {
+        _logger.LogInformation($"{nameof(Refresh)}");
         var refreshToken = Request.Cookies["refreshToken"];
         if (string.IsNullOrEmpty(refreshToken))
         {
+            _logger.LogWarning("Le refresh token est manquant.");
             throw new NotFoundException("Le refresh token est manquant.");
         }
 
@@ -61,9 +67,11 @@ public class AuthController : ControllerBase
     [HttpPost("logout")]
     public async Task<IActionResult> Logout()
     {
+        _logger.LogInformation($"{nameof(Logout)}");
         var refreshToken = Request.Cookies["refreshToken"];
         if (string.IsNullOrEmpty(refreshToken))
         {
+            _logger.LogError("Le refresh token est manquant.");
             throw new NotFoundException("Le refresh token est manquant.");
         }
 

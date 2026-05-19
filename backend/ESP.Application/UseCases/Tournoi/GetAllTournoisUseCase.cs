@@ -1,21 +1,25 @@
 ﻿using ESP.Application.DTOS;
 using ESP.Application.UseCases.Interfaces;
 using ESP.Domain.Interfaces.Repositories;
+using Microsoft.Extensions.Logging;
 
 namespace ESP.Application.UseCases;
 
 public class GetAllTournoisUseCase : IGetAllTournoisUseCase
 {
     private readonly ITournoiRepo _tournoiRepo;
+    private readonly ILogger<GetAllTournoisUseCase> _logger;
 
-    public GetAllTournoisUseCase(ITournoiRepo tournoiRepository)
+    public GetAllTournoisUseCase(ITournoiRepo tournoiRepository, ILogger<GetAllTournoisUseCase> logger)
     {
         _tournoiRepo = tournoiRepository;
+        _logger = logger;
     }
 
     public async Task<List<TournoiDto>> Execute()
     {
         var tournois = await _tournoiRepo.GetAll();
+        _logger.LogInformation("Les tournois ont été récupérés");
         return tournois.Select(t => new TournoiDto
         {
             Id = t.Id,
