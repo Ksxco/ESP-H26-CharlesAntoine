@@ -7,6 +7,7 @@ using ESP.Domain.Interfaces.Repositories;
 using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Logging;
 using Moq;
 using NUnit.Framework;
 
@@ -18,6 +19,7 @@ public class AuthServiceTests
     {
         // Arrange
         var mockRepo = new Mock<IAuthRepo>();
+        var mockLogger = new Mock<ILogger<AuthLoginUseCase>>();
         var mockAccessToken = new Mock<IAccessTokenProvider>();
         var mockRefreshToken = new Mock<IRefreshTokenProvider>();
         var mockValidator = new Mock<IValidator<AuthDto>>();
@@ -58,7 +60,8 @@ public class AuthServiceTests
             mockValidator.Object,
             passwordHasher,
             mockAccessToken.Object,
-            mockRefreshToken.Object
+            mockRefreshToken.Object,
+            mockLogger.Object
         );
 
         // Act
@@ -78,6 +81,7 @@ public class AuthServiceTests
     {
         // Arrange
         var mockRepo = new Mock<IAuthRepo>();
+        var mockLogger = new Mock<ILogger<AuthLoginUseCase>>();
         var mockAccessToken = new Mock<IAccessTokenProvider>();
         var mockRefreshToken = new Mock<IRefreshTokenProvider>();
         var mockValidator = new Mock<IValidator<AuthDto>>();
@@ -108,7 +112,8 @@ public class AuthServiceTests
             mockValidator.Object,
             passwordHasher,
             mockAccessToken.Object,
-            mockRefreshToken.Object
+            mockRefreshToken.Object,
+            mockLogger.Object
         );
 
         // Act & Assert
@@ -126,6 +131,7 @@ public class AuthServiceTests
     {
         // Arrange
         var mockRepo = new Mock<IAuthRepo>();
+        var mockLogger = new Mock<ILogger<AuthLoginUseCase>>();
         var mockAccessToken = new Mock<IAccessTokenProvider>();
         var mockRefreshToken = new Mock<IRefreshTokenProvider>();
         var mockValidator = new Mock<IValidator<AuthDto>>();
@@ -157,7 +163,8 @@ public class AuthServiceTests
             mockValidator.Object,
             passwordHasher,
             mockAccessToken.Object,
-            mockRefreshToken.Object
+            mockRefreshToken.Object,
+            mockLogger.Object
         );
 
         // Act & Assert
@@ -175,6 +182,7 @@ public class AuthServiceTests
     {
         // Arrange
         var mockRepo = new Mock<IAuthRepo>();
+        var mockLogger = new Mock<ILogger<AuthLoginUseCase>>();
         var mockAccessToken = new Mock<IAccessTokenProvider>();
         var mockRefreshToken = new Mock<IRefreshTokenProvider>();
         var mockValidator = new Mock<IValidator<AuthDto>>();
@@ -215,7 +223,8 @@ public class AuthServiceTests
             mockValidator.Object,
             passwordHasher,
             mockAccessToken.Object,
-            mockRefreshToken.Object
+            mockRefreshToken.Object,
+            mockLogger.Object
         );
 
         // Act
