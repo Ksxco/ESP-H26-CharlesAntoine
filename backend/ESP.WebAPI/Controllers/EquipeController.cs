@@ -14,6 +14,7 @@ public class EquipeController : ControllerBase
     private IGetEquipesByUserIdUseCase _getEquipesByUserIdUseCase;
     private IGetEquipeByIdUseCase _getEquipeByIdUseCase;
     private IGetEquipesByTournoiIdUseCase _getEquipesByTournoiIdUseCase;
+    private ILogger<EquipeController> _logger;
     public EquipeController(
         IGetAllEquipesUseCase getAllEquipeUseCase, 
         ICreateEquipeUseCase createEquipeUseCase,
@@ -21,7 +22,8 @@ public class EquipeController : ControllerBase
         IDeleteEquipeUseCase deleteEquipeUseCase,
         IGetEquipesByUserIdUseCase getEquipesByUserIdUseCase,
         IGetEquipeByIdUseCase getEquipeByIdUseCase,
-        IGetEquipesByTournoiIdUseCase getEquipesByTournoiIdUseCase)
+        IGetEquipesByTournoiIdUseCase getEquipesByTournoiIdUseCase,
+        ILogger<EquipeController> logger)
     {
         _getAllEquipeUseCase = getAllEquipeUseCase;
         _createEquipeUseCase = createEquipeUseCase;
@@ -30,11 +32,13 @@ public class EquipeController : ControllerBase
         _getEquipesByUserIdUseCase = getEquipesByUserIdUseCase;
         _getEquipeByIdUseCase = getEquipeByIdUseCase;
         _getEquipesByTournoiIdUseCase = getEquipesByTournoiIdUseCase;
+        _logger = logger;
     }
 
     [HttpGet("getAllEquipes")]
     public async Task<ActionResult<List<EquipeDto>>> GetAllEquipes()
     {
+        _logger.LogInformation($"{nameof(GetAllEquipes)}");
         var equipes = await _getAllEquipeUseCase.Execute();
         return Ok(equipes);
     }
@@ -42,6 +46,7 @@ public class EquipeController : ControllerBase
     [HttpGet("getEquipeById/{id}")]
     public async Task<ActionResult<EquipeDto>> GetEquipeById(int id)
     {
+        _logger.LogInformation($"{nameof(GetEquipeById)}");
         var equipe = await _getEquipeByIdUseCase.Execute(id);
         return Ok(equipe);
     }
@@ -49,6 +54,7 @@ public class EquipeController : ControllerBase
     [HttpGet("getEquipesByTournoiId/{tournoiId}")]
     public async Task<ActionResult<EquipeDto>> GetEquipesByTournoiId(int tournoiId)
     {
+        _logger.LogInformation($"{nameof(GetEquipesByTournoiId)}");
         var equipes = await _getEquipesByTournoiIdUseCase.Execute(tournoiId);
         return Ok(equipes);
     }
@@ -57,6 +63,7 @@ public class EquipeController : ControllerBase
     [HttpGet("getEquipesByUserId/{userId}")]
     public async Task<ActionResult<EquipeDto>> GetEquipesByUserId(int userId)
     {
+        _logger.LogInformation($"{nameof(GetEquipesByUserId)}");
         var equipes = await _getEquipesByUserIdUseCase.Execute(userId);
         return Ok(equipes);
     }
@@ -65,6 +72,7 @@ public class EquipeController : ControllerBase
     [HttpPost("create")]
     public async Task<ActionResult<CreateUpdateEquipeDto>> Create([FromBody] CreateUpdateEquipeDto createEquipeDto, [FromQuery] int userId)
     {
+        _logger.LogInformation($"{nameof(Create)}");
         var equipe = await _createEquipeUseCase.Execute(createEquipeDto, userId);
         return CreatedAtAction(nameof(Create), new { id = equipe.Id }, equipe);
     }
@@ -73,6 +81,7 @@ public class EquipeController : ControllerBase
     [HttpPut("update")]
     public async Task<ActionResult<CreateUpdateEquipeDto>> Update([FromBody] CreateUpdateEquipeDto updateEquipeDto)
     {
+        _logger.LogInformation($"{nameof(Update)}");
         var updatedEquipe = await _updateEquipeUseCase.Execute(updateEquipeDto);
         return Ok(updatedEquipe);
     }
@@ -81,6 +90,7 @@ public class EquipeController : ControllerBase
     [HttpDelete("delete")]
     public async Task<ActionResult> Delete([FromQuery] int id)
     {
+        _logger.LogInformation($"{nameof(Delete)}");
         await _deleteEquipeUseCase.Execute(id);
         return Ok();
     }

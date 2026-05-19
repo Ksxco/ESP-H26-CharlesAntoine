@@ -15,13 +15,15 @@ public class TournoiController : ControllerBase
     private IDeleteTournoiUseCase _deleteTournoiUseCase;
     private IRegisterTournoiUseCase _registerTournoiUseCase;
     private IGenerateBracketUseCase _generateBracketUseCase;
+    private ILogger<TournoiController> _logger;
     public TournoiController(IGetAllTournoisUseCase getAllTournoisUseCase,
         IGetTournoiByIdUseCase getTournoiByIdUseCase,
         ICreateTournoiUseCase createTournoiUseCase,
         IUpdateTournoiUseCase updateTournoiUseCase,
         IDeleteTournoiUseCase deleteTournoiUseCase,
         IRegisterTournoiUseCase registerTournoiUseCase,
-        IGenerateBracketUseCase createBracketUseCase
+        IGenerateBracketUseCase createBracketUseCase,
+        ILogger<TournoiController> logger
         )
     {
         _getAllTournoisUseCase = getAllTournoisUseCase;
@@ -31,11 +33,13 @@ public class TournoiController : ControllerBase
         _deleteTournoiUseCase = deleteTournoiUseCase;
         _registerTournoiUseCase = registerTournoiUseCase;
         _generateBracketUseCase = createBracketUseCase;
+        _logger = logger;
     }
 
     [HttpGet("getAllTournois")]
     public async Task<ActionResult<List<TournoiDto>>> GetAllTournois()
     {
+        _logger.LogInformation($"{nameof(GetAllTournois)}");
         var tournois = await _getAllTournoisUseCase.Execute();
         return Ok(tournois);
     }
@@ -43,6 +47,7 @@ public class TournoiController : ControllerBase
     [HttpGet("getTournoiById/{id}")]
     public async Task<ActionResult<TournoiDto>> GetTournoiById(int id)
     {
+        _logger.LogInformation($"{nameof(GetTournoiById)}");
         var tournoi = await _getTournoiByIdUseCase.Execute(id);
         return Ok(tournoi);
     }
@@ -51,6 +56,7 @@ public class TournoiController : ControllerBase
     [HttpPost("create")]
     public async Task<ActionResult<CreateUpdateTournoiDto>> Create([FromBody] CreateUpdateTournoiDto createTournoiDto)
     {
+        _logger.LogInformation($"{nameof(Create)}");
         var tournoi = await _createTournoiUseCase.Execute(createTournoiDto);
         return CreatedAtAction(nameof(Create), new { id = tournoi.Id }, tournoi);
     }
@@ -59,6 +65,7 @@ public class TournoiController : ControllerBase
     [HttpPut("update")]
     public async Task<ActionResult> Update([FromBody] CreateUpdateTournoiDto updateTournoiDto)
     {
+        _logger.LogInformation($"{nameof(Update)}");
         var updatedTournoi = await _updateTournoiUseCase.Execute(updateTournoiDto);
         return Ok(updatedTournoi);
     }
@@ -67,6 +74,7 @@ public class TournoiController : ControllerBase
     [HttpDelete("delete")]
     public async Task<ActionResult> Delete([FromQuery] int id)
     {
+        _logger.LogInformation($"{nameof(Delete)}");
         await _deleteTournoiUseCase.Execute(id);
         return Ok();
     }
@@ -75,6 +83,7 @@ public class TournoiController : ControllerBase
     [HttpPost("registerTournoi")]
     public async Task<ActionResult> RegisterTournoi([FromQuery] int tournoiId, [FromQuery] int userId, [FromQuery] int equipeId)
     {
+        _logger.LogInformation($"{nameof(RegisterTournoi)}");
         await _registerTournoiUseCase.Execute(tournoiId, userId, equipeId);
         return Ok();
     }
@@ -83,6 +92,7 @@ public class TournoiController : ControllerBase
     [HttpPost("generateBracket")]
     public async Task<ActionResult> GenerateBracket([FromQuery] int tournoiId, [FromQuery] string typeBracket)
     {
+        _logger.LogInformation($"{nameof(GenerateBracket)}");
         var bracket = await _generateBracketUseCase.Execute(tournoiId, typeBracket);
         return Ok(bracket);
     }
