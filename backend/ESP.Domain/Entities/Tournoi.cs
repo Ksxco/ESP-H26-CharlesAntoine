@@ -1,4 +1,7 @@
-﻿namespace ESP.Application.Entities;
+﻿using System.ComponentModel.DataAnnotations.Schema;
+using System.Text.Json;
+
+namespace ESP.Application.Entities;
 
 public partial class Tournoi
 {
@@ -34,6 +37,10 @@ public partial class Tournoi
 
     public int DomaineId { get; set; }
 
+    public string? Bracket { get; set; }
+
+    public bool IsBracketGenerated { get; set; }
+
     public virtual Discipline Discipline { get; set; } = null!;
 
     public virtual Domaine Domaine { get; set; } = null!;
@@ -45,4 +52,38 @@ public partial class Tournoi
     public virtual Utilisateur Responsable { get; set; } = null!;
 
     public virtual ICollection<Equipe> Equipes { get; set; } = new List<Equipe>();
+
+    [NotMapped]
+    public Bracket ToBracket
+    {
+        get
+        {
+            if (string.IsNullOrWhiteSpace(Bracket))
+                return new Bracket();
+            try
+            {
+                var result = JsonSerializer.Deserialize<Bracket>(Bracket);
+                if (result != null)
+                    return result;
+                return new Bracket();
+            }
+            catch (JsonException)
+            {
+                try
+                {
+                    var innerJson = JsonSerializer.Deserialize<string>(Bracket);
+                    return JsonSerializer.Deserialize<Bracket>(innerJson!) ?? new Bracket();
+                }
+                catch
+                {
+                    return new Bracket();
+                }
+            }
+        }
+        private set => Bracket = JsonSerializer.Serialize(value);
+    }
+    public void SetBracket(Bracket bracket)
+    {
+        ToBracket = bracket;
+    }
 }

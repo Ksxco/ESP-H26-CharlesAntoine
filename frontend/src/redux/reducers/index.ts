@@ -1,31 +1,35 @@
 import { createSlice } from "@reduxjs/toolkit";
-import { type AuthentificationState } from "~/../../src/Components/interface";
+import { type AuthentificationState } from "../authentificationState";
+import { jwtDecode } from "jwt-decode";
 
 const initialState: AuthentificationState = {
-    authentifier: localStorage.getItem('Authentifier')?.toString() === 'true' ? true : false,
-    username: localStorage.getItem('Username')?.toString() || '',
+    accessToken: null,
+    user: null,
+    isAuth: false
 };
 
 const authentificationSlice = createSlice({
     name: 'authentification',
     initialState,
     reducers: {
-      login: (state) => {
-        state.authentifier = true;
-        localStorage.setItem('Authentifier', state.authentifier.toString());
-        localStorage.setItem('Username', state.username);
+      login: (state, action) => {
+        const token = action.payload.accessToken;
+        const decoded: any = jwtDecode(token);
+        state.accessToken = token;
+        state.user = {
+          id: Number(decoded.id),
+          username: decoded.username,
+          role: decoded.role
+        }
+        state.isAuth = true;
       },
       logout: (state) => {
-        state.authentifier = false;
-        localStorage.removeItem('Authentifier');
-        localStorage.removeItem('Username');
-      },
-      setUsername: (state, action) => {
-        state.username = action.payload;
-        localStorage.setItem('Username', state.username);
+        state.accessToken = null;
+        state.user = null;
+        state.isAuth = false;
       },
     },
 });
 
-export const { login, logout, setUsername } = authentificationSlice.actions;
+export const { login, logout } = authentificationSlice.actions;
 export default authentificationSlice.reducer;

@@ -1,28 +1,24 @@
-﻿using ESP.Application.DTOS.Utilisateur;
-using ESP.Application.Exceptions;
-using ESP.Application.UseCase;
+﻿using ESP.Application.DTOS;
+using ESP.Application.UseCases.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 
 [ApiController]
-[Route("[controller]")]
+[Route("api/[controller]")]
 public class UtilisateurController : ControllerBase
 {
-    private IRegisterUseCase _addUseCase;
-    public UtilisateurController(IRegisterUseCase addUseCase)
+    private ICreateUtilisateurUseCase _addUseCase;
+    private ILogger<UtilisateurController> _logger;
+    public UtilisateurController(ICreateUtilisateurUseCase addUseCase, ILogger<UtilisateurController> logger)
     {
         _addUseCase = addUseCase;
+        _logger = logger;
     }
-    [HttpPost]
-    public async Task<ActionResult<UtilisateurDto>> Add([FromBody] UtilisateurDto utilisateurDto)
+
+    [HttpPost("add")]
+    public async Task<ActionResult<CreateUtilisateurDto>> Add([FromBody] CreateUtilisateurDto utilisateurDto)
     {
-        try
-        {
-            var createdUser = await _addUseCase.Execute(utilisateurDto);
-            return CreatedAtAction(nameof(Add), new { id = createdUser.Id }, createdUser);
-        }
-        catch (TaskCanceledException ex)
-        {
-            return Conflict(ex.Message);
-        }
+        _logger.LogInformation($"{nameof(Add)}");
+        var createdUser = await _addUseCase.Execute(utilisateurDto);
+        return CreatedAtAction(nameof(Add), new { courriel = createdUser.Courriel }, createdUser);
     }
 }

@@ -1,9 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using Microsoft.EntityFrameworkCore;
-using Pomelo.EntityFrameworkCore.MySql.Scaffolding.Internal;
-using DotNetEnv;
+﻿using DotNetEnv;
 using ESP.Application.Entities;
+using Microsoft.EntityFrameworkCore;
+using System.Text.Json;
 
 namespace ESP.Infrastructure;
 
@@ -39,12 +37,12 @@ public partial class AppDbContext : DbContext
             Env.Load();
             
             var server = Environment.GetEnvironmentVariable("DB_SERVER");
-            var port = Environment.GetEnvironmentVariable("DB_PORT");
+            var port = Environment.GetEnvironmentVariable("DB_PORT") ?? "3306";
             var database = Environment.GetEnvironmentVariable("DB_DATABASE");
             var user = Environment.GetEnvironmentVariable("DB_USER");
             var password = Environment.GetEnvironmentVariable("DB_PASSWORD");
             
-            var connectionString = $"server={server};port={port};database={database};uid={user};password={password}";
+            var connectionString = $"server={server};port={port};database={database};uid={user};password={password};SslMode=Preferred";
             
             optionsBuilder.UseMySql(connectionString, Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.45-mysql"));
         }
@@ -216,6 +214,7 @@ public partial class AppDbContext : DbContext
                 .HasMaxLength(50)
                 .HasColumnName("nom");
             entity.Property(e => e.ResponsableId).HasColumnName("responsable_id");
+            entity.Property(e => e.Bracket).HasColumnName("bracket");
 
             entity.HasOne(d => d.Discipline).WithMany(p => p.Tournois)
                 .HasForeignKey(d => d.DisciplineId)
@@ -301,6 +300,16 @@ public partial class AppDbContext : DbContext
             entity.Property(e => e.Ville)
                 .HasMaxLength(255)
                 .HasColumnName("ville");
+            entity.Property(e => e.EstAdmin)
+                .HasConversion<bool>()
+                .HasDefaultValue(false)
+                .HasColumnName("est_admin");
+            entity.Property(e => e.RefreshToken)
+                .HasMaxLength(255)
+                .HasColumnName("refresh_token");
+            entity.Property(e => e.RefreshTokenExpiration)
+                .HasColumnType("datetime")
+                .HasColumnName("refresh_token_expiration");
         });
 
         OnModelCreatingPartial(modelBuilder);

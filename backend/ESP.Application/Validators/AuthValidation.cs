@@ -1,0 +1,19 @@
+﻿using ESP.Application.DTOS;
+using FluentValidation;
+
+namespace ESP.Application.Validators;
+
+public class AuthValidator : AbstractValidator<AuthDto>
+{
+    // Validation pour la connexion d'un utilisateur
+    public AuthValidator()
+    {
+        RuleFor(x => x.Courriel)
+            .NotEmpty().WithMessage("L'email est requis.")
+            .EmailAddress().WithMessage("L'email doit être valide.");
+        RuleFor(x => x.MotDePasse)
+            .NotEmpty().WithMessage("Le mot de passe est requis.")
+            .MinimumLength(6).WithMessage("Le mot de passe doit comporter au moins 6 caractères.")
+            .Matches(@"^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$").WithMessage("Le mot de passe doit contenir au moins une lettre majuscule, une lettre minuscule et un chiffre.");
+    }
+}

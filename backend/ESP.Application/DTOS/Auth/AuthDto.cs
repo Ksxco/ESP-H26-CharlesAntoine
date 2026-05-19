@@ -1,12 +1,9 @@
-﻿using ESP.Application.Entities;
-
-namespace ESP.Application.DTOS.Auth;
+﻿namespace ESP.Application.DTOS;
 
 public class AuthDto
 {
-    public string NomUtilisateur { get; set; }
     public string Courriel { get; set; }
     public string MotDePasse { get; set; }
-    
+
     public AuthDto() { }
 }

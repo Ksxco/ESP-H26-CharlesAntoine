@@ -1,0 +1,117 @@
+import type { Team } from "../../Models/Team";
+import type { ApiError } from "../../Models/ApiError";
+
+const API_URL = import.meta.env.VITE_API_URL;
+
+async function fetchAllTeams() {
+    const response = await fetch(`${API_URL}/Equipe/getAllEquipes`, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json"
+        },
+    });
+    const result = await response.json();
+    if (!response.ok) {
+        throw result as ApiError;
+    }
+    return result;
+}
+
+async function fetchTeamsByUserId(userId: number, token: string) {
+    const response = await fetch(`${API_URL}/Equipe/getEquipesByUserId/${userId}`, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`
+        },
+    });
+    const result = await response.json();
+    if (!response.ok) {
+        throw result as ApiError;
+    }
+    return result;
+}
+
+async function fetchTeamById(teamId: number) {
+    const response = await fetch(`${API_URL}/Equipe/getEquipeById/${teamId}`, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json"
+        },
+    });
+    const result = await response.json();
+    if (!response.ok) {
+        throw result as ApiError;
+    }
+    return result;
+}
+
+async function fetchTeamsByTournamentId(tournamentId: number) {
+    const response = await fetch(`${API_URL}/Equipe/getEquipesByTournoiId/${tournamentId}`, {
+        method: "GET",
+        headers: {
+            "Content-Type": "application/json"
+        },
+    });
+    const result = await response.json();
+    console.log(result);
+    if (!response.ok) {
+        throw result as ApiError;
+    }
+    return result;
+}
+
+async function createTeam(teamData: Team, userId: number, token: string) {
+    const response = await fetch(`${API_URL}/Equipe/create?userId=${userId}`, {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`,
+        },
+        body: JSON.stringify(teamData),
+    });
+    const result = await response.json();
+    if (!response.ok) {
+        throw new Error(result.message || "Erreur lors de la création de l'équipe.");
+    }
+    return result;
+}
+
+async function updateTeam(teamData: Team, token: string) {
+    const response = await fetch(`${API_URL}/Equipe/update`, {
+        method: "PUT",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`,
+        },
+        body: JSON.stringify(teamData),
+    });
+    const result = await response.json();
+    if (!response.ok) {
+        throw result as ApiError;
+    }
+    return result;
+}
+
+async function deleteTeam(teamId: number, token: string) {
+    const response = await fetch(`${API_URL}/Equipe/delete?id=${teamId}`, {
+        method: "DELETE",
+        headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${token}`,
+        },
+    });
+    if(response.status !== 200){
+        throw response.text;
+    }
+}
+
+export { 
+    fetchAllTeams,
+    fetchTeamsByUserId,
+    fetchTeamById,
+    fetchTeamsByTournamentId,
+    createTeam,
+    updateTeam,
+    deleteTeam
+};

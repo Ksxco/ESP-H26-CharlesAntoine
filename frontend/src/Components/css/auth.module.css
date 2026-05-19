@@ -1,0 +1,113 @@
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 32px;
+  max-height: 80vh;
+  background-color: var(--MuiPalette-background-default);
+}
+
+/* Card centrale */
+.card {
+  background-color: var(--MuiPalette-background-paper);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+/* Conteneur des 2 sections */
+.sectionsContainer {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+/* Chaque section */
+.section {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap; /* permet de passer à la ligne */
+  gap: 12px;
+}
+
+/* Titre */
+.title {
+  text-align: center;
+  margin-bottom: 1rem;
+  color: var(--MuiPalette-text-primary);
+}
+
+/* Form */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Groupe input */
+.inputGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+/* Label */
+.label {
+  color: var(--MuiPalette-text-secondary);
+  font-size: 0.9rem;
+}
+
+/* Message d'erreur */
+.error {
+  color: red;
+  font-size: 0.85rem;
+}
+
+/* Input */
+.input {
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #64b5f6;
+  background-color: transparent;
+  color: var(--MuiPalette-text-primary);
+  outline: none;
+  transition: border 0.2s ease;
+}
+
+.input:focus {
+  border-color: var(--MuiPalette-primary-main);
+}
+
+/* Bouton */
+.button {
+  margin-top: 1rem;
+  padding: 10px;
+  border-radius: 8px;
+  background-color: #64b5f6;
+  color: #0d1b2a;
+  border: none;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.2s ease;
+}
+
+.button:hover {
+  background-color: #2196f3;
+  transform: scale(1.02);
+}
+
+/* Lien switch */
+.switchLink {
+  text-align: center;
+  margin-top: 1rem;
+  color: var(--MuiPalette-primary-main);
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+.switchLink:hover {
+  text-decoration: underline;
+}

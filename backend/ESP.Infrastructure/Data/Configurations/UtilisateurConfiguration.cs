@@ -17,16 +17,12 @@ public class UtilisateurConfiguration : IEntityTypeConfiguration<Utilisateur>
             .IsRequired()
             .HasMaxLength(50);
         builder.Property(t => t.Adresse)
-            .IsRequired()
             .HasMaxLength(200);
         builder.Property(t => t.Ville)
-            .IsRequired()
             .HasMaxLength(100);
         builder.Property(t => t.Province)
-            .IsRequired()
             .HasMaxLength(100);
         builder.Property(t => t.Telephone)
-            .IsRequired()
             .HasMaxLength(20);
         builder.Property(t => t.Courriel)
             .IsRequired()
@@ -34,6 +30,7 @@ public class UtilisateurConfiguration : IEntityTypeConfiguration<Utilisateur>
         builder.Property(t => t.MotDePasse)
             .IsRequired()
             .HasMaxLength(255);
-
+        builder.Property(t => t.EstAdmin)
+            .IsRequired();
     }
 }
