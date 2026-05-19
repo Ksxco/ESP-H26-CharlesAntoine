@@ -6,6 +6,7 @@ using ESP.Domain.Interfaces.Repositories;
 using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Logging;
 using Moq;
 using NUnit.Framework;
 
@@ -18,6 +19,7 @@ public class TeamServiceTests
     {
         // Arrange
         var mockRepo = new Mock<IEquipeRepo>();
+        var mockLogger = new Mock<ILogger<GetEquipeByIdUseCase>>();
 
         var equipe = new Equipe
         {
@@ -30,7 +32,8 @@ public class TeamServiceTests
             .ReturnsAsync(equipe);
 
         var useCase = new GetEquipeByIdUseCase(
-            mockRepo.Object
+            mockRepo.Object,
+            mockLogger.Object
         );
 
         // Act
@@ -45,6 +48,7 @@ public class TeamServiceTests
     {
         // Arrange
         var mockRepo = new Mock<IEquipeRepo>();
+        var mockLogger = new Mock<ILogger<CreateEquipeUseCase>>();
         var mockValidator = new Mock<IValidator<CreateUpdateEquipeDto>>();
 
         var equipeDto = new CreateUpdateEquipeDto
@@ -68,7 +72,8 @@ public class TeamServiceTests
 
         var useCase = new CreateEquipeUseCase(
             mockRepo.Object,
-            mockValidator.Object
+            mockValidator.Object,
+            mockLogger.Object
         );
 
         // Act
@@ -87,6 +92,7 @@ public class TeamServiceTests
     {
         // Arrange
         var mockRepo = new Mock<IEquipeRepo>();
+        var mockLogger = new Mock<ILogger<UpdateEquipeUseCase>>();
         var mockValidator = new Mock<IValidator<CreateUpdateEquipeDto>>();
 
         var originalEquipe = new Equipe
@@ -117,7 +123,8 @@ public class TeamServiceTests
 
         var useCase = new UpdateEquipeUseCase(
             mockRepo.Object,
-            mockValidator.Object
+            mockValidator.Object,
+            mockLogger.Object
         );
 
         // Act
@@ -138,6 +145,7 @@ public class TeamServiceTests
     {
         // Arrange
         var mockRepo = new Mock<IEquipeRepo>();
+        var mockLogger = new Mock<ILogger<DeleteEquipeUseCase>>();
 
         var equipe = new Equipe
         {
@@ -153,7 +161,8 @@ public class TeamServiceTests
             .Setup(t => t.Delete(equipe.Id));
 
         var useCase = new DeleteEquipeUseCase(
-            mockRepo.Object
+            mockRepo.Object,
+            mockLogger.Object
         );
 
         // Act

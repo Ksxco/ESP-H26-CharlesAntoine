@@ -4,6 +4,7 @@ using ESP.Application.UseCases;
 using ESP.Domain.Interfaces.Repositories;
 using FluentValidation;
 using FluentValidation.Results;
+using Microsoft.Extensions.Logging;
 using Moq;
 using NUnit.Framework;
 
@@ -15,6 +16,7 @@ public class TournamentServiceTests
     {
         // Arrange
         var mockRepo = new Mock<ITournoiRepo>();
+        var mockLogger = new Mock<ILogger<GetTournoiByIdUseCase>>();
 
         var tournoi = new Tournoi
         {
@@ -27,7 +29,8 @@ public class TournamentServiceTests
             .ReturnsAsync(tournoi);
 
         var useCase = new GetTournoiByIdUseCase(
-            mockRepo.Object
+            mockRepo.Object,
+            mockLogger.Object
         );
 
         // Act
@@ -42,6 +45,7 @@ public class TournamentServiceTests
     {
         // Arrange
         var mockRepo = new Mock<ITournoiRepo>();
+        var mockLogger = new Mock<ILogger<CreateTournoiUseCase>>();
         var mockValidator = new Mock<IValidator<CreateUpdateTournoiDto>>();
 
         var tournoiDto = new CreateUpdateTournoiDto
@@ -72,7 +76,8 @@ public class TournamentServiceTests
 
         var useCase = new CreateTournoiUseCase(
             mockRepo.Object,
-            mockValidator.Object
+            mockValidator.Object,
+            mockLogger.Object
         );
 
         // Act
@@ -91,6 +96,7 @@ public class TournamentServiceTests
     {
         // Arrange
         var mockRepo = new Mock<ITournoiRepo>();
+        var mockLogger = new Mock<ILogger<UpdateTournoiUseCase>>();
         var mockValidator = new Mock<IValidator<CreateUpdateTournoiDto>>();
 
         var originalTournoi = new Tournoi
@@ -121,7 +127,8 @@ public class TournamentServiceTests
 
         var useCase = new UpdateTournoiUseCase(
             mockRepo.Object,
-            mockValidator.Object
+            mockValidator.Object,
+            mockLogger.Object
         );
 
         // Act
@@ -142,6 +149,7 @@ public class TournamentServiceTests
     {
         // Arrange
         var mockRepo = new Mock<ITournoiRepo>();
+        var mockLogger = new Mock<ILogger<DeleteTournoiUseCase>>();
 
         var tournoi = new Tournoi
         {
@@ -157,7 +165,8 @@ public class TournamentServiceTests
             .Setup(t => t.Delete(tournoi.Id));
 
         var useCase = new DeleteTournoiUseCase(
-            mockRepo.Object
+            mockRepo.Object,
+            mockLogger.Object
         );
 
         // Act

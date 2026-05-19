@@ -6,6 +6,7 @@ using ESP.Domain.Interfaces.Repositories;
 using FluentValidation;
 using FluentValidation.Results;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.Extensions.Logging;
 using Moq;
 using NUnit.Framework;
 
@@ -17,6 +18,7 @@ public class UserServiceTests
     {
         //Arrange
         var mockRepo = new Mock<IUtilisateurRepo>();
+        var mockLogger = new Mock<ILogger<CreateUtilisateurUseCase>>();
         var mockValidator = new Mock<IValidator<CreateUtilisateurDto>>();
         var passwordHasher = new PasswordHasher<Utilisateur>();
         var plainPassword = "Password123!";
@@ -47,7 +49,8 @@ public class UserServiceTests
         var useCase = new CreateUtilisateurUseCase(
             mockRepo.Object,
             mockValidator.Object,
-            passwordHasher
+            passwordHasher,
+            mockLogger.Object
         );
 
         // Act
@@ -66,6 +69,7 @@ public class UserServiceTests
     {
         // Arrange
         var mockRepo = new Mock<IUtilisateurRepo>();
+        var mockLogger = new Mock<ILogger<CreateUtilisateurUseCase>>();
         var mockValidator = new Mock<IValidator<CreateUtilisateurDto>>();
         var passwordHasher = new PasswordHasher<Utilisateur>();
 
@@ -96,7 +100,8 @@ public class UserServiceTests
         var useCase = new CreateUtilisateurUseCase(
             mockRepo.Object,
             mockValidator.Object,
-            passwordHasher
+            passwordHasher,
+            mockLogger.Object
         );
 
         // Act & Assert
@@ -111,6 +116,7 @@ public class UserServiceTests
     {
         // Arrange
         var mockRepo = new Mock<IUtilisateurRepo>();
+        var mockLogger = new Mock<ILogger<CreateUtilisateurUseCase>>();
         var mockValidator = new Mock<IValidator<CreateUtilisateurDto>>();
         var passwordHasher = new PasswordHasher<Utilisateur>();
         var plainPassword = "Password123!";
@@ -141,7 +147,8 @@ public class UserServiceTests
         var useCase = new CreateUtilisateurUseCase(
             mockRepo.Object,
             mockValidator.Object,
-            passwordHasher
+            passwordHasher,
+            mockLogger.Object
         );
 
         // Act
