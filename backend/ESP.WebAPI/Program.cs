@@ -78,10 +78,10 @@ public class Program
         if (app.Environment.IsDevelopment()){
             app.UseSwagger();
             app.UseSwaggerUI();
+            app.UseHttpsRedirection();
         }
 
         app.UseRateLimiter();
-        app.UseHttpsRedirection();
         app.UseCors();
         app.UseMiddleware<ExceptionMiddleware>();
 
